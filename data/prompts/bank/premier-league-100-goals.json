@@ -1,6 +1,6 @@
 {
   "id": "premier-league-100-goals",
-  "text": "Name a player who has scored 100 or more Premier League goals (as of December 2026)",
+  "text": "Name a player who has scored 100 or more Premier League goals (up to the end of the 2025/26 season)",
   "category": "premier-league",
   "difficulty": 3,
   "createdAt": "2026-12-30T00:00:00Z",
@@ -9,7 +9,7 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Premier_League_100_Club"
   ],
-  "notes": "35 players as of 26 Dec 2026. Watch for new members during 2026/27 (e.g. Ollie Watkins) and add them if the prompt is reused.",
+  "notes": "35 players at the end of 2025/26 (Haaland was the 35th, Dec 2025). Cut-off fixed at season end so the set cannot go stale mid-run. Watch for new members during 2026/27 (e.g. Ollie Watkins) and add them if the prompt is reused.",
   "answers": [
     ["player:alan-shearer", 2],
     ["player:harry-kane", 1],
