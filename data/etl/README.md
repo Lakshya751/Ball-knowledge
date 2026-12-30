@@ -32,7 +32,7 @@ python3 data/etl/query.py both club:liverpool-fc --role manager
 | Competitions | The curated QID list `config.COMPETITIONS`: World Cup, Euros, Copa América, UCL, the top leagues, the main cups and so on. |
 | Players | Anyone who was a member (`P54`) of an in-scope club or national team. They need at least 15 sitelinks, or at least 9 if they played for a "core" club (top-five league since 1988, or a UCL/European Cup club). |
 | Managers | Head coaches (`P286` on the team, or `P6087` on the person, excluding assistant and youth roles) of in-scope teams with at least 5 sitelinks. A person who both played and managed is kind `manager` only when their in-scope coaching years outnumber their playing years (so Zidane is a player and Ferguson is a manager). |
-| Popularity | The Wikidata **sitelink count**, roughly 1–350. It's a proxy for fame and feeds the rarity prior. Hand-added rows on another scale should be rescaled to match. |
+| Popularity | Based on the Wikidata **sitelink count**, a proxy for fame that feeds the rarity prior, mapped onto the seed's **0–10,000** scale: `10000 * (min(sitelinks, 250) / 250) ** 1.5`. So 250 or more sitelinks (Messi, Ronaldo) is 10000, 112 (the Brazil national team) is about 3000, 50 is about 900 and 9 is about 70. The convex curve separates household names from cult answers more than raw sitelinks do. Hand-curated rows in `data/prompts/entities_extra.json` use the same 0–10,000 range. For entities the ETL produces, ETL values replace the hand estimates. |
 
 All thresholds live in [`config.py`](config.py). The P54 download uses a fixed floor
 (`STINT_FETCH_MIN_SITELINKS`), so tuning the player thresholds doesn't invalidate the cache.
@@ -64,7 +64,11 @@ For each entity:
   can't be another entity's name or alias. So "Mbappé" is added, and "Silva" and "Neville" are not.
 - Curated nicknames in [`curated/aliases.json`](curated/aliases.json) (CR7, Pep, Zizou, Man Utd,
   …). These may be ambiguous on purpose ("Ronaldo"). Wrong Wikidata aliases are removed with
-  [`curated/alias_blocklist.json`](curated/alias_blocklist.json).
+  [`curated/alias_blocklist.json`](curated/alias_blocklist.json). Confusing labels get a display
+  name override in [`curated/display_names.json`](curated/display_names.json) ("Ronaldo" →
+  "Ronaldo Nazário"), and the label is kept as an alias.
+- When the ETL replaces a pre-existing (hand-curated) `canonicalName`, the old name is kept as an
+  alias.
 - Each entity is capped at 8 aliases (people) or 14 (teams) to keep the bundle small. Curated
   aliases are never cut by the cap.
 - Aliases are deduplicated by `(entityId, normalize(alias))`, and any alias equal to the canonical
@@ -75,7 +79,10 @@ For each entity:
 
 The build **unions** with whatever is already in `data/seed/entities.json` and
 `data/seed/aliases.json`. Rows the ETL didn't produce are kept unchanged. For the same id, ETL
-fields win. Two optional extra inputs are read when they exist:
+fields win (kind, wikidataId, popularity, canonicalName), with one exception: a
+`canonicalName` set in `data/prompts/entities_extra.json` is a hand-picked display name, so it
+beats the Wikidata label ("Liverpool" rather than "Liverpool F.C."), and the label becomes an
+alias. Two optional extra inputs are read when they exist:
 - `data/prompts/entities_extra.json` holds entity rows in seed format. Each row may also carry an
   `"aliases": [...]` list.
 - `data/prompts/aliases_extra.json` holds alias rows in seed format.

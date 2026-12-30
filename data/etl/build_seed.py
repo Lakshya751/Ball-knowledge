@@ -53,6 +53,16 @@ def write_rows(path: Path, rows: List[dict]) -> int:
     return len(text.encode("utf-8"))
 
 
+def popularity_score(sitelinks: float) -> int:
+    """Map a sitelink count onto the seed's 0-10,000 popularity scale.
+
+    Convex (power 1.5) so the prior separates household names from cult answers more than raw
+    sitelinks do: 250+ sitelinks -> 10000, 112 -> 3000, 50 -> 894, 20 -> 226, 9 -> 68.
+    """
+    s = min(max(float(sitelinks), 0.0), config.POPULARITY_SITELINKS_CAP)
+    return int(round(10000 * (s / config.POPULARITY_SITELINKS_CAP) ** config.POPULARITY_EXPONENT))
+
+
 def covered_years(stints: Iterable[fetch.Stint]) -> int:
     """Rough career length: distinct calendar years covered (+2 per undated stint)."""
     years: Set[int] = set()
@@ -245,6 +255,20 @@ def build(args: argparse.Namespace) -> None:
     pinned = {k: v for k, v in pinned.items() if not k.startswith("_")}
     assign_ids(cands, existing_all, pinned)
     cand_by_qid = {c.qid: c for c in cands}
+    # Display-name overrides where the Wikidata label is confusing ("Ronaldo" -> "Ronaldo Nazário").
+    for q, name in read_json(ETL_DIR / "curated" / "display_names.json", {}).items():
+        if q in cand_by_qid and not q.startswith("_"):
+            c = cand_by_qid[q]
+            alias_src[q] = [c.name] + alias_src[q]
+            c.name = name
+    # Hand-curated display names (data/prompts/entities_extra.json) beat Wikidata labels
+    # ("Liverpool" rather than "Liverpool F.C."); the label stays as an alias.
+    extra_names = {e["id"]: e["canonicalName"] for e in extra if e.get("canonicalName")}
+    for c in cands:
+        name = extra_names.get(c.id)  # type: ignore[arg-type]
+        if name and name != c.name:
+            alias_src[c.qid] = [c.name] + alias_src[c.qid]
+            c.name = name
 
     # -------- aliases --------
     log("aliases ...")
@@ -289,9 +313,14 @@ def build(args: argparse.Namespace) -> None:
     # -------- merge + write --------
     etl_entities = [
         {"id": c.id, "kind": c.kind, "canonicalName": c.name, "wikidataId": c.qid
-         if c.qid.startswith("Q") else None, "popularity": int(c.popularity)}
+         if c.qid.startswith("Q") else None, "popularity": popularity_score(c.popularity)}
         for c in cands
     ]
+    # A pre-existing (hand-curated) display name that the ETL replaces stays as an alias.
+    for c in cands:
+        old = by_id.get(c.id)
+        if old and normalize(old["canonicalName"]) != normalize(c.name):
+            etl_alias_rows.append((c.id, old["canonicalName"]))  # type: ignore[arg-type]
     entities = merge_entities(etl_entities, existing_all)
     prev_alias_rows = [(a["entityId"], a["alias"]) for a in existing_aliases + extra_aliases]
     alias_rows = merge_aliases(etl_alias_rows, prev_alias_rows, entities, blocked)

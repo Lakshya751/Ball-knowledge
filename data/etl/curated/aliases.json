@@ -1,6 +1,6 @@
 [
   {"kind": "player", "name": "Cristiano Ronaldo", "aliases": ["CR7", "Cristiano", "Ronaldo"]},
-  {"kind": "player", "name": "Ronaldo", "aliases": ["R9", "Ronaldo Nazário", "O Fenômeno", "El Fenómeno", "Brazilian Ronaldo"]},
+  {"qid": "Q529207", "aliases": ["R9", "Ronaldo", "O Fenômeno", "El Fenómeno", "Brazilian Ronaldo"]},
   {"kind": "player", "name": "Ronaldinho", "aliases": ["Ronaldinho Gaúcho", "R10", "Ronaldo de Assis Moreira"]},
   {"kind": "player", "name": "Kaká", "aliases": ["Ricardo Kaká", "Ricardo Izecson dos Santos Leite"]},
   {"kind": "player", "name": "Lionel Messi", "aliases": ["Messi", "Leo Messi", "La Pulga"]},

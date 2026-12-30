@@ -183,26 +183,42 @@ def fetch_sitelinks(sq: Sparql, qids: List[str], name: str, batch: int = 1500) -
 
 def fetch_manager_stints(sq: Sparql, teams: List[str], min_sitelinks: int,
                          batch: int = 40) -> List[Stint]:
-    """Head coach stints, from the team side (P286) and the person side (P6087)."""
+    """Head coach stints, from the team side (P286) and the person side (P6087).
+
+    Two separate queries per batch: a UNION of both made the query planner scan all of P6087.
+    P6087 statements with a role qualifier (P2868) are kept only for head-coach-like roles.
+    """
     stints: List[Stint] = []
-    roles = " ".join("wd:" + r for r in HEAD_COACH_ROLES)
+    allowed = set(HEAD_COACH_ROLES)
     for i, part in enumerate(chunks(sorted(teams), batch)):
-        query = """
+        team_side = """
 SELECT ?m ?team ?start ?end WHERE {
   %s
-  {
-    ?team p:P286 ?st . ?st ps:P286 ?m .
-  } UNION {
-    ?m p:P6087 ?st . ?st ps:P6087 ?team .
-    OPTIONAL { ?st pq:P2868 ?role }
-    FILTER(!BOUND(?role) || ?role IN (%s))
-  }
+  ?team p:P286 ?st . ?st ps:P286 ?m .
   ?m wikibase:sitelinks ?sl . FILTER(?sl >= %d)
   OPTIONAL { ?st pq:P580 ?start }
   OPTIONAL { ?st pq:P582 ?end }
-}""" % (values_clause("team", part), roles.replace(" ", ", "), min_sitelinks)
-        for row in sq.query(query, "manager-stints-%04d" % i):
-            if not row["m"].startswith("Q"):
+}""" % (values_clause("team", part), min_sitelinks)
+        person_side = """
+SELECT ?m ?team ?st ?start ?end ?role WHERE {
+  %s
+  ?st ps:P6087 ?team . ?m p:P6087 ?st .
+  ?m wikibase:sitelinks ?sl . FILTER(?sl >= %d)
+  OPTIONAL { ?st pq:P2868 ?role }
+  OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?st pq:P582 ?end }
+}""" % (values_clause("team", part), min_sitelinks)
+        for row in sq.query(team_side, "manager-team-side-%04d" % i):
+            if row["m"].startswith("Q"):
+                stints.append(Stint(row["m"], row["team"], _year(row.get("start")), _year(row.get("end"))))
+        statements: Dict[str, dict] = {}
+        for row in sq.query(person_side, "manager-person-side-%04d" % i):
+            s = statements.setdefault(row["st"], {"row": row, "roles": set()})
+            if "role" in row:
+                s["roles"].add(row["role"])
+        for s in statements.values():
+            row = s["row"]
+            if s["roles"] and not (s["roles"] & allowed):
                 continue
             stints.append(Stint(row["m"], row["team"], _year(row.get("start")), _year(row.get("end"))))
     return stints
