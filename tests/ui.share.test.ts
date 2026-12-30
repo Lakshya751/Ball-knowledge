@@ -1,6 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import type { PlayResult, PromptResult, Tier } from "@/lib/types";
-import { buildShareText, emojiGrid, shareText } from "@/lib/client/share";
+import { COMMENTARY } from "@/lib/client/commentary";
+import {
+  SHARE_MAX_LENGTH,
+  bestKick,
+  buildShareText,
+  kickLine,
+  rareGoals,
+  reportCommentary,
+  shareText,
+} from "@/lib/client/share";
 
 function row(position: number, tier: Tier | null, points = 0): PromptResult {
   return {
@@ -18,37 +27,72 @@ function row(position: number, tier: Tier | null, points = 0): PromptResult {
 const result: PlayResult = {
   playId: "play",
   date: "2027-01-01",
-  totalScore: 412,
+  totalScore: 312,
   final: false,
   results: [
-    row(3, "hidden-gem", 92),
-    row(1, "tap-in", 34),
-    row(2, "worldie", 81),
-    row(4, "ball-knowledge", 99),
+    row(3, "hidden-gem", 60),
+    row(1, "tap-in", 8),
+    row(2, "worldie", 30),
+    row(4, "ball-knowledge", 92),
     row(5, null),
-    row(6, "tap-in", 40),
-    row(7, "worldie", 66),
+    row(6, "tap-in", 9),
+    row(7, "ball-knowledge", 100),
   ],
 };
 
-describe("share text", () => {
-  it("builds the emoji grid in position order", () => {
-    expect(emojiGrid(result.results)).toBe("🟩🟦🟪🟨⬛🟩🟦");
+describe("match report share text", () => {
+  it("codes each kick by tier in position order", () => {
+    expect(kickLine(result.results)).toBe("👟🚀🎯🥅❌👟🥅");
   });
 
-  it("includes date, score, correct count, grid and URL with no spoilers", () => {
+  it("counts Top Bin + Ball Knowledge as rare goals", () => {
+    expect(rareGoals(result.results)).toBe(3);
+    expect(rareGoals([row(1, "tap-in", 5), row(2, null)])).toBe(0);
+  });
+
+  it("picks the best kick by tier, then points", () => {
+    expect(bestKick(result.results)?.position).toBe(7);
+    expect(bestKick([row(1, null)])).toBeNull();
+  });
+
+  it("builds the match report with no spoilers", () => {
     const text = buildShareText(result, "https://ballknowledge.example");
-    expect(text).toBe(
-      ["Ball Knowledge ⚽ 2027-01-01", "412 pts · 6/7", "🟩🟦🟪🟨⬛🟩🟦", "https://ballknowledge.example"].join("\n"),
-    );
+    const lines = text.split("\n");
+    expect(lines[0]).toBe("Ball Knowledge FC 3–0 2027-01-01");
+    expect(lines[1]).toBe("🏟️ 312 pts · 6/7 on target");
+    expect(lines[2]).toBe("👟🚀🎯🥅❌👟🥅");
+    expect(lines[3]).toBe(`🎙️ "${reportCommentary(result)}"`);
+    expect(COMMENTARY["ball-knowledge"]).toContain(reportCommentary(result));
+    expect(lines[4]).toBe("https://ballknowledge.example");
     expect(text).not.toContain("Answer");
     expect(text).not.toContain("Prompt");
   });
 
-  it("omits the URL line when none is given", () => {
-    expect(buildShareText(result, "").split("\n")).toHaveLength(3);
+  it("uses a miss line when nothing scored", () => {
+    const blank: PlayResult = { ...result, totalScore: 0, results: [1, 2, 3, 4, 5, 6, 7].map((p) => row(p, null)) };
+    const text = buildShareText(blank, "");
+    expect(text.split("\n")[0]).toBe("Ball Knowledge FC 0–0 2027-01-01");
+    expect(COMMENTARY.wrong).toContain(reportCommentary(blank));
+    expect(text.split("\n")).toHaveLength(4);
   });
 
+  it("stays tweet-sized for every possible commentary line", () => {
+    const url = "https://ball-knowledge.example.com";
+    for (const tier of ["tap-in", "worldie", "hidden-gem", "ball-knowledge"] as const) {
+      for (let d = 1; d <= 28; d++) {
+        const r: PlayResult = {
+          ...result,
+          date: `2027-01-${String(d).padStart(2, "0")}`,
+          totalScore: 700,
+          results: [1, 2, 3, 4, 5, 6, 7].map((p) => row(p, tier, 100)),
+        };
+        expect(buildShareText(r, url).length).toBeLessThanOrEqual(SHARE_MAX_LENGTH);
+      }
+    }
+  });
+});
+
+describe("shareText", () => {
   it("prefers the native share sheet on touch devices", async () => {
     const share = vi.fn(async () => {});
     const clipboardWrite = vi.fn(async () => {});

@@ -12,14 +12,14 @@
   "notes": "Complete through Euro 2024 (next: 2028).",
   "answers": [
     ["country:soviet-union", 1],
-    ["country:spain", 1.3],
-    ["country:italy", 1],
-    ["country:germany", 1],
+    ["country:spain", 2.6],
+    ["country:italy", 1.6],
+    ["country:germany", 1.3],
     ["country:czechoslovakia", 1],
-    ["country:france", 1],
-    ["country:netherlands", 1],
-    ["country:denmark", 2],
-    ["country:greece", 2],
+    ["country:france", 1.2],
+    ["country:netherlands", 0.9],
+    ["country:denmark", 0.45],
+    ["country:greece", 0.9],
     ["country:portugal", 1.3]
   ]
 }

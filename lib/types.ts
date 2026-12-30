@@ -107,15 +107,28 @@ export interface AnswerCount {
 // ---------------------------------------------------------------------------
 
 /** Rarity tiers, most common -> rarest. */
-export type Tier = "tap-in" | "worldie" | "hidden-gem" | "ball-knowledge";
+export type Tier = "tap-in" | "header" | "worldie" | "hidden-gem" | "ball-knowledge";
 
-export const TIERS: readonly Tier[] = ["tap-in", "worldie", "hidden-gem", "ball-knowledge"];
+export const TIERS: readonly Tier[] = ["tap-in", "header", "worldie", "hidden-gem", "ball-knowledge"];
 
 export const TIER_LABELS: Record<Tier, string> = {
   "tap-in": "Tap-in",
-  worldie: "Worldie",
-  "hidden-gem": "Hidden Gem",
+  header: "Header",
+  worldie: "Screamer",
+  "hidden-gem": "Top Bin",
   "ball-knowledge": "Ball Knowledge",
+};
+
+/**
+ * Fixed points per tier (internal ids kept for DB compatibility:
+ * worldie = "Screamer", hidden-gem = "Top Bin").
+ */
+export const TIER_POINTS: Record<Tier, number> = {
+  "tap-in": 10,
+  header: 40,
+  worldie: 65,
+  "hidden-gem": 85,
+  "ball-knowledge": 100,
 };
 
 // ---------------------------------------------------------------------------
@@ -131,6 +144,30 @@ export interface DailyPrompt {
   timeLimitSeconds: number;
 }
 
+/** Where a prompt stands for this play (GET /api/daily `progress`). */
+export type PromptStatus = "unstarted" | "active" | "scored" | "missed";
+
+/** Server-side progress of one prompt in this play, so a reload resumes exactly. */
+export interface PromptProgress {
+  promptId: string;
+  /** 1..7 */
+  position: number;
+  /**
+   * unstarted: clock never started. active: clock running (msRemaining > 0).
+   * scored: a correct answer is locked in (never replay it). missed: clock ran
+   * out (or attempt cap hit) without a correct answer.
+   */
+  status: PromptStatus;
+  /** Provisional points of the locked-in answer (0 unless scored). */
+  points: number;
+  tier: Tier | null;
+  canonicalName: string | null;
+  /** Ms left on the clock for an active prompt, else null. */
+  msRemaining: number | null;
+  /** Submissions (right or wrong) already used on this prompt. */
+  attempts: number;
+}
+
 /** GET /api/daily */
 export interface DailyResponse {
   date: IsoDate;
@@ -138,6 +175,8 @@ export interface DailyResponse {
   prompts: DailyPrompt[];
   /** True if this device already finished today's daily. */
   finished: boolean;
+  /** Per-prompt progress of this play, in position order (additive, optional). */
+  progress?: PromptProgress[];
 }
 
 /** POST /api/start request body: starts the server-side clock for one prompt. */
@@ -182,6 +221,12 @@ export interface AnswerResponse {
    * Absent when correct, alreadyUsed or timedOut.
    */
   reason?: AnswerRejectReason;
+  /**
+   * With reason "ambiguous" only (additive, optional): up to 4 canonical names
+   * the input could mean, ALL from this prompt's answer set (e.g. "Ronaldo" ->
+   * "Cristiano Ronaldo", "Ronaldo Nazário"). Submitting one is a normal guess.
+   */
+  candidates?: string[];
 }
 
 export type AnswerRejectReason = "ambiguous" | "not-in-answer-set" | "unrecognized";
@@ -236,6 +281,38 @@ export interface DailyResultsResponse {
   }>;
 }
 
+/** One accepted answer in the full reveal. */
+export interface RevealAnswer {
+  entityId: string;
+  canonicalName: string;
+  tier: Tier;
+  /** Fixed tier points (10/40/65/85/100) for this answer right now. */
+  points: number;
+  /** Blended share used for the tier (0..1). */
+  share: number;
+  /** Real players who gave this answer (0 if nobody yet). */
+  count: number;
+}
+
+/**
+ * GET /api/reveal/:date/:promptId response: EVERY accepted answer for one
+ * prompt. Only served once this device has finished its play for `date`, or
+ * for dates before today (UTC); otherwise 403 `not_revealed`.
+ */
+export interface RevealResponse {
+  date: IsoDate;
+  promptId: string;
+  position: number;
+  text: string;
+  final: boolean;
+  /** Correct answers submitted by all players for this prompt. */
+  totalAnswers: number;
+  /** The answer this device scored with on this prompt, if any. */
+  yourEntityId: string | null;
+  /** Sorted by points desc (rarest first), then canonicalName. */
+  answers: RevealAnswer[];
+}
+
 /** Standard error body for all API routes. */
 export interface ApiError {
   error: string;
@@ -247,5 +324,6 @@ export interface ApiError {
     | "no_daily"
     | "rate_limited"
     | "unauthorized"
+    | "not_revealed"
     | "internal";
 }

@@ -1,0 +1,28 @@
+{
+  "id": "world-cup-nations-s",
+  "text": "Name a country beginning with 'S' (in English) that has played at a men's World Cup",
+  "category": "wordplay",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/National_team_appearances_in_the_FIFA_World_Cup"
+  ],
+  "notes": "Up to and including 2026. Uses common English names (South Korea, not Korea Republic).",
+  "answers": [
+    ["country:spain", 1.6],
+    ["country:sweden", 1],
+    ["country:switzerland", 1],
+    ["country:scotland", 1.2],
+    ["country:serbia", 1],
+    ["country:south-korea", 0.9],
+    ["country:saudi-arabia", 1],
+    ["country:senegal", 1],
+    ["country:south-africa", 1],
+    ["country:slovakia", 1],
+    ["country:slovenia", 1],
+    ["country:soviet-union", 1],
+    ["country:serbia-and-montenegro", 1]
+  ]
+}

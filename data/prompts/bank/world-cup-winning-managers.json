@@ -26,11 +26,11 @@
     ["manager:aime-jacquet", 1],
     ["manager:luiz-felipe-scolari", 1],
     ["manager:marcello-lippi", 1],
-    ["manager:vicente-del-bosque", 1],
-    ["manager:joachim-low", 1],
+    ["manager:vicente-del-bosque", 1.6],
+    ["manager:joachim-low", 2.6],
     ["manager:didier-deschamps", 1.5],
-    ["manager:lionel-scaloni", 1.5],
-    ["manager:luis-de-la-fuente", 1],
+    ["manager:lionel-scaloni", 1.3],
+    ["manager:luis-de-la-fuente", 1.8],
     ["player:franz-beckenbauer", 0.6]
   ]
 }

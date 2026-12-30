@@ -11,10 +11,10 @@
   ],
   "notes": "Great Britain won 1900/1908/1912; England accepted too because those GB sides were English FA amateur teams. Canada (Galt FC) 1904.",
   "answers": [
-    ["country:great-britain", 1],
+    ["country:great-britain", 2.5],
     ["country:england", 0.3],
     ["country:canada", 1],
-    ["country:belgium", 1],
+    ["country:belgium", 0.4],
     ["country:uruguay", 1],
     ["country:italy", 1],
     ["country:sweden", 1],

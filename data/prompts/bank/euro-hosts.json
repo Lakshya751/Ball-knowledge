@@ -1,0 +1,35 @@
+{
+  "id": "euro-hosts",
+  "text": "Name a country that has hosted or co-hosted matches at a men's Euros (up to and including 2024)",
+  "category": "euros",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/UEFA_European_Championship#Hosts"
+  ],
+  "notes": "Euro 2020 was played in 11 cities: London, Glasgow, Munich, Rome, Seville, Amsterdam, Copenhagen, Budapest, Bucharest, St Petersburg, Baku. Euro 2028 (UK & Ireland) not yet played. West Germany 1988 via alias.",
+  "answers": [
+    ["country:france", 1.2],
+    ["country:spain", 1],
+    ["country:italy", 1],
+    ["country:belgium", 1],
+    ["country:yugoslavia", 1],
+    ["country:germany", 1.5],
+    ["country:england", 1.5],
+    ["country:sweden", 1],
+    ["country:netherlands", 1],
+    ["country:portugal", 1.2],
+    ["country:austria", 1],
+    ["country:switzerland", 1],
+    ["country:poland", 1],
+    ["country:ukraine", 1],
+    ["country:denmark", 1],
+    ["country:hungary", 1],
+    ["country:romania", 1],
+    ["country:russia", 1],
+    ["country:azerbaijan", 1],
+    ["country:scotland", 1]
+  ]
+}

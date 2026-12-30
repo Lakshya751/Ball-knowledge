@@ -44,6 +44,22 @@ Response `200` — `DailyResponse`
   ]
 }
 ```
+`progress` (additive, optional) gives this play's state per prompt so a reloaded client resumes
+exactly (`PromptProgress` in `lib/types.ts`):
+```json
+"progress": [
+  { "promptId": "…", "position": 1, "status": "scored", "points": 40, "tier": "header",
+    "canonicalName": "Brazil", "msRemaining": null, "attempts": 2 },
+  { "promptId": "…", "position": 2, "status": "active", "points": 0, "tier": null,
+    "canonicalName": null, "msRemaining": 12450, "attempts": 1 },
+  { "promptId": "…", "position": 3, "status": "unstarted", "points": 0, "tier": null,
+    "canonicalName": null, "msRemaining": null, "attempts": 0 }
+]
+```
+`status`: `unstarted` (clock never started), `active` (clock running), `scored` (a correct answer is
+locked in: never replay it), `missed` (clock ran out or the attempt cap was hit). `points`/`tier` are
+the provisional values stored with the correct answer.
+
 Errors: `404 no_daily` if nothing is scheduled for today.
 
 ## `POST /api/start`
@@ -77,6 +93,14 @@ Response `200` — `AnswerResponse`
   - `"unrecognized"`: nothing we know.
 
   `reason` is absent on correct, `alreadyUsed` and `timedOut` responses.
+- With `reason: "ambiguous"`, the response may include `candidates` (additive, optional): up to 4
+  canonical names the input could mean, most popular first. They are included only when every
+  candidate is in this prompt's answer set (so nothing outside it leaks). Submitting one is an
+  ordinary guess under the same rules (timer, attempt cap, first correct answer locks the prompt).
+  ```json
+  { "correct": false, "points": 0, "tier": null, "msRemaining": 15200, "reason": "ambiguous",
+    "candidates": ["Cristiano Ronaldo", "Ronaldo Nazário"] }
+  ```
 
 `points` and `tier` are **provisional**: they are recomputed at the end of the day.
 Every submission, including wrong ones, is stored (wrong ones feed the alias review loop).
@@ -124,6 +148,18 @@ play; otherwise it is `[]`. It lists at most 10 answers that were actually given
 valid answers). `final` is true once the UTC day is over. Errors: `400 bad_request` (bad date, or a
 date in the future), `404 no_daily`.
 
+## `GET /api/reveal/:date/:promptId`
+
+Every accepted answer for one prompt of `date`, with its tier, points, share and
+real-player count (`RevealResponse` in `lib/types.ts`), sorted rarest first.
+
+- **Only after the play is over.** Served if this device has finished its play for
+  `date`, or if `date` is before today (UTC). Otherwise `403 not_revealed`.
+  Answer sets must never reach a client that can still play that prompt.
+- `404 not_found` if `promptId` isn't scheduled on `date`. `400 bad_request` for a malformed or future date.
+- `yourEntityId` is the entity this device scored with on the prompt (null if it missed).
+- Points and tiers use the same scorer as `/api/results` (live blend, or final after recompute).
+
 ## `GET /api/cron/recompute` (server-to-server)
 
 End-of-day job for Vercel Cron. Requires `Authorization: Bearer $CRON_SECRET` (`401 unauthorized`
@@ -134,10 +170,6 @@ Response `200` `{ "date": "…", "prompts": 7, "scoredAnswers": 812, "plays": 53
 
 ## Scoring (reference)
 
-See PLAN.md §1 and `lib/scoring.ts`: `points = round(100 * (1 - share)^2)`; tiers by share:
-`> 20%` tap-in, `5–20%` worldie, `1–5%` hidden-gem, `< 1%` ball-knowledge. Below
-`PRIOR_BLEND_THRESHOLD` (200) answers, the share is blended with a popularity prior:
-`share = a * count/total + (1 - a) * priorShare` with `a = min(1, total / 200)` and
-`priorShare = popularity * priorWeight / sum over the answer set`.
-Tier boundaries: `share > 0.20` tap-in, `0.05 <= share <= 0.20` worldie, `0.01 <= share < 0.05`
-hidden-gem, `share < 0.01` ball-knowledge.
+See PLAN.md §1 and `lib/scoring.ts`. There are five tiers with fixed points (10/40/65/85/100), assigned by **rank**: answers are sorted most common first, and the midpoint of each answer's cumulative share picks the tier: ≤50% tap-in, ≤75% header, ≤88% worldie ("Screamer"), ≤97% hidden-gem ("Top Bin"), otherwise ball-knowledge (`RANK_BANDS`). `share` in responses is still the answer's own blended share. Below `PRIOR_BLEND_THRESHOLD` (200) answers, the share is
+blended with a popularity prior: `share = a * count/total + (1 - a) * priorShare` with
+`a = min(1, total / 200)` and `priorShare = (popularity * priorWeight)^1.5 / sum over the answer set`.

@@ -1,0 +1,36 @@
+{
+  "id": "england-managers",
+  "text": "Name a man who has managed the England men's team (including caretakers)",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/England_national_football_team_manager"
+  ],
+  "notes": "21 people since the post was created in 1946, up to December 2026.",
+  "answers": [
+    ["manager:walter-winterbottom", 1],
+    ["manager:alf-ramsey", 1],
+    ["manager:joe-mercer", 1],
+    ["manager:don-revie", 1],
+    ["manager:ron-greenwood", 1],
+    ["manager:bobby-robson", 1],
+    ["manager:graham-taylor", 1],
+    ["manager:terry-venables", 1],
+    ["manager:howard-wilkinson", 1],
+    ["manager:peter-taylor", 1],
+    ["manager:sven-goran-eriksson", 1],
+    ["manager:steve-mcclaren", 1],
+    ["manager:fabio-capello", 1],
+    ["manager:roy-hodgson", 1],
+    ["manager:sam-allardyce", 1],
+    ["manager:gareth-southgate", 1],
+    ["manager:lee-carsley", 1],
+    ["manager:thomas-tuchel", 1],
+    ["player:glenn-hoddle", 1],
+    ["player:kevin-keegan", 1],
+    ["player:stuart-pearce", 1]
+  ]
+}

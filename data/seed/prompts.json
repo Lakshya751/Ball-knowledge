@@ -49,9 +49,37 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "brazil-2002-squad",
+    "text": "Name a player in Brazil's 2002 World Cup-winning squad",
+    "category": "world-cup-squad",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "bundesliga-2026-27-clubs",
+    "text": "Name a club in the 2026/27 Bundesliga",
+    "category": "bundesliga",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "bundesliga-champions",
     "text": "Name a club that has won the Bundesliga (up to and including 2025/26)",
     "category": "bundesliga",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "celtic-and-rangers",
+    "text": "Name a player who played for both Celtic and Rangers",
+    "category": "club-overlap",
+    "difficulty": 5,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "champions-league-2026-27-clubs",
+    "text": "Name a club playing in the 2026/27 Champions League league phase",
+    "category": "champions-league",
     "difficulty": 2,
     "createdAt": "2026-12-30T00:00:00Z"
   },
@@ -63,10 +91,24 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "concacaf-world-cup-nations",
+    "text": "Name a country from North/Central America or the Caribbean that has played at a men's World Cup",
+    "category": "world-cup",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "copa-america-winners",
     "text": "Name a country that has won the Copa América (up to and including 2024)",
     "category": "copa-america",
     "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "copa-del-rey-winners",
+    "text": "Name a club that has won the Copa del Rey (up to and including 2026)",
+    "category": "copa-del-rey",
+    "difficulty": 4,
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
@@ -84,6 +126,48 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "dfb-pokal-winners",
+    "text": "Name a club that has won the German Cup (DFB-Pokal, including the pre-war Tschammerpokal)",
+    "category": "dfb-pokal",
+    "difficulty": 5,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "england-1966-squad",
+    "text": "Name a player in England's 1966 World Cup-winning squad",
+    "category": "world-cup-squad",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "england-centurions",
+    "text": "Name a man who has won 100 or more caps for England",
+    "category": "england",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "england-managers",
+    "text": "Name a man who has managed the England men's team (including caretakers)",
+    "category": "managers",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "england-women-euro-2022-squad",
+    "text": "Name a player in England's Women's Euro 2022-winning squad",
+    "category": "womens",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "euro-hosts",
+    "text": "Name a country that has hosted or co-hosted matches at a men's Euros (up to and including 2024)",
+    "category": "euros",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "euro-nations",
     "text": "Name a country that has played at a men's Euros finals tournament (up to and including Euro 2024)",
     "category": "euros",
@@ -95,6 +179,13 @@
     "text": "Name a country that has won the men's European Championship (the Euros)",
     "category": "euros",
     "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "european-cup-final-losers",
+    "text": "Name a club that has lost a European Cup / Champions League final but never won one",
+    "category": "champions-league",
+    "difficulty": 5,
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
@@ -126,10 +217,66 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "golden-boy-winners",
+    "text": "Name a player who has won the Golden Boy award for Europe's best young player (up to and including 2026)",
+    "category": "awards",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "la-liga-champions",
     "text": "Name a club that has won La Liga (up to and including 2025/26)",
     "category": "la-liga",
     "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "league-cup-winners",
+    "text": "Name a club that has won the English League Cup (up to and including 2026)",
+    "category": "league-cup",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "ligue-1-champions",
+    "text": "Name a club that has won the French top-flight title (Ligue 1 / Division 1)",
+    "category": "ligue-1",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "liverpool-and-everton",
+    "text": "Name a player who played for both Liverpool and Everton",
+    "category": "club-overlap",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "manchester-united-and-city",
+    "text": "Name a player who played for both Manchester United and Manchester City",
+    "category": "club-overlap",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "manchester-united-and-real-madrid",
+    "text": "Name a player who played for both Manchester United and Real Madrid",
+    "category": "club-overlap",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "manchester-united-managers",
+    "text": "Name a Manchester United manager since 1945 (including caretakers)",
+    "category": "managers",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "mls-2026-clubs",
+    "text": "Name a club that played in Major League Soccer (MLS) in 2026",
+    "category": "mls",
+    "difficulty": 3,
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
@@ -141,9 +288,16 @@
   },
   {
     "id": "premier-league-100-goals",
-    "text": "Name a player who has scored 100 or more Premier League goals (as of December 2026)",
+    "text": "Name a player who has scored 100 or more Premier League goals (up to the end of the 2025/26 season)",
     "category": "premier-league",
     "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "premier-league-city-clubs",
+    "text": "Name a club with 'City' in its name that has played in the Premier League",
+    "category": "wordplay",
+    "difficulty": 1,
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
@@ -161,6 +315,27 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "premier-league-golden-glove",
+    "text": "Name a goalkeeper who has won or shared the Premier League Golden Glove (up to and including 2025/26)",
+    "category": "awards",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "premier-league-one-word-clubs",
+    "text": "Name a Premier League club whose name is a single word (like Chelsea)",
+    "category": "wordplay",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "premier-league-player-of-the-season",
+    "text": "Name a player who has won the Premier League Player of the Season award (up to and including 2025/26)",
+    "category": "awards",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "premier-league-winning-managers",
     "text": "Name a manager who has won the Premier League (up to and including 2025/26)",
     "category": "managers",
@@ -168,10 +343,24 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "primeira-liga-2026-27-clubs",
+    "text": "Name a club in Portugal's top division (Primeira Liga) in 2026/27",
+    "category": "portugal",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "scottish-champions",
     "text": "Name a club that has won the Scottish top-flight league title (up to and including 2025/26)",
     "category": "scotland",
     "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "serie-a-2026-27-clubs",
+    "text": "Name a club in the 2026/27 Serie A",
+    "category": "serie-a",
+    "difficulty": 2,
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
@@ -189,9 +378,51 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "spain-women-2023-squad",
+    "text": "Name a player in Spain's 2023 Women's World Cup-winning squad",
+    "category": "womens",
+    "difficulty": 5,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "uefa-cup-winners",
     "text": "Name a club that has won the UEFA Cup / Europa League (up to and including 2025/26)",
     "category": "europa-league",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "womens-player-of-the-year",
+    "text": "Name a player who has won FIFA's women's world player award or the women's Ballon d'Or",
+    "category": "womens",
+    "difficulty": 3,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "womens-world-cup-nations",
+    "text": "Name a country that has played at a FIFA Women's World Cup (up to and including 2023)",
+    "category": "womens",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "womens-world-cup-top-scorers",
+    "text": "Name a player who finished as (joint) top scorer at a Women's World Cup",
+    "category": "womens",
+    "difficulty": 5,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "world-cup-2026-teams",
+    "text": "Name a country that played at the 2026 men's World Cup",
+    "category": "world-cup",
+    "difficulty": 1,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "world-cup-final-scorers",
+    "text": "Name a player who has scored in a men's World Cup final",
+    "category": "world-cup",
     "difficulty": 4,
     "createdAt": "2026-12-30T00:00:00Z"
   },
@@ -203,9 +434,23 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "world-cup-golden-ball",
+    "text": "Name a player who has won the Golden Ball (best player) at a men's World Cup",
+    "category": "world-cup",
+    "difficulty": 4,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
     "id": "world-cup-hosts",
     "text": "Name a country that has hosted or co-hosted a men's World Cup (up to and including 2026)",
     "category": "world-cup",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "world-cup-nations-s",
+    "text": "Name a country beginning with 'S' (in English) that has played at a men's World Cup",
+    "category": "wordplay",
     "difficulty": 2,
     "createdAt": "2026-12-30T00:00:00Z"
   },

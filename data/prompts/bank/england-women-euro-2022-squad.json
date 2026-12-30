@@ -1,0 +1,38 @@
+{
+  "id": "england-women-euro-2022-squad",
+  "text": "Name a player in England's Women's Euro 2022-winning squad",
+  "category": "womens",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/UEFA_Women%27s_Euro_2022_squads#England"
+  ],
+  "notes": "23-player squad.",
+  "answers": [
+    ["player:mary-earps", 1],
+    ["player:hannah-hampton", 1],
+    ["player:ellie-roebuck", 1],
+    ["player:lucy-bronze", 1],
+    ["player:rachel-daly", 1],
+    ["player:alex-greenwood", 1],
+    ["player:millie-bright", 1],
+    ["player:jess-carter", 1],
+    ["player:demi-stokes", 1],
+    ["player:lotte-wubben-moy", 1],
+    ["player:keira-walsh", 1],
+    ["player:leah-williamson", 1.2],
+    ["player:georgia-stanway", 1],
+    ["player:fran-kirby", 1],
+    ["player:jill-scott", 1],
+    ["player:ella-toone", 1],
+    ["player:beth-mead", 1.3],
+    ["player:ellen-white", 1],
+    ["player:lauren-hemp", 1],
+    ["player:nikita-parris", 1],
+    ["player:chloe-kelly", 1.6],
+    ["player:beth-england", 1],
+    ["player:alessia-russo", 1]
+  ]
+}

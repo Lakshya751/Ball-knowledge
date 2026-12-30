@@ -1,4 +1,4 @@
-/** Big countdown bar. `msLeft` null = not started yet (shows a full bar). */
+/** Chunky countdown bar. `msLeft` null = not started yet (shows a full bar). */
 export function TimerBar({ msLeft, totalMs }: { msLeft: number | null; totalMs: number }) {
   const left = msLeft ?? totalMs;
   const fraction = totalMs > 0 ? Math.min(1, Math.max(0, left / totalMs)) : 0;
@@ -21,15 +21,15 @@ export function TimerBar({ msLeft, totalMs }: { msLeft: number | null; totalMs: 
         <div
           className="bk-timer-fill"
           data-urgent={urgent}
-          style={{ transform: `scaleX(${fraction})`, transition: "transform 100ms linear, background-color 300ms ease" }}
+          style={{ transform: `scaleX(${fraction})`, transition: "transform 100ms linear" }}
         />
       </div>
       <span
-        className="bk-display w-12 text-right text-3xl tabular-nums"
-        style={{ color: urgent ? "var(--bk-danger)" : undefined }}
+        className="bk-digit text-2xl"
+        style={urgent ? { color: "var(--danger)", textShadow: "0 0 10px rgb(255 59 92 / 0.6)" } : undefined}
         aria-hidden="true"
       >
-        {seconds}
+        {String(seconds).padStart(2, "0")}
       </span>
       <span className="bk-sr-only" aria-live="polite">
         {milestone}

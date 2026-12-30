@@ -5,7 +5,9 @@
  * explicitly, so the whole flow is testable without Next.js. Route handlers in
  * app/api/** are thin wrappers (see lib/game/http.ts).
  *
- * Contract: docs/API.md. Never return answer sets, aliases or candidate lists.
+ * Contract: docs/API.md. Never return answer sets or aliases. The only answer
+ * names a client sees before finishing are the up-to-4 "Did you mean" candidates
+ * for an ambiguous input, and those always come from the prompt's own answer set.
  */
 import { isIsoDate, todayUtc } from "../date";
 import { normalize } from "../normalize";
@@ -20,6 +22,7 @@ import {
   type IsoDate,
   type Play,
   type PlayResult,
+  type PromptProgress,
   type PromptResult,
   type ScheduleEntry,
   type StartPromptResponse,
@@ -32,6 +35,8 @@ import { alreadyFinished, badRequest, noDaily, rateLimited } from "./errors";
 export const MAX_ATTEMPTS_PER_PROMPT = 30;
 /** Max raw input length (characters). */
 export const MAX_INPUT_LENGTH = 100;
+/** Max "Did you mean" candidates returned for an ambiguous input. */
+export const MAX_CANDIDATES = 4;
 /** Popular answers revealed per prompt on results. */
 export const TOP_ANSWERS_LIMIT = 10;
 
@@ -110,10 +115,12 @@ export async function getDaily(
   const schedule = await requireSchedule(repo, date);
   const prompts = await Promise.all(schedule.map((s) => repo.getPrompt(s.promptId)));
   const play = await repo.getOrCreatePlay(deviceId, date);
+  const progress = await playProgress(repo, play, schedule, now);
   return {
     date,
     playId: play.id,
     finished: play.finishedAt !== null,
+    progress,
     prompts: schedule.flatMap((s, i) => {
       const p = prompts[i];
       return p
@@ -121,6 +128,52 @@ export async function getDaily(
         : [];
     }),
   };
+}
+
+/**
+ * Where each prompt of a play stands, so a reloaded client can resume exactly:
+ * scored prompts are never replayed, an active prompt keeps its running clock.
+ */
+export async function playProgress(
+  repo: GameRepository,
+  play: Play,
+  schedule: readonly ScheduleEntry[],
+  now: Date,
+): Promise<PromptProgress[]> {
+  const submissions = await repo.getSubmissions(play.id);
+  return Promise.all(
+    schedule.map(async (entry): Promise<PromptProgress> => {
+      const subs = submissions.filter((s) => s.promptId === entry.promptId);
+      const hit = subs.find((s) => s.isCorrect);
+      const base = { promptId: entry.promptId, position: entry.position, attempts: subs.length };
+      if (hit) {
+        const ctx = hit.entityId ? await getPromptContext(repo, entry.promptId) : null;
+        return {
+          ...base,
+          status: "scored",
+          points: hit.points,
+          tier: hit.tier,
+          canonicalName: (hit.entityId && ctx?.entities.get(hit.entityId)?.canonicalName) || hit.rawInput,
+          msRemaining: null,
+        };
+      }
+      const startedAt = await repo.getPromptStart(play.id, entry.promptId);
+      const left = startedAt ? msRemainingAt(startedAt, now) : null;
+      const status: PromptProgress["status"] = !startedAt
+        ? "unstarted"
+        : left === 0 || subs.length >= MAX_ATTEMPTS_PER_PROMPT || play.finishedAt
+          ? "missed"
+          : "active";
+      return {
+        ...base,
+        status,
+        points: 0,
+        tier: null,
+        canonicalName: null,
+        msRemaining: status === "active" ? left : null,
+      };
+    }),
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -157,12 +210,28 @@ export interface AnswerInput {
 
 type Judgement =
   | { correct: true; entityId: string }
-  | { correct: false; entityId: string | null; reason: AnswerRejectReason };
+  | { correct: false; entityId: string | null; reason: AnswerRejectReason; candidates?: string[] };
+
+/**
+ * "Did you mean" names for an ambiguous exact-stage match: only when every
+ * candidate is in the prompt's answer set (so nothing outside it leaks), most
+ * popular first, capped at MAX_CANDIDATES.
+ */
+export function ambiguityCandidates(
+  ctx: Pick<PromptContext, "matcher">,
+  entities: ReadonlyArray<{ id: string; canonicalName: string }>,
+): string[] | undefined {
+  if (entities.length < 2 || !entities.every((e) => ctx.matcher.has(e.id))) return undefined;
+  return [...new Set(entities.map((e) => e.canonicalName))].slice(0, MAX_CANDIDATES);
+}
 
 async function judge(repo: GameRepository, ctx: PromptContext, raw: string): Promise<Judgement> {
   const exact = ctx.matcher.matchExact(raw);
   if (exact.status === "matched") return { correct: true, entityId: exact.entity.id };
-  if (exact.status === "ambiguous") return { correct: false, entityId: null, reason: "ambiguous" };
+  if (exact.status === "ambiguous") {
+    const candidates = ambiguityCandidates(ctx, exact.entities);
+    return { correct: false, entityId: null, reason: "ambiguous", ...(candidates ? { candidates } : {}) };
+  }
 
   // A real football name that is not in this answer set is wrong, even if it
   // is a typo away from a valid answer ("Kane" must not fuzzy-match "Kaká").
@@ -227,7 +296,14 @@ export async function submitAnswer(
       points: 0,
       tier: null,
     });
-    return { correct: false, points: 0, tier: null, msRemaining, reason: verdict.reason };
+    return {
+      correct: false,
+      points: 0,
+      tier: null,
+      msRemaining,
+      reason: verdict.reason,
+      ...(verdict.candidates ? { candidates: verdict.candidates } : {}),
+    };
   }
 
   // Provisional score, counting this answer itself.
@@ -345,7 +421,7 @@ export async function finishPlay(
 // GET /api/results/:date
 // ---------------------------------------------------------------------------
 
-async function findPlay(
+export async function findPlay(
   repo: GameRepository,
   deviceId: string,
   date: IsoDate,

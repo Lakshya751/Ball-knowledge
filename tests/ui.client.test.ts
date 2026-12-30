@@ -58,7 +58,7 @@ describe("mock API flow", () => {
     expect(hit.correct).toBe(true);
     expect(hit.canonicalName).toBe("Luís Figo");
     expect(hit.tier).toBe("tap-in");
-    expect(hit.points).toBe(Math.round(100 * (1 - 0.31) ** 2));
+    expect(hit.points).toBe(10); // 31% share -> Tap-in, 10 points
 
     const again = await api.answer({ playId, promptId, input: "Prosinecki" });
     expect(again).toMatchObject({ correct: false, alreadyUsed: true, points: 0 });
@@ -128,6 +128,21 @@ describe("mock API flow", () => {
     expect(d2.playId).not.toBe(d1.playId);
   });
 
+  it("explains rejections with a reason", async () => {
+    const { api } = newMock();
+    const d = await api.daily();
+    const italian = d.prompts[6].id;
+    const amb = await api.answer({ playId: d.playId, promptId: italian, input: "Milan" });
+    expect(amb).toMatchObject({ correct: false, reason: "ambiguous" });
+    const known = await api.answer({ playId: d.playId, promptId: italian, input: "Brazil" });
+    expect(known).toMatchObject({ correct: false, reason: "not-in-answer-set" });
+    const junk = await api.answer({ playId: d.playId, promptId: italian, input: "zzz" });
+    expect(junk).toMatchObject({ correct: false, reason: "unrecognized" });
+    const ok = await api.answer({ playId: d.playId, promptId: italian, input: "AC Milan" });
+    expect(ok).toMatchObject({ correct: true, tier: "header" });
+    expect(ok.points).toBe(40); // 18% share -> Header
+  });
+
   it("normalizes input like the server intends", () => {
     expect(mockNormalize("  Samuel Eto’o ")).toBe("samuel etoo");
     expect(mockNormalize("Arsène  Wenger")).toBe("arsene wenger");
@@ -188,6 +203,9 @@ describe("HTTP client + mock switch", () => {
       },
       answer: async () => ({ correct: false, points: 0, tier: null, msRemaining: 0 }),
       finish: async () => ({ playId: "real", date: "2027-01-01", totalScore: 0, results: [], final: false }),
+      reveal: async () => {
+        throw new ApiRequestError(403, "not_revealed", "locked");
+      },
       results: async (date) => ({ date, final: false, play: null, prompts: [] }),
     };
     const loadMock = vi.fn(async () => createMockApi({ storage: null }));

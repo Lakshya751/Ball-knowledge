@@ -144,8 +144,18 @@ export class MemoryRepository implements GameRepository {
   async getSchedule(date: IsoDate) {
     const exact = this.schedule.filter((s) => s.date === date);
     if (exact.length > 0 || !this.scheduleFallback || this.schedule.length === 0) return exact;
-    const first = this.schedule[0].date;
-    return this.schedule.filter((s) => s.date === first).map((s) => ({ ...s, date }));
+    const dates = [...new Set(this.schedule.map((s) => s.date))].sort();
+    const source = dates[this.practiceRound % dates.length];
+    return this.schedule.filter((s) => s.date === source).map((s) => ({ ...s, date }));
+  }
+
+  // --- Local testing only (POST /api/dev/reset) -------------------------------
+  /** Which seeded day the schedule fallback serves; advanced by the dev reset. */
+  private practiceRound = 0;
+  /** Serve the next seeded day's prompts on the fallback. Returns the new round. */
+  advancePracticeRound(): number {
+    this.practiceRound += 1;
+    return this.practiceRound;
   }
 
   // --- Optional capabilities (additive; see lib/game/capabilities.ts) --------

@@ -3,8 +3,9 @@ import {
   blendedShare,
   pointsForShare,
   priorMasses,
+  tierForRank,
+  PRIOR_SHARPNESS,
   PromptScorer,
-  scoreForShare,
   tierForShare,
 } from "@/lib/scoring";
 import { PRIOR_BLEND_THRESHOLD } from "@/lib/types";
@@ -12,20 +13,30 @@ import { PRIOR_BLEND_THRESHOLD } from "@/lib/types";
 describe("pointsForShare", () => {
   it.each([
     [0, 100],
-    [0.01, 98],
-    [0.05, 90],
-    [0.2, 64],
-    [0.41, 35],
-    [0.5, 25],
-    [1, 0],
+    [0.0099, 100],
+    [0.01, 85],
+    [0.0499, 85],
+    [0.05, 65],
+    [0.0999, 65],
+    [0.1, 40],
+    [0.2, 40],
+    [0.2001, 10],
+    [1, 10],
   ])("share %f -> %i points", (share, points) => {
     expect(pointsForShare(share)).toBe(points);
   });
 
   it("clamps out-of-range and non-finite input", () => {
     expect(pointsForShare(-1)).toBe(100);
-    expect(pointsForShare(2)).toBe(0);
+    expect(pointsForShare(2)).toBe(10);
     expect(pointsForShare(Number.NaN)).toBe(100);
+  });
+
+  it("spreads popular vs rare answers far apart (regression: common answer scored 79)", () => {
+    // ~16% share is roughly what the most famous player in a 23-man squad gets.
+    expect(pointsForShare(0.16)).toBe(40);
+    expect(pointsForShare(0.3)).toBe(10);
+    expect(pointsForShare(0.001)).toBe(100);
   });
 
   it("is monotonically non-increasing", () => {
@@ -45,7 +56,9 @@ describe("tierForShare boundaries", () => {
     [0.01, "hidden-gem"],
     [0.0499, "hidden-gem"],
     [0.05, "worldie"],
-    [0.2, "worldie"],
+    [0.0999, "worldie"],
+    [0.1, "header"],
+    [0.2, "header"],
     [0.2001, "tap-in"],
     [1, "tap-in"],
   ] as const)("share %f -> %s", (share, tier) => {
@@ -109,7 +122,7 @@ describe("blendedShare", () => {
 describe("priorMasses", () => {
   const pop: Record<string, number> = { a: 100, b: 300, c: 0 };
 
-  it("uses popularity * priorWeight", () => {
+  it("uses (popularity * priorWeight) ^ PRIOR_SHARPNESS", () => {
     const r = priorMasses(
       [
         { entityId: "a", priorWeight: 2 },
@@ -118,8 +131,8 @@ describe("priorMasses", () => {
       ],
       (id) => pop[id],
     );
-    expect(r.total).toBe(500);
-    expect(r.masses.get("a")).toBe(200);
+    expect(r.total).toBeCloseTo(200 ** PRIOR_SHARPNESS + 300 ** PRIOR_SHARPNESS);
+    expect(r.masses.get("a")).toBeCloseTo(200 ** PRIOR_SHARPNESS);
     expect(r.masses.get("c")).toBe(0);
   });
 
@@ -128,6 +141,31 @@ describe("priorMasses", () => {
     const uniform = priorMasses([{ entityId: "c", priorWeight: 0 }, { entityId: "x", priorWeight: 0 }], () => 0);
     expect(uniform.total).toBe(2);
     expect(uniform.masses.get("x")).toBe(1);
+  });
+});
+
+describe("tierForRank", () => {
+  it.each([
+    [0, "tap-in"],
+    [0.5, "tap-in"],
+    [0.6, "header"],
+    [0.8, "worldie"],
+    [0.9, "hidden-gem"],
+    [0.98, "ball-knowledge"],
+  ] as const)("rank %f -> %s", (rank, tier) => {
+    expect(tierForRank(rank)).toBe(tier);
+  });
+});
+
+describe("rank-based tiers keep famous answers cheap in big answer sets", () => {
+  it("scores the most famous of 88 answers as Tap-in even with a small share", () => {
+    // 88 answers with steeply falling popularity (like 'played at a World Cup').
+    const answers = Array.from({ length: 88 }, (_, i) => ({ entityId: `c${i}`, priorWeight: 1 }));
+    const prior = priorMasses(answers, (id) => 10000 / Math.sqrt(Number(id.slice(1)) + 1));
+    const s = new PromptScorer([], prior);
+    expect(s.score("c0").share).toBeLessThan(0.2); // would NOT be a Tap-in by raw share
+    expect(s.score("c0").tier).toBe("tap-in");
+    expect(s.score("c87").tier).toBe("ball-knowledge");
   });
 });
 
@@ -149,7 +187,10 @@ describe("PromptScorer", () => {
       prior,
     );
     expect(s.total).toBe(1000);
-    expect(s.score("bojan")).toEqual(scoreForShare(0.1));
+    // Rank-based: Messi covers the first 90% of answers, Bojan sits in the last 10%.
+    expect(s.score("messi").tier).toBe("tap-in");
+    expect(s.score("bojan")).toMatchObject({ tier: "hidden-gem", points: 85 });
+    expect(s.score("bojan").share).toBeCloseTo(0.1);
     expect(s.score("bojan", 1).share).toBeCloseTo(101 / 1001);
     expect(s.score("nobody").tier).toBe("ball-knowledge");
   });
@@ -157,7 +198,7 @@ describe("PromptScorer", () => {
   it("uses the prior while cold", () => {
     const s = new PromptScorer([], prior);
     expect(s.score("messi", 1).tier).toBe("tap-in");
-    expect(s.score("bojan", 1).tier).toBe("hidden-gem");
+    expect(s.score("bojan", 1).tier).toBe("ball-knowledge");
   });
 
   it("lists top answers by count", () => {

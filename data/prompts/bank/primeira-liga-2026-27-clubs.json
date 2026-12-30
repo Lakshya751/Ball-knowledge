@@ -1,0 +1,33 @@
+{
+  "id": "primeira-liga-2026-27-clubs",
+  "text": "Name a club in Portugal's top division (Primeira Liga) in 2026/27",
+  "category": "portugal",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+  ],
+  "notes": "Promoted: Académico de Viseu, Marítimo. CD Nacional (Madeira) is a different club from Uruguay's Nacional.",
+  "answers": [
+    ["club:academico-de-viseu", 1],
+    ["club:alverca", 1],
+    ["club:arouca", 1],
+    ["club:benfica", 1],
+    ["club:braga", 1],
+    ["club:casa-pia", 1],
+    ["club:estoril", 1],
+    ["club:estrela-da-amadora", 1],
+    ["club:famalicao", 1],
+    ["club:gil-vicente", 1],
+    ["club:maritimo", 1],
+    ["club:moreirense", 1],
+    ["club:cd-nacional", 1],
+    ["club:porto", 1],
+    ["club:rio-ave", 1],
+    ["club:santa-clara", 1],
+    ["club:sporting-cp", 1],
+    ["club:vitoria-de-guimaraes", 1]
+  ]
+}

@@ -11,12 +11,12 @@
   ],
   "notes": "23-man squad.",
   "answers": [
-    ["player:iker-casillas", 1],
+    ["player:iker-casillas", 1.4],
     ["player:pepe-reina", 1],
     ["player:victor-valdes", 1],
     ["player:sergio-ramos", 1],
     ["player:gerard-pique", 1],
-    ["player:carles-puyol", 1],
+    ["player:carles-puyol", 1.8],
     ["player:joan-capdevila", 1],
     ["player:alvaro-arbeloa", 1],
     ["player:raul-albiol", 1],
@@ -30,7 +30,7 @@
     ["player:david-silva", 1],
     ["player:jesus-navas", 1],
     ["player:juan-mata", 1],
-    ["player:david-villa", 1],
+    ["player:david-villa", 2.0],
     ["player:fernando-torres", 1],
     ["player:pedro-rodriguez", 1],
     ["player:fernando-llorente", 1]

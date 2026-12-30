@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:seed": "tsx scripts/load-seed.ts"
+    "db:seed": "tsx scripts/load-seed.ts",
+    "preview": "NEXT_PUBLIC_ENABLE_TEST_MODE=1 next build && NEXT_PUBLIC_ENABLE_TEST_MODE=1 next start"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

@@ -16,8 +16,8 @@
     ["country:italy", 1.3],
     ["country:argentina", 1.3],
     ["country:france", 1.2],
-    ["country:uruguay", 3],
+    ["country:uruguay", 2.5],
     ["country:england", 0.7],
-    ["country:spain", 1.3]
+    ["country:spain", 1.6]
   ]
 }

@@ -7,11 +7,13 @@
  * with a dynamic import, so it is only downloaded when the mock is actually used.
  *
  * Shares and points are invented but follow the v1 formula so the UI looks
- * realistic: points = round(100 * (1 - share)^2), tiers by share.
+ * realistic: five tiers by share with fixed points (10/40/65/85/100).
  */
 import {
   PROMPT_TIME_LIMIT_SECONDS,
   TIMER_GRACE_MS,
+  TIER_POINTS,
+  type AnswerRejectReason,
   type AnswerResponse,
   type DailyPrompt,
   type DailyResponse,
@@ -19,10 +21,14 @@ import {
   type IsoDate,
   type PlayResult,
   type PromptAnswerStat,
+  type PromptProgress,
+  type RevealAnswer,
+  type RevealResponse,
   type PromptResult,
   type Tier,
 } from "@/lib/types";
 import { ApiRequestError, type GameApi } from "./api";
+import { normalizeName } from "./normalize";
 import { todayUtc } from "./date";
 
 interface MockAnswer {
@@ -181,7 +187,7 @@ export const MOCK_PROMPTS: readonly MockPrompt[] = [
     answers: [
       a("Juventus", 0.3, "juve"),
       a("Inter Milan", 0.2, "inter", "internazionale"),
-      a("AC Milan", 0.18, "milan"),
+      a("AC Milan", 0.18, "ac milan"), // "Milan" alone is ambiguous here (AC or Inter)
       a("Napoli", 0.1),
       a("Roma", 0.06, "as roma"),
       a("Lazio", 0.05),
@@ -198,38 +204,41 @@ export const MOCK_PROMPTS: readonly MockPrompt[] = [
   },
 ];
 
-/** Mock-only normalizer (mirrors the server's intent; not shared code). */
-export function mockNormalize(s: string): string {
-  return s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/['’`]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim()
-    .replace(/^the /, "");
-}
+/** Mock matcher normaliser (shared with the reveal search; see ./normalize). */
+export const mockNormalize = normalizeName;
 
 function tierForShare(share: number): Tier {
   if (share > 0.2) return "tap-in";
+  if (share >= 0.1) return "header";
   if (share >= 0.05) return "worldie";
   if (share >= 0.01) return "hidden-gem";
   return "ball-knowledge";
 }
 
-const pointsForShare = (share: number) => Math.round(100 * (1 - share) ** 2);
+/** Mirrors lib/scoring.ts: fixed points per tier (10/40/65/85/100). */
+const pointsForShare = (share: number) => TIER_POINTS[tierForShare(share)];
 
-function matchAnswer(prompt: MockPrompt, input: string): MockAnswer | null {
-  const n = mockNormalize(input);
-  if (!n) return null;
-  const exact = prompt.answers.find(
+type MatchResult = { hit: MockAnswer } | { hit: null; reason: AnswerRejectReason; candidates?: string[] };
+
+function exactMatch(prompt: MockPrompt, n: string): MockAnswer | undefined {
+  return prompt.answers.find(
     (ans) => mockNormalize(ans.name) === n || ans.aliases?.some((al) => mockNormalize(al) === n),
   );
-  if (exact) return exact;
-  // Unique surname match ("figo" style) as a small fuzzy fallback.
+}
+
+function matchAnswer(prompts: readonly MockPrompt[], prompt: MockPrompt, input: string): MatchResult {
+  const n = mockNormalize(input);
+  const exact = n ? exactMatch(prompt, n) : undefined;
+  if (exact) return { hit: exact };
+  // Surname match ("figo" style) as a small fuzzy fallback; several = ambiguous.
   const bySurname = prompt.answers.filter((ans) => mockNormalize(ans.name).split(" ").at(-1) === n);
-  return bySurname.length === 1 ? bySurname[0] : null;
+  if (bySurname.length === 1) return { hit: bySurname[0] };
+  if (bySurname.length > 1) {
+    const candidates = [...bySurname].sort((x, y) => y.share - x.share).slice(0, 4).map((a) => a.name);
+    return { hit: null, reason: "ambiguous", candidates };
+  }
+  const known = prompts.some((p) => p !== prompt && exactMatch(p, n));
+  return { hit: null, reason: known ? "not-in-answer-set" : "unrecognized" };
 }
 
 interface Scored {
@@ -365,7 +374,26 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
         position: i + 1,
         timeLimitSeconds: PROMPT_TIME_LIMIT_SECONDS,
       }));
-      return { date: s.date, playId: s.playId, prompts: list, finished: s.result !== null };
+      const progress: PromptProgress[] = prompts.map((p, i) => {
+        const hit = s.scored[p.id];
+        const attempts = (s.tried[p.id]?.length ?? 0) + (hit ? 1 : 0);
+        const base = { promptId: p.id, position: i + 1, attempts };
+        if (hit) {
+          return {
+            ...base,
+            status: "scored",
+            points: pointsForShare(hit.share),
+            tier: tierForShare(hit.share),
+            canonicalName: hit.name,
+            msRemaining: null,
+          };
+        }
+        const started = s.starts[p.id];
+        const left = started === undefined ? null : Math.max(0, started + limitMs - now());
+        const status = left === null ? "unstarted" : left === 0 || s.result ? "missed" : "active";
+        return { ...base, status, points: 0, tier: null, canonicalName: null, msRemaining: status === "active" ? left : null };
+      });
+      return { date: s.date, playId: s.playId, prompts: list, finished: s.result !== null, progress };
     },
 
     async start({ playId, promptId }) {
@@ -392,7 +420,8 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       if (s.scored[promptId]) {
         return { correct: false, alreadyUsed: true, points: 0, tier: null, msRemaining: remaining };
       }
-      const hit = matchAnswer(prompt!, input);
+      const match = matchAnswer(prompts, prompt!, input);
+      const hit = match.hit;
       if (hit) {
         s.scored[promptId] = { name: hit.name, share: hit.share };
         persist();
@@ -411,7 +440,12 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       persist();
       return {
         correct: false,
-        ...(repeated ? { alreadyUsed: true } : {}),
+        ...(repeated
+          ? { alreadyUsed: true }
+          : {
+              reason: "reason" in match ? match.reason : "unrecognized",
+              ...("candidates" in match && match.candidates ? { candidates: match.candidates } : {}),
+            }),
         points: 0,
         tier: null,
         msRemaining: remaining,
@@ -425,6 +459,42 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       s.result ??= buildResult(s);
       persist();
       return s.result;
+    },
+
+    async reveal(date, promptId): Promise<RevealResponse> {
+      await delay();
+      const s = current();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > s.date) {
+        throw new ApiRequestError(400, "bad_request", "Bad date");
+      }
+      const index = prompts.findIndex((p) => p.id === promptId);
+      if (index < 0) throw new ApiRequestError(404, "not_found", "Prompt not scheduled on that date");
+      const isToday = date === s.date;
+      if (isToday && !s.result) {
+        throw new ApiRequestError(403, "not_revealed", "Finish today's play to see every answer");
+      }
+      const prompt = prompts[index];
+      const yours = isToday ? s.scored[promptId] : undefined;
+      const answers: RevealAnswer[] = prompt.answers
+        .map((ans) => ({
+          entityId: mockEntityId(ans.name),
+          canonicalName: ans.name,
+          tier: tierForShare(ans.share),
+          points: pointsForShare(ans.share),
+          share: ans.share,
+          count: mockCount(ans.share),
+        }))
+        .sort((x, y) => y.points - x.points || x.canonicalName.localeCompare(y.canonicalName));
+      return {
+        date,
+        promptId,
+        position: index + 1,
+        text: prompt.text,
+        final: !isToday,
+        totalAnswers: answers.reduce((sum, ans) => sum + ans.count, 0),
+        yourEntityId: yours ? mockEntityId(yours.name) : null,
+        answers,
+      };
     },
 
     async results(date): Promise<DailyResultsResponse> {
@@ -458,6 +528,19 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       };
     },
   };
+}
+
+/** Stable mock entity id for an answer name. */
+export function mockEntityId(name: string): string {
+  return `mock:${normalizeName(name).replace(/ /g, "-")}`;
+}
+
+/**
+ * Invented "real player" counts for the reveal: proportional to share, with the
+ * very rarest answers still unfound (count 0) so the UI can tease them.
+ */
+export function mockCount(share: number): number {
+  return share < 0.005 ? 0 : Math.max(1, Math.round(share * 1200));
 }
 
 let shared: GameApi | null = null;

@@ -1,0 +1,39 @@
+{
+  "id": "golden-boy-winners",
+  "text": "Name a player who has won the Golden Boy award for Europe's best young player (up to and including 2026)",
+  "category": "awards",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Golden_Boy_(award)"
+  ],
+  "notes": "Tuttosport award since 2003; 2025 Désiré Doué, 2026 Pau Cubarsí.",
+  "answers": [
+    ["player:rafael-van-der-vaart", 1],
+    ["player:wayne-rooney", 1.2],
+    ["player:lionel-messi", 0.7],
+    ["player:cesc-fabregas", 1],
+    ["player:sergio-aguero", 1],
+    ["player:anderson", 1],
+    ["player:alexandre-pato", 1],
+    ["player:mario-balotelli", 1],
+    ["player:mario-gotze", 1],
+    ["player:isco", 1],
+    ["player:paul-pogba", 1],
+    ["player:raheem-sterling", 1],
+    ["player:anthony-martial", 1],
+    ["player:renato-sanches", 1],
+    ["player:kylian-mbappe", 1],
+    ["player:matthijs-de-ligt", 1],
+    ["player:joao-felix", 1],
+    ["player:erling-haaland", 1],
+    ["player:pedri", 1],
+    ["player:gavi", 1],
+    ["player:jude-bellingham", 1.2],
+    ["player:lamine-yamal", 1.3],
+    ["player:desire-doue", 1],
+    ["player:pau-cubarsi", 1]
+  ]
+}

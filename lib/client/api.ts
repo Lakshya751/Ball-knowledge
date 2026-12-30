@@ -18,6 +18,7 @@ import type {
   FinishRequest,
   IsoDate,
   PlayResult,
+  RevealResponse,
   StartPromptRequest,
   StartPromptResponse,
 } from "@/lib/types";
@@ -28,6 +29,8 @@ export interface GameApi {
   answer(req: AnswerRequest): Promise<AnswerResponse>;
   finish(req: FinishRequest): Promise<PlayResult>;
   results(date: IsoDate): Promise<DailyResultsResponse>;
+  /** Every accepted answer for one prompt (403 not_revealed until the play is finished). */
+  reveal(date: IsoDate, promptId: string): Promise<RevealResponse>;
 }
 
 export type ApiErrorCode = ApiError["code"] | "not_implemented" | "network";
@@ -67,6 +70,10 @@ async function request<T>(fetchImpl: FetchLike, url: string, init?: RequestInit)
     // Non-JSON body; handled below.
   }
   if (!res.ok) {
+    if (res.status === 404 && body === null) {
+      // A route that doesn't exist yet (Next's HTML 404), not an ApiError.
+      throw new ApiRequestError(404, "not_implemented", "API route not found");
+    }
     const err = (body ?? {}) as Partial<ApiError>;
     throw new ApiRequestError(res.status, err.code ?? "internal", err.error ?? `HTTP ${res.status}`);
   }
@@ -87,6 +94,11 @@ export function createHttpApi(
     finish: (req) => post<PlayResult>("/api/finish", req),
     results: (date) =>
       request<DailyResultsResponse>(fetchImpl, `${baseUrl}/api/results/${encodeURIComponent(date)}`),
+    reveal: (date, promptId) =>
+      request<RevealResponse>(
+        fetchImpl,
+        `${baseUrl}/api/reveal/${encodeURIComponent(date)}/${encodeURIComponent(promptId)}`,
+      ),
   };
 }
 
@@ -107,8 +119,10 @@ const defaultLoadMock = async (): Promise<GameApi> => (await import("./mock")).g
 
 /**
  * API that uses the real routes and transparently falls back to the mock when
- * NEXT_PUBLIC_USE_MOCK_API=1 or when a route responds 501 (not implemented yet).
- * Once it falls back it stays on the mock, so a play never mixes backends.
+ * NEXT_PUBLIC_USE_MOCK_API=1 or when a route is not implemented (501, or a
+ * missing route) BEFORE any real call has succeeded. Once it falls back it stays
+ * on the mock; once a real call has succeeded it stays on the real API (a later
+ * "not implemented" is surfaced as an error), so a play never mixes backends.
  */
 export function createGameApi(opts: CreateGameApiOptions = {}): SwitchingGameApi {
   const http = opts.http ?? createHttpApi();
@@ -116,13 +130,16 @@ export function createGameApi(opts: CreateGameApiOptions = {}): SwitchingGameApi
   let mockMode = opts.useMock ?? process.env.NEXT_PUBLIC_USE_MOCK_API === "1";
   let mock: Promise<GameApi> | null = null;
   const getMock = () => (mock ??= loadMock());
+  let realWorked = false;
 
   async function call<T>(invoke: (api: GameApi) => Promise<T>): Promise<T> {
     if (mockMode) return invoke(await getMock());
     try {
-      return await invoke(http);
+      const out = await invoke(http);
+      realWorked = true;
+      return out;
     } catch (err) {
-      if (err instanceof ApiRequestError && err.code === "not_implemented") {
+      if (err instanceof ApiRequestError && err.code === "not_implemented" && !realWorked) {
         if (!mockMode) {
           mockMode = true;
           opts.onFallback?.();
@@ -139,6 +156,7 @@ export function createGameApi(opts: CreateGameApiOptions = {}): SwitchingGameApi
     answer: (req) => call((api) => api.answer(req)),
     finish: (req) => call((api) => api.finish(req)),
     results: (date) => call((api) => api.results(date)),
+    reveal: (date, promptId) => call((api) => api.reveal(date, promptId)),
     isMock: () => mockMode,
   };
 }

@@ -1,0 +1,42 @@
+{
+  "id": "premier-league-player-of-the-season",
+  "text": "Name a player who has won the Premier League Player of the Season award (up to and including 2025/26)",
+  "category": "awards",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Premier_League_Player_of_the_Season"
+  ],
+  "notes": "27 players; 2025/26 Bruno Fernandes.",
+  "answers": [
+    ["player:alan-shearer", 1],
+    ["player:peter-schmeichel", 1],
+    ["player:juninho-paulista", 1],
+    ["player:michael-owen", 1],
+    ["player:dwight-yorke", 1],
+    ["player:kevin-phillips", 1],
+    ["player:patrick-vieira", 1],
+    ["player:freddie-ljungberg", 1],
+    ["player:ruud-van-nistelrooy", 1],
+    ["player:thierry-henry", 1.3],
+    ["player:frank-lampard", 1],
+    ["player:cristiano-ronaldo", 0.8],
+    ["player:nemanja-vidic", 1],
+    ["player:wayne-rooney", 1],
+    ["player:vincent-kompany", 1],
+    ["player:gareth-bale", 1],
+    ["player:luis-suarez", 1],
+    ["player:eden-hazard", 1],
+    ["player:jamie-vardy", 1],
+    ["player:ngolo-kante", 1],
+    ["player:mohamed-salah", 1.2],
+    ["player:virgil-van-dijk", 1],
+    ["player:kevin-de-bruyne", 1.2],
+    ["player:ruben-dias", 1],
+    ["player:erling-haaland", 1],
+    ["player:phil-foden", 1],
+    ["player:bruno-fernandes", 1]
+  ]
+}
