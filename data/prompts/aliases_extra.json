@@ -1,0 +1,3598 @@
+[
+ {
+  "entityId": "country:mexico",
+  "alias": "México"
+ },
+ {
+  "entityId": "country:belgium",
+  "alias": "Belgique"
+ },
+ {
+  "entityId": "country:belgium",
+  "alias": "België"
+ },
+ {
+  "entityId": "country:switzerland",
+  "alias": "Schweiz"
+ },
+ {
+  "entityId": "country:switzerland",
+  "alias": "Suisse"
+ },
+ {
+  "entityId": "country:sweden",
+  "alias": "Sverige"
+ },
+ {
+  "entityId": "country:serbia",
+  "alias": "Srbija"
+ },
+ {
+  "entityId": "country:south-korea",
+  "alias": "Korea Republic"
+ },
+ {
+  "entityId": "country:south-korea",
+  "alias": "Korea"
+ },
+ {
+  "entityId": "country:south-korea",
+  "alias": "Republic of Korea"
+ },
+ {
+  "entityId": "country:united-states",
+  "alias": "USA"
+ },
+ {
+  "entityId": "country:united-states",
+  "alias": "US"
+ },
+ {
+  "entityId": "country:united-states",
+  "alias": "USMNT"
+ },
+ {
+  "entityId": "country:united-states",
+  "alias": "United States of America"
+ },
+ {
+  "entityId": "country:united-states",
+  "alias": "America"
+ },
+ {
+  "entityId": "country:netherlands",
+  "alias": "Holland"
+ },
+ {
+  "entityId": "country:netherlands",
+  "alias": "The Netherlands"
+ },
+ {
+  "entityId": "country:netherlands",
+  "alias": "Nederland"
+ },
+ {
+  "entityId": "country:russia",
+  "alias": "Russian Federation"
+ },
+ {
+  "entityId": "country:czech-republic",
+  "alias": "Czechia"
+ },
+ {
+  "entityId": "country:hungary",
+  "alias": "Magyarország"
+ },
+ {
+  "entityId": "country:poland",
+  "alias": "Polska"
+ },
+ {
+  "entityId": "country:japan",
+  "alias": "Nippon"
+ },
+ {
+  "entityId": "country:cameroon",
+  "alias": "Cameroun"
+ },
+ {
+  "entityId": "country:austria",
+  "alias": "Österreich"
+ },
+ {
+  "entityId": "country:australia",
+  "alias": "Socceroos"
+ },
+ {
+  "entityId": "country:croatia",
+  "alias": "Hrvatska"
+ },
+ {
+  "entityId": "country:iran",
+  "alias": "IR Iran"
+ },
+ {
+  "entityId": "country:saudi-arabia",
+  "alias": "KSA"
+ },
+ {
+  "entityId": "country:saudi-arabia",
+  "alias": "Saudi"
+ },
+ {
+  "entityId": "country:morocco",
+  "alias": "Maroc"
+ },
+ {
+  "entityId": "country:romania",
+  "alias": "România"
+ },
+ {
+  "entityId": "country:nigeria",
+  "alias": "Super Eagles"
+ },
+ {
+  "entityId": "country:denmark",
+  "alias": "Danmark"
+ },
+ {
+  "entityId": "country:algeria",
+  "alias": "Algérie"
+ },
+ {
+  "entityId": "country:peru",
+  "alias": "Perú"
+ },
+ {
+  "entityId": "country:senegal",
+  "alias": "Sénégal"
+ },
+ {
+  "entityId": "country:ivory-coast",
+  "alias": "Côte d'Ivoire"
+ },
+ {
+  "entityId": "country:ivory-coast",
+  "alias": "Cote d Ivoire"
+ },
+ {
+  "entityId": "country:norway",
+  "alias": "Norge"
+ },
+ {
+  "entityId": "country:south-africa",
+  "alias": "Bafana Bafana"
+ },
+ {
+  "entityId": "country:northern-ireland",
+  "alias": "N Ireland"
+ },
+ {
+  "entityId": "country:republic-of-ireland",
+  "alias": "Ireland"
+ },
+ {
+  "entityId": "country:republic-of-ireland",
+  "alias": "Eire"
+ },
+ {
+  "entityId": "country:greece",
+  "alias": "Hellas"
+ },
+ {
+  "entityId": "country:turkey",
+  "alias": "Türkiye"
+ },
+ {
+  "entityId": "country:turkey",
+  "alias": "Turkiye"
+ },
+ {
+  "entityId": "country:new-zealand",
+  "alias": "NZ"
+ },
+ {
+  "entityId": "country:dr-congo",
+  "alias": "Democratic Republic of the Congo"
+ },
+ {
+  "entityId": "country:dr-congo",
+  "alias": "Zaire"
+ },
+ {
+  "entityId": "country:dr-congo",
+  "alias": "Congo DR"
+ },
+ {
+  "entityId": "country:dr-congo",
+  "alias": "Congo"
+ },
+ {
+  "entityId": "country:dr-congo",
+  "alias": "Congo-Kinshasa"
+ },
+ {
+  "entityId": "country:dr-congo",
+  "alias": "DRC"
+ },
+ {
+  "entityId": "country:bosnia-and-herzegovina",
+  "alias": "Bosnia"
+ },
+ {
+  "entityId": "country:bosnia-and-herzegovina",
+  "alias": "Bosnia-Herzegovina"
+ },
+ {
+  "entityId": "country:panama",
+  "alias": "Panamá"
+ },
+ {
+  "entityId": "country:wales",
+  "alias": "Cymru"
+ },
+ {
+  "entityId": "country:north-korea",
+  "alias": "Korea DPR"
+ },
+ {
+  "entityId": "country:north-korea",
+  "alias": "DPR Korea"
+ },
+ {
+  "entityId": "country:cape-verde",
+  "alias": "Cabo Verde"
+ },
+ {
+  "entityId": "country:indonesia",
+  "alias": "Dutch East Indies"
+ },
+ {
+  "entityId": "country:east-germany",
+  "alias": "GDR"
+ },
+ {
+  "entityId": "country:east-germany",
+  "alias": "DDR"
+ },
+ {
+  "entityId": "country:east-germany",
+  "alias": "German Democratic Republic"
+ },
+ {
+  "entityId": "country:united-arab-emirates",
+  "alias": "UAE"
+ },
+ {
+  "entityId": "country:china",
+  "alias": "China PR"
+ },
+ {
+  "entityId": "country:china",
+  "alias": "PR China"
+ },
+ {
+  "entityId": "country:trinidad-and-tobago",
+  "alias": "Trinidad"
+ },
+ {
+  "entityId": "country:iceland",
+  "alias": "Ísland"
+ },
+ {
+  "entityId": "country:soviet-union",
+  "alias": "USSR"
+ },
+ {
+  "entityId": "country:soviet-union",
+  "alias": "CCCP"
+ },
+ {
+  "entityId": "country:soviet-union",
+  "alias": "UdSSR"
+ },
+ {
+  "entityId": "country:yugoslavia",
+  "alias": "SFR Yugoslavia"
+ },
+ {
+  "entityId": "country:yugoslavia",
+  "alias": "FR Yugoslavia"
+ },
+ {
+  "entityId": "country:albania",
+  "alias": "Shqipëria"
+ },
+ {
+  "entityId": "country:cis",
+  "alias": "Commonwealth of Independent States"
+ },
+ {
+  "entityId": "country:finland",
+  "alias": "Suomi"
+ },
+ {
+  "entityId": "country:georgia",
+  "alias": "Sakartvelo"
+ },
+ {
+  "entityId": "country:north-macedonia",
+  "alias": "Macedonia"
+ },
+ {
+  "entityId": "country:congo",
+  "alias": "Republic of the Congo"
+ },
+ {
+  "entityId": "country:congo",
+  "alias": "Congo-Brazzaville"
+ },
+ {
+  "entityId": "country:congo",
+  "alias": "Congo Brazzaville"
+ },
+ {
+  "entityId": "country:great-britain",
+  "alias": "GB"
+ },
+ {
+  "entityId": "country:great-britain",
+  "alias": "Team GB"
+ },
+ {
+  "entityId": "country:great-britain",
+  "alias": "United Kingdom"
+ },
+ {
+  "entityId": "country:great-britain",
+  "alias": "UK"
+ },
+ {
+  "entityId": "club:real-madrid",
+  "alias": "Real"
+ },
+ {
+  "entityId": "club:real-madrid",
+  "alias": "Madrid"
+ },
+ {
+  "entityId": "club:real-madrid",
+  "alias": "Real Madrid CF"
+ },
+ {
+  "entityId": "club:real-madrid",
+  "alias": "Los Blancos"
+ },
+ {
+  "entityId": "club:fc-barcelona",
+  "alias": "Barcelona"
+ },
+ {
+  "entityId": "club:fc-barcelona",
+  "alias": "Barca"
+ },
+ {
+  "entityId": "club:fc-barcelona",
+  "alias": "Barça"
+ },
+ {
+  "entityId": "club:fc-barcelona",
+  "alias": "Barsa"
+ },
+ {
+  "entityId": "club:fc-barcelona",
+  "alias": "Blaugrana"
+ },
+ {
+  "entityId": "club:fc-barcelona",
+  "alias": "Barcelona FC"
+ },
+ {
+  "entityId": "club:ac-milan",
+  "alias": "Milan"
+ },
+ {
+  "entityId": "club:ac-milan",
+  "alias": "A.C. Milan"
+ },
+ {
+  "entityId": "club:ac-milan",
+  "alias": "Rossoneri"
+ },
+ {
+  "entityId": "club:bayern-munich",
+  "alias": "Bayern"
+ },
+ {
+  "entityId": "club:bayern-munich",
+  "alias": "FC Bayern"
+ },
+ {
+  "entityId": "club:bayern-munich",
+  "alias": "Bayern München"
+ },
+ {
+  "entityId": "club:bayern-munich",
+  "alias": "FC Bayern München"
+ },
+ {
+  "entityId": "club:liverpool",
+  "alias": "Liverpool FC"
+ },
+ {
+  "entityId": "club:liverpool",
+  "alias": "LFC"
+ },
+ {
+  "entityId": "club:liverpool",
+  "alias": "The Reds"
+ },
+ {
+  "entityId": "club:ajax",
+  "alias": "AFC Ajax"
+ },
+ {
+  "entityId": "club:ajax",
+  "alias": "Ajax Amsterdam"
+ },
+ {
+  "entityId": "club:inter-milan",
+  "alias": "Inter"
+ },
+ {
+  "entityId": "club:inter-milan",
+  "alias": "Internazionale"
+ },
+ {
+  "entityId": "club:inter-milan",
+  "alias": "FC Internazionale"
+ },
+ {
+  "entityId": "club:inter-milan",
+  "alias": "Inter Milano"
+ },
+ {
+  "entityId": "club:inter-milan",
+  "alias": "Ambrosiana"
+ },
+ {
+  "entityId": "club:inter-milan",
+  "alias": "Ambrosiana-Inter"
+ },
+ {
+  "entityId": "club:inter-milan",
+  "alias": "Nerazzurri"
+ },
+ {
+  "entityId": "club:manchester-united",
+  "alias": "Man Utd"
+ },
+ {
+  "entityId": "club:manchester-united",
+  "alias": "Man United"
+ },
+ {
+  "entityId": "club:manchester-united",
+  "alias": "Manchester Utd"
+ },
+ {
+  "entityId": "club:manchester-united",
+  "alias": "MUFC"
+ },
+ {
+  "entityId": "club:manchester-united",
+  "alias": "United"
+ },
+ {
+  "entityId": "club:manchester-united",
+  "alias": "Man U"
+ },
+ {
+  "entityId": "club:juventus",
+  "alias": "Juve"
+ },
+ {
+  "entityId": "club:juventus",
+  "alias": "Juventus FC"
+ },
+ {
+  "entityId": "club:benfica",
+  "alias": "SL Benfica"
+ },
+ {
+  "entityId": "club:benfica",
+  "alias": "Sport Lisboa e Benfica"
+ },
+ {
+  "entityId": "club:chelsea",
+  "alias": "Chelsea FC"
+ },
+ {
+  "entityId": "club:chelsea",
+  "alias": "CFC"
+ },
+ {
+  "entityId": "club:nottingham-forest",
+  "alias": "Forest"
+ },
+ {
+  "entityId": "club:nottingham-forest",
+  "alias": "Nottm Forest"
+ },
+ {
+  "entityId": "club:nottingham-forest",
+  "alias": "Notts Forest"
+ },
+ {
+  "entityId": "club:porto",
+  "alias": "FC Porto"
+ },
+ {
+  "entityId": "club:porto",
+  "alias": "F.C. Porto"
+ },
+ {
+  "entityId": "club:celtic",
+  "alias": "Celtic FC"
+ },
+ {
+  "entityId": "club:celtic",
+  "alias": "Glasgow Celtic"
+ },
+ {
+  "entityId": "club:hamburger-sv",
+  "alias": "Hamburg"
+ },
+ {
+  "entityId": "club:hamburger-sv",
+  "alias": "HSV"
+ },
+ {
+  "entityId": "club:hamburger-sv",
+  "alias": "SV Hamburg"
+ },
+ {
+  "entityId": "club:steaua-bucuresti",
+  "alias": "Steaua"
+ },
+ {
+  "entityId": "club:steaua-bucuresti",
+  "alias": "Steaua Bucharest"
+ },
+ {
+  "entityId": "club:steaua-bucuresti",
+  "alias": "Steaua Bucuresti"
+ },
+ {
+  "entityId": "club:steaua-bucuresti",
+  "alias": "FCSB"
+ },
+ {
+  "entityId": "club:steaua-bucuresti",
+  "alias": "FC Steaua București"
+ },
+ {
+  "entityId": "club:marseille",
+  "alias": "Olympique de Marseille"
+ },
+ {
+  "entityId": "club:marseille",
+  "alias": "Olympique Marseille"
+ },
+ {
+  "entityId": "club:marseille",
+  "alias": "OM"
+ },
+ {
+  "entityId": "club:borussia-dortmund",
+  "alias": "Dortmund"
+ },
+ {
+  "entityId": "club:borussia-dortmund",
+  "alias": "BVB"
+ },
+ {
+  "entityId": "club:feyenoord",
+  "alias": "Feyenoord Rotterdam"
+ },
+ {
+  "entityId": "club:aston-villa",
+  "alias": "Villa"
+ },
+ {
+  "entityId": "club:aston-villa",
+  "alias": "AVFC"
+ },
+ {
+  "entityId": "club:psv-eindhoven",
+  "alias": "PSV"
+ },
+ {
+  "entityId": "club:red-star-belgrade",
+  "alias": "Red Star"
+ },
+ {
+  "entityId": "club:red-star-belgrade",
+  "alias": "Crvena Zvezda"
+ },
+ {
+  "entityId": "club:red-star-belgrade",
+  "alias": "Crvena zvezda"
+ },
+ {
+  "entityId": "club:red-star-belgrade",
+  "alias": "Red Star Belgrad"
+ },
+ {
+  "entityId": "club:manchester-city",
+  "alias": "Man City"
+ },
+ {
+  "entityId": "club:manchester-city",
+  "alias": "City"
+ },
+ {
+  "entityId": "club:manchester-city",
+  "alias": "MCFC"
+ },
+ {
+  "entityId": "club:manchester-city",
+  "alias": "Manchester City FC"
+ },
+ {
+  "entityId": "club:paris-saint-germain",
+  "alias": "PSG"
+ },
+ {
+  "entityId": "club:paris-saint-germain",
+  "alias": "Paris SG"
+ },
+ {
+  "entityId": "club:paris-saint-germain",
+  "alias": "Paris Saint Germain"
+ },
+ {
+  "entityId": "club:paris-saint-germain",
+  "alias": "Paris"
+ },
+ {
+  "entityId": "club:arsenal",
+  "alias": "Arsenal FC"
+ },
+ {
+  "entityId": "club:arsenal",
+  "alias": "The Gunners"
+ },
+ {
+  "entityId": "club:arsenal",
+  "alias": "Gunners"
+ },
+ {
+  "entityId": "club:arsenal",
+  "alias": "Woolwich Arsenal"
+ },
+ {
+  "entityId": "club:barnsley",
+  "alias": "Barnsley FC"
+ },
+ {
+  "entityId": "club:birmingham-city",
+  "alias": "Birmingham"
+ },
+ {
+  "entityId": "club:birmingham-city",
+  "alias": "Blues"
+ },
+ {
+  "entityId": "club:blackburn-rovers",
+  "alias": "Blackburn"
+ },
+ {
+  "entityId": "club:blackburn-rovers",
+  "alias": "Rovers"
+ },
+ {
+  "entityId": "club:blackpool",
+  "alias": "Blackpool FC"
+ },
+ {
+  "entityId": "club:bolton-wanderers",
+  "alias": "Bolton"
+ },
+ {
+  "entityId": "club:afc-bournemouth",
+  "alias": "Bournemouth"
+ },
+ {
+  "entityId": "club:afc-bournemouth",
+  "alias": "Cherries"
+ },
+ {
+  "entityId": "club:bradford-city",
+  "alias": "Bradford"
+ },
+ {
+  "entityId": "club:brentford",
+  "alias": "Brentford FC"
+ },
+ {
+  "entityId": "club:brentford",
+  "alias": "Bees"
+ },
+ {
+  "entityId": "club:brighton-and-hove-albion",
+  "alias": "Brighton"
+ },
+ {
+  "entityId": "club:brighton-and-hove-albion",
+  "alias": "Brighton and Hove Albion"
+ },
+ {
+  "entityId": "club:brighton-and-hove-albion",
+  "alias": "Seagulls"
+ },
+ {
+  "entityId": "club:burnley",
+  "alias": "Burnley FC"
+ },
+ {
+  "entityId": "club:burnley",
+  "alias": "Clarets"
+ },
+ {
+  "entityId": "club:cardiff-city",
+  "alias": "Cardiff"
+ },
+ {
+  "entityId": "club:charlton-athletic",
+  "alias": "Charlton"
+ },
+ {
+  "entityId": "club:coventry-city",
+  "alias": "Coventry"
+ },
+ {
+  "entityId": "club:crystal-palace",
+  "alias": "Palace"
+ },
+ {
+  "entityId": "club:crystal-palace",
+  "alias": "Crystal Palace FC"
+ },
+ {
+  "entityId": "club:derby-county",
+  "alias": "Derby"
+ },
+ {
+  "entityId": "club:everton",
+  "alias": "Everton FC"
+ },
+ {
+  "entityId": "club:everton",
+  "alias": "Toffees"
+ },
+ {
+  "entityId": "club:fulham",
+  "alias": "Fulham FC"
+ },
+ {
+  "entityId": "club:huddersfield-town",
+  "alias": "Huddersfield"
+ },
+ {
+  "entityId": "club:huddersfield-town",
+  "alias": "Terriers"
+ },
+ {
+  "entityId": "club:hull-city",
+  "alias": "Hull"
+ },
+ {
+  "entityId": "club:hull-city",
+  "alias": "Tigers"
+ },
+ {
+  "entityId": "club:ipswich-town",
+  "alias": "Ipswich"
+ },
+ {
+  "entityId": "club:leeds-united",
+  "alias": "Leeds"
+ },
+ {
+  "entityId": "club:leeds-united",
+  "alias": "Leeds Utd"
+ },
+ {
+  "entityId": "club:leicester-city",
+  "alias": "Leicester"
+ },
+ {
+  "entityId": "club:leicester-city",
+  "alias": "Foxes"
+ },
+ {
+  "entityId": "club:luton-town",
+  "alias": "Luton"
+ },
+ {
+  "entityId": "club:middlesbrough",
+  "alias": "Boro"
+ },
+ {
+  "entityId": "club:middlesbrough",
+  "alias": "Middlesbrough FC"
+ },
+ {
+  "entityId": "club:newcastle-united",
+  "alias": "Newcastle"
+ },
+ {
+  "entityId": "club:newcastle-united",
+  "alias": "Newcastle Utd"
+ },
+ {
+  "entityId": "club:newcastle-united",
+  "alias": "NUFC"
+ },
+ {
+  "entityId": "club:newcastle-united",
+  "alias": "Magpies"
+ },
+ {
+  "entityId": "club:norwich-city",
+  "alias": "Norwich"
+ },
+ {
+  "entityId": "club:norwich-city",
+  "alias": "Canaries"
+ },
+ {
+  "entityId": "club:oldham-athletic",
+  "alias": "Oldham"
+ },
+ {
+  "entityId": "club:portsmouth",
+  "alias": "Pompey"
+ },
+ {
+  "entityId": "club:portsmouth",
+  "alias": "Portsmouth FC"
+ },
+ {
+  "entityId": "club:queens-park-rangers",
+  "alias": "QPR"
+ },
+ {
+  "entityId": "club:reading",
+  "alias": "Reading FC"
+ },
+ {
+  "entityId": "club:sheffield-united",
+  "alias": "Sheff Utd"
+ },
+ {
+  "entityId": "club:sheffield-united",
+  "alias": "Sheffield Utd"
+ },
+ {
+  "entityId": "club:sheffield-united",
+  "alias": "Blades"
+ },
+ {
+  "entityId": "club:sheffield-wednesday",
+  "alias": "Sheff Wed"
+ },
+ {
+  "entityId": "club:sheffield-wednesday",
+  "alias": "Wednesday"
+ },
+ {
+  "entityId": "club:sheffield-wednesday",
+  "alias": "Owls"
+ },
+ {
+  "entityId": "club:sheffield-wednesday",
+  "alias": "The Wednesday"
+ },
+ {
+  "entityId": "club:southampton",
+  "alias": "Saints"
+ },
+ {
+  "entityId": "club:southampton",
+  "alias": "Southampton FC"
+ },
+ {
+  "entityId": "club:stoke-city",
+  "alias": "Stoke"
+ },
+ {
+  "entityId": "club:sunderland",
+  "alias": "Sunderland AFC"
+ },
+ {
+  "entityId": "club:sunderland",
+  "alias": "Black Cats"
+ },
+ {
+  "entityId": "club:swansea-city",
+  "alias": "Swansea"
+ },
+ {
+  "entityId": "club:swansea-city",
+  "alias": "Swans"
+ },
+ {
+  "entityId": "club:swindon-town",
+  "alias": "Swindon"
+ },
+ {
+  "entityId": "club:tottenham-hotspur",
+  "alias": "Tottenham"
+ },
+ {
+  "entityId": "club:tottenham-hotspur",
+  "alias": "Spurs"
+ },
+ {
+  "entityId": "club:tottenham-hotspur",
+  "alias": "THFC"
+ },
+ {
+  "entityId": "club:watford",
+  "alias": "Watford FC"
+ },
+ {
+  "entityId": "club:watford",
+  "alias": "Hornets"
+ },
+ {
+  "entityId": "club:west-bromwich-albion",
+  "alias": "West Brom"
+ },
+ {
+  "entityId": "club:west-bromwich-albion",
+  "alias": "WBA"
+ },
+ {
+  "entityId": "club:west-bromwich-albion",
+  "alias": "Baggies"
+ },
+ {
+  "entityId": "club:west-ham-united",
+  "alias": "West Ham"
+ },
+ {
+  "entityId": "club:west-ham-united",
+  "alias": "Hammers"
+ },
+ {
+  "entityId": "club:west-ham-united",
+  "alias": "Irons"
+ },
+ {
+  "entityId": "club:wigan-athletic",
+  "alias": "Wigan"
+ },
+ {
+  "entityId": "club:wigan-athletic",
+  "alias": "Latics"
+ },
+ {
+  "entityId": "club:wimbledon-fc",
+  "alias": "Wimbledon FC"
+ },
+ {
+  "entityId": "club:wimbledon-fc",
+  "alias": "Crazy Gang"
+ },
+ {
+  "entityId": "club:wolverhampton-wanderers",
+  "alias": "Wolves"
+ },
+ {
+  "entityId": "club:wolverhampton-wanderers",
+  "alias": "Wolverhampton"
+ },
+ {
+  "entityId": "club:wanderers-fc",
+  "alias": "Wanderers FC"
+ },
+ {
+  "entityId": "club:wanderers-fc",
+  "alias": "Forest FC"
+ },
+ {
+  "entityId": "club:preston-north-end",
+  "alias": "Preston"
+ },
+ {
+  "entityId": "club:preston-north-end",
+  "alias": "PNE"
+ },
+ {
+  "entityId": "club:bury",
+  "alias": "Bury FC"
+ },
+ {
+  "entityId": "club:oxford-university",
+  "alias": "Oxford University AFC"
+ },
+ {
+  "entityId": "club:royal-engineers",
+  "alias": "Royal Engineers AFC"
+ },
+ {
+  "entityId": "club:borussia-monchengladbach",
+  "alias": "Gladbach"
+ },
+ {
+  "entityId": "club:borussia-monchengladbach",
+  "alias": "Mönchengladbach"
+ },
+ {
+  "entityId": "club:borussia-monchengladbach",
+  "alias": "Borussia M'gladbach"
+ },
+ {
+  "entityId": "club:borussia-monchengladbach",
+  "alias": "Borussia Monchengladbach"
+ },
+ {
+  "entityId": "club:borussia-monchengladbach",
+  "alias": "Moenchengladbach"
+ },
+ {
+  "entityId": "club:werder-bremen",
+  "alias": "Bremen"
+ },
+ {
+  "entityId": "club:werder-bremen",
+  "alias": "SV Werder Bremen"
+ },
+ {
+  "entityId": "club:werder-bremen",
+  "alias": "Werder"
+ },
+ {
+  "entityId": "club:vfb-stuttgart",
+  "alias": "Stuttgart"
+ },
+ {
+  "entityId": "club:kaiserslautern",
+  "alias": "Kaiserslautern"
+ },
+ {
+  "entityId": "club:kaiserslautern",
+  "alias": "FCK"
+ },
+ {
+  "entityId": "club:fc-koln",
+  "alias": "Köln"
+ },
+ {
+  "entityId": "club:fc-koln",
+  "alias": "Cologne"
+ },
+ {
+  "entityId": "club:fc-koln",
+  "alias": "FC Cologne"
+ },
+ {
+  "entityId": "club:fc-koln",
+  "alias": "FC Köln"
+ },
+ {
+  "entityId": "club:fc-koln",
+  "alias": "Koeln"
+ },
+ {
+  "entityId": "club:1860-munich",
+  "alias": "TSV 1860 München"
+ },
+ {
+  "entityId": "club:1860-munich",
+  "alias": "1860 München"
+ },
+ {
+  "entityId": "club:1860-munich",
+  "alias": "TSV 1860"
+ },
+ {
+  "entityId": "club:1860-munich",
+  "alias": "Munich 1860"
+ },
+ {
+  "entityId": "club:eintracht-braunschweig",
+  "alias": "Braunschweig"
+ },
+ {
+  "entityId": "club:fc-nurnberg",
+  "alias": "Nürnberg"
+ },
+ {
+  "entityId": "club:fc-nurnberg",
+  "alias": "Nuremberg"
+ },
+ {
+  "entityId": "club:fc-nurnberg",
+  "alias": "FC Nuremberg"
+ },
+ {
+  "entityId": "club:fc-nurnberg",
+  "alias": "Nuernberg"
+ },
+ {
+  "entityId": "club:vfl-wolfsburg",
+  "alias": "Wolfsburg"
+ },
+ {
+  "entityId": "club:bayer-leverkusen",
+  "alias": "Leverkusen"
+ },
+ {
+  "entityId": "club:bayer-leverkusen",
+  "alias": "Bayer 04 Leverkusen"
+ },
+ {
+  "entityId": "club:bayer-leverkusen",
+  "alias": "Bayer 04"
+ },
+ {
+  "entityId": "club:atletico-madrid",
+  "alias": "Atletico"
+ },
+ {
+  "entityId": "club:atletico-madrid",
+  "alias": "Atlético de Madrid"
+ },
+ {
+  "entityId": "club:atletico-madrid",
+  "alias": "Atleti"
+ },
+ {
+  "entityId": "club:atletico-madrid",
+  "alias": "Atletico Madrid"
+ },
+ {
+  "entityId": "club:athletic-bilbao",
+  "alias": "Athletic Club"
+ },
+ {
+  "entityId": "club:athletic-bilbao",
+  "alias": "Bilbao"
+ },
+ {
+  "entityId": "club:athletic-bilbao",
+  "alias": "Athletic"
+ },
+ {
+  "entityId": "club:valencia",
+  "alias": "Valencia CF"
+ },
+ {
+  "entityId": "club:real-sociedad",
+  "alias": "La Real"
+ },
+ {
+  "entityId": "club:real-sociedad",
+  "alias": "Sociedad"
+ },
+ {
+  "entityId": "club:deportivo-la-coruna",
+  "alias": "Deportivo"
+ },
+ {
+  "entityId": "club:deportivo-la-coruna",
+  "alias": "Depor"
+ },
+ {
+  "entityId": "club:deportivo-la-coruna",
+  "alias": "Deportivo de La Coruña"
+ },
+ {
+  "entityId": "club:deportivo-la-coruna",
+  "alias": "La Coruña"
+ },
+ {
+  "entityId": "club:sevilla",
+  "alias": "Seville"
+ },
+ {
+  "entityId": "club:sevilla",
+  "alias": "Sevilla FC"
+ },
+ {
+  "entityId": "club:real-betis",
+  "alias": "Betis"
+ },
+ {
+  "entityId": "club:genoa",
+  "alias": "Genoa CFC"
+ },
+ {
+  "entityId": "club:torino",
+  "alias": "Torino FC"
+ },
+ {
+  "entityId": "club:torino",
+  "alias": "Toro"
+ },
+ {
+  "entityId": "club:torino",
+  "alias": "Grande Torino"
+ },
+ {
+  "entityId": "club:bologna",
+  "alias": "Bologna FC"
+ },
+ {
+  "entityId": "club:roma",
+  "alias": "AS Roma"
+ },
+ {
+  "entityId": "club:roma",
+  "alias": "A.S. Roma"
+ },
+ {
+  "entityId": "club:napoli",
+  "alias": "SSC Napoli"
+ },
+ {
+  "entityId": "club:napoli",
+  "alias": "Naples"
+ },
+ {
+  "entityId": "club:lazio",
+  "alias": "SS Lazio"
+ },
+ {
+  "entityId": "club:fiorentina",
+  "alias": "ACF Fiorentina"
+ },
+ {
+  "entityId": "club:fiorentina",
+  "alias": "Viola"
+ },
+ {
+  "entityId": "club:casale",
+  "alias": "Casale FBC"
+ },
+ {
+  "entityId": "club:novese",
+  "alias": "US Novese"
+ },
+ {
+  "entityId": "club:cagliari",
+  "alias": "Cagliari Calcio"
+ },
+ {
+  "entityId": "club:hellas-verona",
+  "alias": "Verona"
+ },
+ {
+  "entityId": "club:sampdoria",
+  "alias": "Samp"
+ },
+ {
+  "entityId": "club:sampdoria",
+  "alias": "UC Sampdoria"
+ },
+ {
+  "entityId": "club:rangers",
+  "alias": "Glasgow Rangers"
+ },
+ {
+  "entityId": "club:rangers",
+  "alias": "Rangers FC"
+ },
+ {
+  "entityId": "club:aberdeen",
+  "alias": "Dons"
+ },
+ {
+  "entityId": "club:aberdeen",
+  "alias": "Aberdeen FC"
+ },
+ {
+  "entityId": "club:heart-of-midlothian",
+  "alias": "Hearts"
+ },
+ {
+  "entityId": "club:hibernian",
+  "alias": "Hibs"
+ },
+ {
+  "entityId": "club:dundee",
+  "alias": "Dundee FC"
+ },
+ {
+  "entityId": "club:dundee-united",
+  "alias": "Dundee Utd"
+ },
+ {
+  "entityId": "club:kilmarnock",
+  "alias": "Killie"
+ },
+ {
+  "entityId": "club:eintracht-frankfurt",
+  "alias": "Frankfurt"
+ },
+ {
+  "entityId": "club:eintracht-frankfurt",
+  "alias": "Eintracht"
+ },
+ {
+  "entityId": "club:eintracht-frankfurt",
+  "alias": "SGE"
+ },
+ {
+  "entityId": "club:ifk-goteborg",
+  "alias": "Göteborg"
+ },
+ {
+  "entityId": "club:ifk-goteborg",
+  "alias": "Gothenburg"
+ },
+ {
+  "entityId": "club:ifk-goteborg",
+  "alias": "IFK Gothenburg"
+ },
+ {
+  "entityId": "club:ifk-goteborg",
+  "alias": "Goteborg"
+ },
+ {
+  "entityId": "club:anderlecht",
+  "alias": "RSC Anderlecht"
+ },
+ {
+  "entityId": "club:parma",
+  "alias": "Parma Calcio"
+ },
+ {
+  "entityId": "club:parma",
+  "alias": "Parma AC"
+ },
+ {
+  "entityId": "club:schalke-04",
+  "alias": "Schalke"
+ },
+ {
+  "entityId": "club:schalke-04",
+  "alias": "FC Schalke"
+ },
+ {
+  "entityId": "club:galatasaray",
+  "alias": "Gala"
+ },
+ {
+  "entityId": "club:galatasaray",
+  "alias": "Cimbom"
+ },
+ {
+  "entityId": "club:cska-moscow",
+  "alias": "CSKA"
+ },
+ {
+  "entityId": "club:cska-moscow",
+  "alias": "CSKA Moskva"
+ },
+ {
+  "entityId": "club:zenit-saint-petersburg",
+  "alias": "Zenit"
+ },
+ {
+  "entityId": "club:zenit-saint-petersburg",
+  "alias": "Zenit St Petersburg"
+ },
+ {
+  "entityId": "club:zenit-saint-petersburg",
+  "alias": "Zenit St. Petersburg"
+ },
+ {
+  "entityId": "club:shakhtar-donetsk",
+  "alias": "Shakhtar"
+ },
+ {
+  "entityId": "club:shakhtar-donetsk",
+  "alias": "Shakhtar Donetsk"
+ },
+ {
+  "entityId": "club:villarreal",
+  "alias": "Villarreal CF"
+ },
+ {
+  "entityId": "club:villarreal",
+  "alias": "Yellow Submarine"
+ },
+ {
+  "entityId": "club:atalanta",
+  "alias": "Atalanta BC"
+ },
+ {
+  "entityId": "club:independiente",
+  "alias": "CA Independiente"
+ },
+ {
+  "entityId": "club:boca-juniors",
+  "alias": "Boca"
+ },
+ {
+  "entityId": "club:penarol",
+  "alias": "Penarol"
+ },
+ {
+  "entityId": "club:penarol",
+  "alias": "CA Peñarol"
+ },
+ {
+  "entityId": "club:river-plate",
+  "alias": "River"
+ },
+ {
+  "entityId": "club:estudiantes",
+  "alias": "Estudiantes de La Plata"
+ },
+ {
+  "entityId": "club:nacional",
+  "alias": "Club Nacional"
+ },
+ {
+  "entityId": "club:nacional",
+  "alias": "Nacional Montevideo"
+ },
+ {
+  "entityId": "club:nacional",
+  "alias": "Nacional de Montevideo"
+ },
+ {
+  "entityId": "club:olimpia",
+  "alias": "Club Olimpia"
+ },
+ {
+  "entityId": "club:olimpia",
+  "alias": "Olimpia Asunción"
+ },
+ {
+  "entityId": "club:sao-paulo",
+  "alias": "São Paulo FC"
+ },
+ {
+  "entityId": "club:sao-paulo",
+  "alias": "Sao Paulo"
+ },
+ {
+  "entityId": "club:palmeiras",
+  "alias": "SE Palmeiras"
+ },
+ {
+  "entityId": "club:palmeiras",
+  "alias": "Verdão"
+ },
+ {
+  "entityId": "club:santos",
+  "alias": "Santos FC"
+ },
+ {
+  "entityId": "club:gremio",
+  "alias": "Gremio"
+ },
+ {
+  "entityId": "club:flamengo",
+  "alias": "CR Flamengo"
+ },
+ {
+  "entityId": "club:flamengo",
+  "alias": "Mengão"
+ },
+ {
+  "entityId": "club:cruzeiro",
+  "alias": "Cruzeiro EC"
+ },
+ {
+  "entityId": "club:internacional",
+  "alias": "Inter de Porto Alegre"
+ },
+ {
+  "entityId": "club:internacional",
+  "alias": "SC Internacional"
+ },
+ {
+  "entityId": "club:internacional",
+  "alias": "Colorado"
+ },
+ {
+  "entityId": "club:racing-club",
+  "alias": "Racing"
+ },
+ {
+  "entityId": "club:racing-club",
+  "alias": "Racing Avellaneda"
+ },
+ {
+  "entityId": "club:argentinos-juniors",
+  "alias": "Argentinos"
+ },
+ {
+  "entityId": "club:velez-sarsfield",
+  "alias": "Velez"
+ },
+ {
+  "entityId": "club:velez-sarsfield",
+  "alias": "Vélez"
+ },
+ {
+  "entityId": "club:velez-sarsfield",
+  "alias": "Velez Sarsfield"
+ },
+ {
+  "entityId": "club:san-lorenzo",
+  "alias": "San Lorenzo de Almagro"
+ },
+ {
+  "entityId": "club:colo-colo",
+  "alias": "Colo Colo"
+ },
+ {
+  "entityId": "club:atletico-nacional",
+  "alias": "Atletico Nacional"
+ },
+ {
+  "entityId": "club:atletico-nacional",
+  "alias": "Nacional Medellín"
+ },
+ {
+  "entityId": "club:ldu-quito",
+  "alias": "LDU"
+ },
+ {
+  "entityId": "club:ldu-quito",
+  "alias": "Liga de Quito"
+ },
+ {
+  "entityId": "club:ldu-quito",
+  "alias": "Liga Deportiva Universitaria"
+ },
+ {
+  "entityId": "club:corinthians",
+  "alias": "SC Corinthians"
+ },
+ {
+  "entityId": "club:corinthians",
+  "alias": "Timão"
+ },
+ {
+  "entityId": "club:vasco-da-gama",
+  "alias": "Vasco"
+ },
+ {
+  "entityId": "club:atletico-mineiro",
+  "alias": "Atletico Mineiro"
+ },
+ {
+  "entityId": "club:atletico-mineiro",
+  "alias": "Galo"
+ },
+ {
+  "entityId": "club:atletico-mineiro",
+  "alias": "Atlético-MG"
+ },
+ {
+  "entityId": "club:fluminense",
+  "alias": "Flu"
+ },
+ {
+  "entityId": "club:botafogo",
+  "alias": "Fogão"
+ },
+ {
+  "entityId": "player:stanley-matthews",
+  "alias": "Matthews"
+ },
+ {
+  "entityId": "player:stanley-matthews",
+  "alias": "Sir Stanley Matthews"
+ },
+ {
+  "entityId": "player:alfredo-di-stefano",
+  "alias": "Di Stefano"
+ },
+ {
+  "entityId": "player:alfredo-di-stefano",
+  "alias": "Di Stéfano"
+ },
+ {
+  "entityId": "player:raymond-kopa",
+  "alias": "Kopa"
+ },
+ {
+  "entityId": "player:luis-suarez-miramontes",
+  "alias": "Luis Suárez"
+ },
+ {
+  "entityId": "player:luis-suarez-miramontes",
+  "alias": "Luisito Suárez"
+ },
+ {
+  "entityId": "player:luis-suarez-miramontes",
+  "alias": "Suárez"
+ },
+ {
+  "entityId": "player:omar-sivori",
+  "alias": "Sivori"
+ },
+ {
+  "entityId": "player:omar-sivori",
+  "alias": "Sívori"
+ },
+ {
+  "entityId": "player:josef-masopust",
+  "alias": "Masopust"
+ },
+ {
+  "entityId": "player:lev-yashin",
+  "alias": "Yashin"
+ },
+ {
+  "entityId": "player:lev-yashin",
+  "alias": "Lev Yachine"
+ },
+ {
+  "entityId": "player:denis-law",
+  "alias": "Law"
+ },
+ {
+  "entityId": "player:eusebio",
+  "alias": "Eusebio"
+ },
+ {
+  "entityId": "player:eusebio",
+  "alias": "Eusébio da Silva Ferreira"
+ },
+ {
+  "entityId": "player:bobby-charlton",
+  "alias": "Charlton"
+ },
+ {
+  "entityId": "player:bobby-charlton",
+  "alias": "Sir Bobby Charlton"
+ },
+ {
+  "entityId": "player:florian-albert",
+  "alias": "Albert"
+ },
+ {
+  "entityId": "player:florian-albert",
+  "alias": "Florian Albert"
+ },
+ {
+  "entityId": "player:george-best",
+  "alias": "Best"
+ },
+ {
+  "entityId": "player:gianni-rivera",
+  "alias": "Rivera"
+ },
+ {
+  "entityId": "player:gerd-muller",
+  "alias": "Müller"
+ },
+ {
+  "entityId": "player:gerd-muller",
+  "alias": "Gerd Muller"
+ },
+ {
+  "entityId": "player:gerd-muller",
+  "alias": "Der Bomber"
+ },
+ {
+  "entityId": "player:johan-cruyff",
+  "alias": "Cruyff"
+ },
+ {
+  "entityId": "player:johan-cruyff",
+  "alias": "Cruijff"
+ },
+ {
+  "entityId": "player:johan-cruyff",
+  "alias": "Johan Cruijff"
+ },
+ {
+  "entityId": "player:franz-beckenbauer",
+  "alias": "Beckenbauer"
+ },
+ {
+  "entityId": "player:franz-beckenbauer",
+  "alias": "Der Kaiser"
+ },
+ {
+  "entityId": "player:oleg-blokhin",
+  "alias": "Blokhin"
+ },
+ {
+  "entityId": "player:allan-simonsen",
+  "alias": "Simonsen"
+ },
+ {
+  "entityId": "player:kevin-keegan",
+  "alias": "Keegan"
+ },
+ {
+  "entityId": "player:karl-heinz-rummenigge",
+  "alias": "Rummenigge"
+ },
+ {
+  "entityId": "player:paolo-rossi",
+  "alias": "Rossi"
+ },
+ {
+  "entityId": "player:paolo-rossi",
+  "alias": "Pablito"
+ },
+ {
+  "entityId": "player:michel-platini",
+  "alias": "Platini"
+ },
+ {
+  "entityId": "player:igor-belanov",
+  "alias": "Belanov"
+ },
+ {
+  "entityId": "player:ruud-gullit",
+  "alias": "Gullit"
+ },
+ {
+  "entityId": "player:marco-van-basten",
+  "alias": "Van Basten"
+ },
+ {
+  "entityId": "player:lothar-matthaus",
+  "alias": "Matthäus"
+ },
+ {
+  "entityId": "player:lothar-matthaus",
+  "alias": "Matthaus"
+ },
+ {
+  "entityId": "player:lothar-matthaus",
+  "alias": "Lothar Matthaeus"
+ },
+ {
+  "entityId": "player:jean-pierre-papin",
+  "alias": "Papin"
+ },
+ {
+  "entityId": "player:jean-pierre-papin",
+  "alias": "JPP"
+ },
+ {
+  "entityId": "player:roberto-baggio",
+  "alias": "Baggio"
+ },
+ {
+  "entityId": "player:hristo-stoichkov",
+  "alias": "Stoichkov"
+ },
+ {
+  "entityId": "player:george-weah",
+  "alias": "Weah"
+ },
+ {
+  "entityId": "player:matthias-sammer",
+  "alias": "Sammer"
+ },
+ {
+  "entityId": "player:zinedine-zidane",
+  "alias": "Zidane"
+ },
+ {
+  "entityId": "player:zinedine-zidane",
+  "alias": "Zizou"
+ },
+ {
+  "entityId": "player:rivaldo",
+  "alias": "Rivaldo Ferreira"
+ },
+ {
+  "entityId": "player:michael-owen",
+  "alias": "Owen"
+ },
+ {
+  "entityId": "player:pavel-nedved",
+  "alias": "Nedved"
+ },
+ {
+  "entityId": "player:pavel-nedved",
+  "alias": "Nedvěd"
+ },
+ {
+  "entityId": "player:andriy-shevchenko",
+  "alias": "Shevchenko"
+ },
+ {
+  "entityId": "player:andriy-shevchenko",
+  "alias": "Sheva"
+ },
+ {
+  "entityId": "player:andriy-shevchenko",
+  "alias": "Andrei Shevchenko"
+ },
+ {
+  "entityId": "player:ronaldinho",
+  "alias": "Ronaldinho Gaúcho"
+ },
+ {
+  "entityId": "player:ronaldinho",
+  "alias": "Ronaldo de Assis Moreira"
+ },
+ {
+  "entityId": "player:ronaldinho",
+  "alias": "R10"
+ },
+ {
+  "entityId": "player:fabio-cannavaro",
+  "alias": "Cannavaro"
+ },
+ {
+  "entityId": "player:kaka",
+  "alias": "Kaka"
+ },
+ {
+  "entityId": "player:kaka",
+  "alias": "Ricardo Kaká"
+ },
+ {
+  "entityId": "player:cristiano-ronaldo",
+  "alias": "Ronaldo"
+ },
+ {
+  "entityId": "player:cristiano-ronaldo",
+  "alias": "CR7"
+ },
+ {
+  "entityId": "player:cristiano-ronaldo",
+  "alias": "Cristiano"
+ },
+ {
+  "entityId": "player:lionel-messi",
+  "alias": "Messi"
+ },
+ {
+  "entityId": "player:lionel-messi",
+  "alias": "Leo Messi"
+ },
+ {
+  "entityId": "player:luka-modric",
+  "alias": "Modric"
+ },
+ {
+  "entityId": "player:luka-modric",
+  "alias": "Modrić"
+ },
+ {
+  "entityId": "player:karim-benzema",
+  "alias": "Benzema"
+ },
+ {
+  "entityId": "player:rodri",
+  "alias": "Rodrigo Hernández"
+ },
+ {
+  "entityId": "player:rodri",
+  "alias": "Rodrigo Hernandez Cascante"
+ },
+ {
+  "entityId": "player:ousmane-dembele",
+  "alias": "Dembele"
+ },
+ {
+  "entityId": "player:ousmane-dembele",
+  "alias": "Dembélé"
+ },
+ {
+  "entityId": "player:harry-kane",
+  "alias": "Kane"
+ },
+ {
+  "entityId": "player:teddy-sheringham",
+  "alias": "Sheringham"
+ },
+ {
+  "entityId": "player:andy-cole",
+  "alias": "Andrew Cole"
+ },
+ {
+  "entityId": "player:andy-cole",
+  "alias": "Cole"
+ },
+ {
+  "entityId": "player:alan-shearer",
+  "alias": "Shearer"
+ },
+ {
+  "entityId": "player:chris-sutton",
+  "alias": "Sutton"
+ },
+ {
+  "entityId": "player:dion-dublin",
+  "alias": "Dublin"
+ },
+ {
+  "entityId": "player:jimmy-floyd-hasselbaink",
+  "alias": "Hasselbaink"
+ },
+ {
+  "entityId": "player:jimmy-floyd-hasselbaink",
+  "alias": "Jimmy Hasselbaink"
+ },
+ {
+  "entityId": "player:dwight-yorke",
+  "alias": "Yorke"
+ },
+ {
+  "entityId": "player:kevin-phillips",
+  "alias": "Phillips"
+ },
+ {
+  "entityId": "player:thierry-henry",
+  "alias": "Henry"
+ },
+ {
+  "entityId": "player:thierry-henry",
+  "alias": "Titi"
+ },
+ {
+  "entityId": "player:ruud-van-nistelrooy",
+  "alias": "Van Nistelrooy"
+ },
+ {
+  "entityId": "player:ruud-van-nistelrooy",
+  "alias": "RVN"
+ },
+ {
+  "entityId": "player:didier-drogba",
+  "alias": "Drogba"
+ },
+ {
+  "entityId": "player:nicolas-anelka",
+  "alias": "Anelka"
+ },
+ {
+  "entityId": "player:dimitar-berbatov",
+  "alias": "Berbatov"
+ },
+ {
+  "entityId": "player:carlos-tevez",
+  "alias": "Tevez"
+ },
+ {
+  "entityId": "player:carlos-tevez",
+  "alias": "Tévez"
+ },
+ {
+  "entityId": "player:robin-van-persie",
+  "alias": "Van Persie"
+ },
+ {
+  "entityId": "player:robin-van-persie",
+  "alias": "RVP"
+ },
+ {
+  "entityId": "player:luis-suarez",
+  "alias": "Suárez"
+ },
+ {
+  "entityId": "player:luis-suarez",
+  "alias": "Suarez"
+ },
+ {
+  "entityId": "player:luis-suarez",
+  "alias": "Luis Suarez"
+ },
+ {
+  "entityId": "player:sergio-aguero",
+  "alias": "Aguero"
+ },
+ {
+  "entityId": "player:sergio-aguero",
+  "alias": "Agüero"
+ },
+ {
+  "entityId": "player:sergio-aguero",
+  "alias": "Kun Agüero"
+ },
+ {
+  "entityId": "player:sergio-aguero",
+  "alias": "Kun Aguero"
+ },
+ {
+  "entityId": "player:mohamed-salah",
+  "alias": "Salah"
+ },
+ {
+  "entityId": "player:mohamed-salah",
+  "alias": "Mo Salah"
+ },
+ {
+  "entityId": "player:mohamed-salah",
+  "alias": "Mohammed Salah"
+ },
+ {
+  "entityId": "player:sadio-mane",
+  "alias": "Mane"
+ },
+ {
+  "entityId": "player:sadio-mane",
+  "alias": "Mané"
+ },
+ {
+  "entityId": "player:pierre-emerick-aubameyang",
+  "alias": "Aubameyang"
+ },
+ {
+  "entityId": "player:pierre-emerick-aubameyang",
+  "alias": "Auba"
+ },
+ {
+  "entityId": "player:jamie-vardy",
+  "alias": "Vardy"
+ },
+ {
+  "entityId": "player:son-heung-min",
+  "alias": "Son"
+ },
+ {
+  "entityId": "player:son-heung-min",
+  "alias": "Heung-min Son"
+ },
+ {
+  "entityId": "player:son-heung-min",
+  "alias": "Sonny"
+ },
+ {
+  "entityId": "player:erling-haaland",
+  "alias": "Haaland"
+ },
+ {
+  "entityId": "player:erling-haaland",
+  "alias": "Erling Braut Haaland"
+ },
+ {
+  "entityId": "player:wayne-rooney",
+  "alias": "Rooney"
+ },
+ {
+  "entityId": "player:frank-lampard",
+  "alias": "Lampard"
+ },
+ {
+  "entityId": "player:robbie-fowler",
+  "alias": "Fowler"
+ },
+ {
+  "entityId": "player:jermain-defoe",
+  "alias": "Defoe"
+ },
+ {
+  "entityId": "player:les-ferdinand",
+  "alias": "Ferdinand"
+ },
+ {
+  "entityId": "player:les-ferdinand",
+  "alias": "Sir Les"
+ },
+ {
+  "entityId": "player:robbie-keane",
+  "alias": "Keane"
+ },
+ {
+  "entityId": "player:raheem-sterling",
+  "alias": "Sterling"
+ },
+ {
+  "entityId": "player:romelu-lukaku",
+  "alias": "Lukaku"
+ },
+ {
+  "entityId": "player:steven-gerrard",
+  "alias": "Gerrard"
+ },
+ {
+  "entityId": "player:steven-gerrard",
+  "alias": "Stevie G"
+ },
+ {
+  "entityId": "player:ian-wright",
+  "alias": "Wright"
+ },
+ {
+  "entityId": "player:ian-wright",
+  "alias": "Wrighty"
+ },
+ {
+  "entityId": "player:emile-heskey",
+  "alias": "Heskey"
+ },
+ {
+  "entityId": "player:ryan-giggs",
+  "alias": "Giggs"
+ },
+ {
+  "entityId": "player:peter-crouch",
+  "alias": "Crouch"
+ },
+ {
+  "entityId": "player:paul-scholes",
+  "alias": "Scholes"
+ },
+ {
+  "entityId": "player:darren-bent",
+  "alias": "Bent"
+ },
+ {
+  "entityId": "player:matt-le-tissier",
+  "alias": "Le Tissier"
+ },
+ {
+  "entityId": "player:matt-le-tissier",
+  "alias": "Le God"
+ },
+ {
+  "entityId": "player:guillermo-stabile",
+  "alias": "Stabile"
+ },
+ {
+  "entityId": "player:guillermo-stabile",
+  "alias": "Stábile"
+ },
+ {
+  "entityId": "player:oldrich-nejedly",
+  "alias": "Nejedly"
+ },
+ {
+  "entityId": "player:oldrich-nejedly",
+  "alias": "Nejedlý"
+ },
+ {
+  "entityId": "player:leonidas",
+  "alias": "Leonidas"
+ },
+ {
+  "entityId": "player:leonidas",
+  "alias": "Leônidas da Silva"
+ },
+ {
+  "entityId": "player:leonidas",
+  "alias": "Leonidas da Silva"
+ },
+ {
+  "entityId": "player:ademir",
+  "alias": "Ademir de Menezes"
+ },
+ {
+  "entityId": "player:sandor-kocsis",
+  "alias": "Kocsis"
+ },
+ {
+  "entityId": "player:just-fontaine",
+  "alias": "Fontaine"
+ },
+ {
+  "entityId": "player:garrincha",
+  "alias": "Mané Garrincha"
+ },
+ {
+  "entityId": "player:vava",
+  "alias": "Vava"
+ },
+ {
+  "entityId": "player:leonel-sanchez",
+  "alias": "Leonel Sanchez"
+ },
+ {
+  "entityId": "player:valentin-ivanov",
+  "alias": "Ivanov"
+ },
+ {
+  "entityId": "player:drazan-jerkovic",
+  "alias": "Jerkovic"
+ },
+ {
+  "entityId": "player:drazan-jerkovic",
+  "alias": "Jerković"
+ },
+ {
+  "entityId": "player:drazan-jerkovic",
+  "alias": "Drazan Jerkovic"
+ },
+ {
+  "entityId": "player:grzegorz-lato",
+  "alias": "Lato"
+ },
+ {
+  "entityId": "player:mario-kempes",
+  "alias": "Kempes"
+ },
+ {
+  "entityId": "player:gary-lineker",
+  "alias": "Lineker"
+ },
+ {
+  "entityId": "player:salvatore-schillaci",
+  "alias": "Schillaci"
+ },
+ {
+  "entityId": "player:salvatore-schillaci",
+  "alias": "Totò Schillaci"
+ },
+ {
+  "entityId": "player:salvatore-schillaci",
+  "alias": "Toto Schillaci"
+ },
+ {
+  "entityId": "player:oleg-salenko",
+  "alias": "Salenko"
+ },
+ {
+  "entityId": "player:davor-suker",
+  "alias": "Suker"
+ },
+ {
+  "entityId": "player:davor-suker",
+  "alias": "Šuker"
+ },
+ {
+  "entityId": "player:miroslav-klose",
+  "alias": "Klose"
+ },
+ {
+  "entityId": "player:thomas-muller",
+  "alias": "Müller"
+ },
+ {
+  "entityId": "player:thomas-muller",
+  "alias": "Muller"
+ },
+ {
+  "entityId": "player:thomas-muller",
+  "alias": "Thomas Muller"
+ },
+ {
+  "entityId": "player:david-villa",
+  "alias": "Villa"
+ },
+ {
+  "entityId": "player:wesley-sneijder",
+  "alias": "Sneijder"
+ },
+ {
+  "entityId": "player:diego-forlan",
+  "alias": "Forlan"
+ },
+ {
+  "entityId": "player:diego-forlan",
+  "alias": "Forlán"
+ },
+ {
+  "entityId": "player:james-rodriguez",
+  "alias": "James"
+ },
+ {
+  "entityId": "player:james-rodriguez",
+  "alias": "James Rodriguez"
+ },
+ {
+  "entityId": "player:kylian-mbappe",
+  "alias": "Mbappe"
+ },
+ {
+  "entityId": "player:kylian-mbappe",
+  "alias": "Mbappé"
+ },
+ {
+  "entityId": "player:emiliano-martinez",
+  "alias": "Emi Martínez"
+ },
+ {
+  "entityId": "player:emiliano-martinez",
+  "alias": "Dibu Martínez"
+ },
+ {
+  "entityId": "player:emiliano-martinez",
+  "alias": "Dibu"
+ },
+ {
+  "entityId": "player:emiliano-martinez",
+  "alias": "Emi Martinez"
+ },
+ {
+  "entityId": "player:franco-armani",
+  "alias": "Armani"
+ },
+ {
+  "entityId": "player:geronimo-rulli",
+  "alias": "Rulli"
+ },
+ {
+  "entityId": "player:nahuel-molina",
+  "alias": "Molina"
+ },
+ {
+  "entityId": "player:gonzalo-montiel",
+  "alias": "Montiel"
+ },
+ {
+  "entityId": "player:cristian-romero",
+  "alias": "Cuti Romero"
+ },
+ {
+  "entityId": "player:cristian-romero",
+  "alias": "Romero"
+ },
+ {
+  "entityId": "player:cristian-romero",
+  "alias": "Cuti"
+ },
+ {
+  "entityId": "player:german-pezzella",
+  "alias": "Pezzella"
+ },
+ {
+  "entityId": "player:nicolas-otamendi",
+  "alias": "Otamendi"
+ },
+ {
+  "entityId": "player:lisandro-martinez",
+  "alias": "Licha"
+ },
+ {
+  "entityId": "player:lisandro-martinez",
+  "alias": "Lisandro"
+ },
+ {
+  "entityId": "player:marcos-acuna",
+  "alias": "Acuna"
+ },
+ {
+  "entityId": "player:marcos-acuna",
+  "alias": "Acuña"
+ },
+ {
+  "entityId": "player:nicolas-tagliafico",
+  "alias": "Tagliafico"
+ },
+ {
+  "entityId": "player:juan-foyth",
+  "alias": "Foyth"
+ },
+ {
+  "entityId": "player:rodrigo-de-paul",
+  "alias": "De Paul"
+ },
+ {
+  "entityId": "player:leandro-paredes",
+  "alias": "Paredes"
+ },
+ {
+  "entityId": "player:alexis-mac-allister",
+  "alias": "Mac Allister"
+ },
+ {
+  "entityId": "player:alexis-mac-allister",
+  "alias": "MacAllister"
+ },
+ {
+  "entityId": "player:guido-rodriguez",
+  "alias": "Guido Rodriguez"
+ },
+ {
+  "entityId": "player:enzo-fernandez",
+  "alias": "Enzo"
+ },
+ {
+  "entityId": "player:enzo-fernandez",
+  "alias": "Enzo Fernandez"
+ },
+ {
+  "entityId": "player:exequiel-palacios",
+  "alias": "Palacios"
+ },
+ {
+  "entityId": "player:papu-gomez",
+  "alias": "Alejandro Gómez"
+ },
+ {
+  "entityId": "player:papu-gomez",
+  "alias": "Papu"
+ },
+ {
+  "entityId": "player:papu-gomez",
+  "alias": "Papu Gomez"
+ },
+ {
+  "entityId": "player:papu-gomez",
+  "alias": "Alejandro Gomez"
+ },
+ {
+  "entityId": "player:thiago-almada",
+  "alias": "Almada"
+ },
+ {
+  "entityId": "player:angel-di-maria",
+  "alias": "Di Maria"
+ },
+ {
+  "entityId": "player:angel-di-maria",
+  "alias": "Di María"
+ },
+ {
+  "entityId": "player:angel-di-maria",
+  "alias": "Angel Di Maria"
+ },
+ {
+  "entityId": "player:lautaro-martinez",
+  "alias": "Lautaro"
+ },
+ {
+  "entityId": "player:lautaro-martinez",
+  "alias": "Lautaro Martinez"
+ },
+ {
+  "entityId": "player:julian-alvarez",
+  "alias": "Julian Alvarez"
+ },
+ {
+  "entityId": "player:julian-alvarez",
+  "alias": "Álvarez"
+ },
+ {
+  "entityId": "player:julian-alvarez",
+  "alias": "Alvarez"
+ },
+ {
+  "entityId": "player:julian-alvarez",
+  "alias": "La Araña"
+ },
+ {
+  "entityId": "player:paulo-dybala",
+  "alias": "Dybala"
+ },
+ {
+  "entityId": "player:angel-correa",
+  "alias": "Correa"
+ },
+ {
+  "entityId": "player:angel-correa",
+  "alias": "Angel Correa"
+ },
+ {
+  "entityId": "player:hugo-lloris",
+  "alias": "Lloris"
+ },
+ {
+  "entityId": "player:steve-mandanda",
+  "alias": "Mandanda"
+ },
+ {
+  "entityId": "player:alphonse-areola",
+  "alias": "Areola"
+ },
+ {
+  "entityId": "player:benjamin-pavard",
+  "alias": "Pavard"
+ },
+ {
+  "entityId": "player:raphael-varane",
+  "alias": "Varane"
+ },
+ {
+  "entityId": "player:raphael-varane",
+  "alias": "Raphael Varane"
+ },
+ {
+  "entityId": "player:samuel-umtiti",
+  "alias": "Umtiti"
+ },
+ {
+  "entityId": "player:lucas-hernandez",
+  "alias": "Lucas Hernández"
+ },
+ {
+  "entityId": "player:lucas-hernandez",
+  "alias": "Hernandez"
+ },
+ {
+  "entityId": "player:presnel-kimpembe",
+  "alias": "Kimpembe"
+ },
+ {
+  "entityId": "player:benjamin-mendy",
+  "alias": "Mendy"
+ },
+ {
+  "entityId": "player:adil-rami",
+  "alias": "Rami"
+ },
+ {
+  "entityId": "player:djibril-sidibe",
+  "alias": "Sidibe"
+ },
+ {
+  "entityId": "player:djibril-sidibe",
+  "alias": "Sidibé"
+ },
+ {
+  "entityId": "player:ngolo-kante",
+  "alias": "Kante"
+ },
+ {
+  "entityId": "player:ngolo-kante",
+  "alias": "Kanté"
+ },
+ {
+  "entityId": "player:ngolo-kante",
+  "alias": "Ngolo Kante"
+ },
+ {
+  "entityId": "player:paul-pogba",
+  "alias": "Pogba"
+ },
+ {
+  "entityId": "player:blaise-matuidi",
+  "alias": "Matuidi"
+ },
+ {
+  "entityId": "player:corentin-tolisso",
+  "alias": "Tolisso"
+ },
+ {
+  "entityId": "player:steven-nzonzi",
+  "alias": "N'Zonzi"
+ },
+ {
+  "entityId": "player:steven-nzonzi",
+  "alias": "Nzonzi"
+ },
+ {
+  "entityId": "player:thomas-lemar",
+  "alias": "Lemar"
+ },
+ {
+  "entityId": "player:antoine-griezmann",
+  "alias": "Griezmann"
+ },
+ {
+  "entityId": "player:antoine-griezmann",
+  "alias": "Grizi"
+ },
+ {
+  "entityId": "player:olivier-giroud",
+  "alias": "Giroud"
+ },
+ {
+  "entityId": "player:florian-thauvin",
+  "alias": "Thauvin"
+ },
+ {
+  "entityId": "player:nabil-fekir",
+  "alias": "Fekir"
+ },
+ {
+  "entityId": "player:iker-casillas",
+  "alias": "Casillas"
+ },
+ {
+  "entityId": "player:iker-casillas",
+  "alias": "San Iker"
+ },
+ {
+  "entityId": "player:pepe-reina",
+  "alias": "Reina"
+ },
+ {
+  "entityId": "player:pepe-reina",
+  "alias": "José Manuel Reina"
+ },
+ {
+  "entityId": "player:victor-valdes",
+  "alias": "Valdes"
+ },
+ {
+  "entityId": "player:victor-valdes",
+  "alias": "Valdés"
+ },
+ {
+  "entityId": "player:victor-valdes",
+  "alias": "Victor Valdes"
+ },
+ {
+  "entityId": "player:sergio-ramos",
+  "alias": "Ramos"
+ },
+ {
+  "entityId": "player:gerard-pique",
+  "alias": "Pique"
+ },
+ {
+  "entityId": "player:gerard-pique",
+  "alias": "Piqué"
+ },
+ {
+  "entityId": "player:carles-puyol",
+  "alias": "Puyol"
+ },
+ {
+  "entityId": "player:carles-puyol",
+  "alias": "Carlos Puyol"
+ },
+ {
+  "entityId": "player:joan-capdevila",
+  "alias": "Capdevila"
+ },
+ {
+  "entityId": "player:alvaro-arbeloa",
+  "alias": "Arbeloa"
+ },
+ {
+  "entityId": "player:raul-albiol",
+  "alias": "Albiol"
+ },
+ {
+  "entityId": "player:carlos-marchena",
+  "alias": "Marchena"
+ },
+ {
+  "entityId": "player:javi-martinez",
+  "alias": "Javi Martinez"
+ },
+ {
+  "entityId": "player:javi-martinez",
+  "alias": "Javier Martínez"
+ },
+ {
+  "entityId": "player:xavi",
+  "alias": "Xavi Hernández"
+ },
+ {
+  "entityId": "player:xavi",
+  "alias": "Xavi Hernandez"
+ },
+ {
+  "entityId": "player:xavi",
+  "alias": "Xavier Hernández"
+ },
+ {
+  "entityId": "player:andres-iniesta",
+  "alias": "Iniesta"
+ },
+ {
+  "entityId": "player:andres-iniesta",
+  "alias": "Andres Iniesta"
+ },
+ {
+  "entityId": "player:xabi-alonso",
+  "alias": "Alonso"
+ },
+ {
+  "entityId": "player:sergio-busquets",
+  "alias": "Busquets"
+ },
+ {
+  "entityId": "player:cesc-fabregas",
+  "alias": "Fabregas"
+ },
+ {
+  "entityId": "player:cesc-fabregas",
+  "alias": "Fàbregas"
+ },
+ {
+  "entityId": "player:cesc-fabregas",
+  "alias": "Cesc"
+ },
+ {
+  "entityId": "player:david-silva",
+  "alias": "Silva"
+ },
+ {
+  "entityId": "player:jesus-navas",
+  "alias": "Navas"
+ },
+ {
+  "entityId": "player:jesus-navas",
+  "alias": "Jesus Navas"
+ },
+ {
+  "entityId": "player:juan-mata",
+  "alias": "Mata"
+ },
+ {
+  "entityId": "player:fernando-torres",
+  "alias": "Torres"
+ },
+ {
+  "entityId": "player:fernando-torres",
+  "alias": "El Niño"
+ },
+ {
+  "entityId": "player:pedro-rodriguez",
+  "alias": "Pedro Rodríguez"
+ },
+ {
+  "entityId": "player:pedro-rodriguez",
+  "alias": "Pedrito"
+ },
+ {
+  "entityId": "player:pedro-rodriguez",
+  "alias": "Pedro Rodriguez"
+ },
+ {
+  "entityId": "player:fernando-llorente",
+  "alias": "Llorente"
+ },
+ {
+  "entityId": "player:manuel-neuer",
+  "alias": "Neuer"
+ },
+ {
+  "entityId": "player:roman-weidenfeller",
+  "alias": "Weidenfeller"
+ },
+ {
+  "entityId": "player:ron-robert-zieler",
+  "alias": "Zieler"
+ },
+ {
+  "entityId": "player:philipp-lahm",
+  "alias": "Lahm"
+ },
+ {
+  "entityId": "player:mats-hummels",
+  "alias": "Hummels"
+ },
+ {
+  "entityId": "player:jerome-boateng",
+  "alias": "Boateng"
+ },
+ {
+  "entityId": "player:jerome-boateng",
+  "alias": "Jerome Boateng"
+ },
+ {
+  "entityId": "player:per-mertesacker",
+  "alias": "Mertesacker"
+ },
+ {
+  "entityId": "player:benedikt-howedes",
+  "alias": "Howedes"
+ },
+ {
+  "entityId": "player:benedikt-howedes",
+  "alias": "Höwedes"
+ },
+ {
+  "entityId": "player:benedikt-howedes",
+  "alias": "Hoewedes"
+ },
+ {
+  "entityId": "player:erik-durm",
+  "alias": "Durm"
+ },
+ {
+  "entityId": "player:kevin-grosskreutz",
+  "alias": "Grosskreutz"
+ },
+ {
+  "entityId": "player:kevin-grosskreutz",
+  "alias": "Großkreutz"
+ },
+ {
+  "entityId": "player:kevin-grosskreutz",
+  "alias": "Kevin Grosskreutz"
+ },
+ {
+  "entityId": "player:matthias-ginter",
+  "alias": "Ginter"
+ },
+ {
+  "entityId": "player:shkodran-mustafi",
+  "alias": "Mustafi"
+ },
+ {
+  "entityId": "player:bastian-schweinsteiger",
+  "alias": "Schweinsteiger"
+ },
+ {
+  "entityId": "player:bastian-schweinsteiger",
+  "alias": "Schweini"
+ },
+ {
+  "entityId": "player:toni-kroos",
+  "alias": "Kroos"
+ },
+ {
+  "entityId": "player:sami-khedira",
+  "alias": "Khedira"
+ },
+ {
+  "entityId": "player:mesut-ozil",
+  "alias": "Ozil"
+ },
+ {
+  "entityId": "player:mesut-ozil",
+  "alias": "Özil"
+ },
+ {
+  "entityId": "player:mesut-ozil",
+  "alias": "Mesut Ozil"
+ },
+ {
+  "entityId": "player:mario-gotze",
+  "alias": "Gotze"
+ },
+ {
+  "entityId": "player:mario-gotze",
+  "alias": "Götze"
+ },
+ {
+  "entityId": "player:mario-gotze",
+  "alias": "Goetze"
+ },
+ {
+  "entityId": "player:mario-gotze",
+  "alias": "Mario Gotze"
+ },
+ {
+  "entityId": "player:christoph-kramer",
+  "alias": "Kramer"
+ },
+ {
+  "entityId": "player:julian-draxler",
+  "alias": "Draxler"
+ },
+ {
+  "entityId": "player:andre-schurrle",
+  "alias": "Schurrle"
+ },
+ {
+  "entityId": "player:andre-schurrle",
+  "alias": "Schürrle"
+ },
+ {
+  "entityId": "player:andre-schurrle",
+  "alias": "Andre Schurrle"
+ },
+ {
+  "entityId": "player:lukas-podolski",
+  "alias": "Podolski"
+ },
+ {
+  "entityId": "player:lukas-podolski",
+  "alias": "Poldi"
+ },
+ {
+  "entityId": "player:kenny-dalglish",
+  "alias": "Dalglish"
+ },
+ {
+  "entityId": "player:kenny-dalglish",
+  "alias": "King Kenny"
+ },
+ {
+  "entityId": "player:frank-rijkaard",
+  "alias": "Rijkaard"
+ },
+ {
+  "entityId": "manager:mario-zagallo",
+  "alias": "Zagallo"
+ },
+ {
+  "entityId": "manager:mario-zagallo",
+  "alias": "Mario Zagallo"
+ },
+ {
+  "entityId": "player:samuel-etoo",
+  "alias": "Eto'o"
+ },
+ {
+  "entityId": "player:samuel-etoo",
+  "alias": "Etoo"
+ },
+ {
+  "entityId": "player:samuel-etoo",
+  "alias": "Samuel Etoo"
+ },
+ {
+  "entityId": "player:javier-saviola",
+  "alias": "Saviola"
+ },
+ {
+  "entityId": "player:javier-saviola",
+  "alias": "El Conejo"
+ },
+ {
+  "entityId": "manager:julen-lopetegui",
+  "alias": "Lopetegui"
+ },
+ {
+  "entityId": "player:robert-prosinecki",
+  "alias": "Prosinecki"
+ },
+ {
+  "entityId": "player:robert-prosinecki",
+  "alias": "Prosinečki"
+ },
+ {
+  "entityId": "player:bernd-schuster",
+  "alias": "Schuster"
+ },
+ {
+  "entityId": "player:ricardo-zamora",
+  "alias": "Zamora"
+ },
+ {
+  "entityId": "player:alfonso-perez",
+  "alias": "Alfonso"
+ },
+ {
+  "entityId": "player:alfonso-perez",
+  "alias": "Alfonso Perez"
+ },
+ {
+  "entityId": "player:chus-pereda",
+  "alias": "Pereda"
+ },
+ {
+  "entityId": "player:chus-pereda",
+  "alias": "Jesús María Pereda"
+ },
+ {
+  "entityId": "player:josep-samitier",
+  "alias": "Samitier"
+ },
+ {
+  "entityId": "player:josep-samitier",
+  "alias": "Pepe Samitier"
+ },
+ {
+  "entityId": "player:luis-milla",
+  "alias": "Milla"
+ },
+ {
+  "entityId": "player:efrain-juarez",
+  "alias": "Efrain Juarez"
+ },
+ {
+  "entityId": "player:albert-celades",
+  "alias": "Celades"
+ },
+ {
+  "entityId": "player:lucien-muller",
+  "alias": "Lucien Müller"
+ },
+ {
+  "entityId": "player:manuel-sanchis-martinez",
+  "alias": "Manuel Sanchís"
+ },
+ {
+  "entityId": "player:manuel-sanchis-martinez",
+  "alias": "Manuel Sanchis"
+ },
+ {
+  "entityId": "player:marcos-alonso-pena",
+  "alias": "Marcos Alonso"
+ },
+ {
+  "entityId": "player:marcos-alonso-pena",
+  "alias": "Marcos"
+ },
+ {
+  "entityId": "player:hilario-marrero",
+  "alias": "Juan Marrero Pérez"
+ },
+ {
+  "entityId": "player:hilario-marrero",
+  "alias": "Hilario Marrero"
+ },
+ {
+  "entityId": "player:evaristo",
+  "alias": "Evaristo de Macedo"
+ },
+ {
+  "entityId": "player:miquel-soler",
+  "alias": "Soler"
+ },
+ {
+  "entityId": "player:nando-munoz",
+  "alias": "Fernando Muñoz"
+ },
+ {
+  "entityId": "player:nando-munoz",
+  "alias": "Nando Muñoz"
+ },
+ {
+  "entityId": "player:dani-garcia-lara",
+  "alias": "Daniel García Lara"
+ },
+ {
+  "entityId": "player:dani-garcia-lara",
+  "alias": "Dani Garcia"
+ },
+ {
+  "entityId": "player:justo-tejada",
+  "alias": "Tejada"
+ },
+ {
+  "entityId": "player:jordi-lopez",
+  "alias": "Jordi Lopez"
+ },
+ {
+  "entityId": "player:jose-quirante",
+  "alias": "Quirante"
+ },
+ {
+  "entityId": "player:fernand-goyvaerts",
+  "alias": "Goyvaerts"
+ },
+ {
+  "entityId": "player:joaquin-navarro",
+  "alias": "Joaquín Navarro Perona"
+ },
+ {
+  "entityId": "player:amador-lorenzo",
+  "alias": "Amador"
+ },
+ {
+  "entityId": "player:laszlo-kaszas",
+  "alias": "Kaszas"
+ },
+ {
+  "entityId": "player:walter-rositzky",
+  "alias": "Walter Rozitsky"
+ },
+ {
+  "entityId": "player:alfonso-albeniz",
+  "alias": "Albéniz"
+ },
+ {
+  "entityId": "player:alfonso-albeniz",
+  "alias": "Albeniz"
+ },
+ {
+  "entityId": "player:enrique-normand",
+  "alias": "Enrique Normand Faurie"
+ },
+ {
+  "entityId": "player:apolinario-rodriguez",
+  "alias": "Alejandro Rodríguez Apolinario"
+ },
+ {
+  "entityId": "player:alfonso-navarro",
+  "alias": "Alfonso Navarro Perona"
+ },
+ {
+  "entityId": "player:josep-canal",
+  "alias": "Josep Canal i Viñas"
+ },
+ {
+  "entityId": "player:ferran-ferrus",
+  "alias": "Ferran Ferrús i Ezquerra"
+ },
+ {
+  "entityId": "player:arsenio-comamala",
+  "alias": "Comamala"
+ },
+ {
+  "entityId": "player:josep-escola",
+  "alias": "Escolà"
+ },
+ {
+  "entityId": "player:josep-escola",
+  "alias": "Escola"
+ },
+ {
+  "entityId": "player:emmanuel-adebayor",
+  "alias": "Adebayor"
+ },
+ {
+  "entityId": "player:william-gallas",
+  "alias": "Gallas"
+ },
+ {
+  "entityId": "player:sol-campbell",
+  "alias": "Campbell"
+ },
+ {
+  "entityId": "player:pat-jennings",
+  "alias": "Jennings"
+ },
+ {
+  "entityId": "player:david-bentley",
+  "alias": "Bentley"
+ },
+ {
+  "entityId": "player:jamie-ohara",
+  "alias": "O'Hara"
+ },
+ {
+  "entityId": "player:jamie-ohara",
+  "alias": "Jamie O Hara"
+ },
+ {
+  "entityId": "player:rohan-ricketts",
+  "alias": "Ricketts"
+ },
+ {
+  "entityId": "player:thomas-fitchie",
+  "alias": "Tommy Fitchie"
+ },
+ {
+  "entityId": "manager:alex-ferguson",
+  "alias": "Ferguson"
+ },
+ {
+  "entityId": "manager:alex-ferguson",
+  "alias": "Sir Alex Ferguson"
+ },
+ {
+  "entityId": "manager:alex-ferguson",
+  "alias": "Fergie"
+ },
+ {
+  "entityId": "manager:alex-ferguson",
+  "alias": "Sir Alex"
+ },
+ {
+  "entityId": "manager:arsene-wenger",
+  "alias": "Wenger"
+ },
+ {
+  "entityId": "manager:arsene-wenger",
+  "alias": "Arsene Wenger"
+ },
+ {
+  "entityId": "manager:jose-mourinho",
+  "alias": "Mourinho"
+ },
+ {
+  "entityId": "manager:jose-mourinho",
+  "alias": "Jose Mourinho"
+ },
+ {
+  "entityId": "manager:jose-mourinho",
+  "alias": "The Special One"
+ },
+ {
+  "entityId": "manager:carlo-ancelotti",
+  "alias": "Ancelotti"
+ },
+ {
+  "entityId": "manager:carlo-ancelotti",
+  "alias": "Carletto"
+ },
+ {
+  "entityId": "manager:roberto-mancini",
+  "alias": "Mancini"
+ },
+ {
+  "entityId": "manager:manuel-pellegrini",
+  "alias": "Pellegrini"
+ },
+ {
+  "entityId": "manager:antonio-conte",
+  "alias": "Conte"
+ },
+ {
+  "entityId": "manager:claudio-ranieri",
+  "alias": "Ranieri"
+ },
+ {
+  "entityId": "manager:pep-guardiola",
+  "alias": "Guardiola"
+ },
+ {
+  "entityId": "manager:pep-guardiola",
+  "alias": "Pep"
+ },
+ {
+  "entityId": "manager:pep-guardiola",
+  "alias": "Josep Guardiola"
+ },
+ {
+  "entityId": "manager:jurgen-klopp",
+  "alias": "Klopp"
+ },
+ {
+  "entityId": "manager:jurgen-klopp",
+  "alias": "Jurgen Klopp"
+ },
+ {
+  "entityId": "manager:arne-slot",
+  "alias": "Slot"
+ },
+ {
+  "entityId": "manager:mikel-arteta",
+  "alias": "Arteta"
+ },
+ {
+  "entityId": "manager:alberto-suppici",
+  "alias": "Suppici"
+ },
+ {
+  "entityId": "manager:vittorio-pozzo",
+  "alias": "Pozzo"
+ },
+ {
+  "entityId": "manager:sepp-herberger",
+  "alias": "Herberger"
+ },
+ {
+  "entityId": "manager:vicente-feola",
+  "alias": "Feola"
+ },
+ {
+  "entityId": "manager:aymore-moreira",
+  "alias": "Aymore Moreira"
+ },
+ {
+  "entityId": "manager:aymore-moreira",
+  "alias": "Moreira"
+ },
+ {
+  "entityId": "manager:alf-ramsey",
+  "alias": "Ramsey"
+ },
+ {
+  "entityId": "manager:alf-ramsey",
+  "alias": "Sir Alf Ramsey"
+ },
+ {
+  "entityId": "manager:alf-ramsey",
+  "alias": "Sir Alf"
+ },
+ {
+  "entityId": "manager:helmut-schon",
+  "alias": "Schön"
+ },
+ {
+  "entityId": "manager:helmut-schon",
+  "alias": "Schon"
+ },
+ {
+  "entityId": "manager:helmut-schon",
+  "alias": "Helmut Schoen"
+ },
+ {
+  "entityId": "manager:cesar-luis-menotti",
+  "alias": "Menotti"
+ },
+ {
+  "entityId": "manager:cesar-luis-menotti",
+  "alias": "Cesar Luis Menotti"
+ },
+ {
+  "entityId": "manager:enzo-bearzot",
+  "alias": "Bearzot"
+ },
+ {
+  "entityId": "manager:carlos-bilardo",
+  "alias": "Bilardo"
+ },
+ {
+  "entityId": "manager:carlos-alberto-parreira",
+  "alias": "Parreira"
+ },
+ {
+  "entityId": "manager:aime-jacquet",
+  "alias": "Jacquet"
+ },
+ {
+  "entityId": "manager:aime-jacquet",
+  "alias": "Aime Jacquet"
+ },
+ {
+  "entityId": "manager:luiz-felipe-scolari",
+  "alias": "Scolari"
+ },
+ {
+  "entityId": "manager:luiz-felipe-scolari",
+  "alias": "Felipão"
+ },
+ {
+  "entityId": "manager:luiz-felipe-scolari",
+  "alias": "Big Phil"
+ },
+ {
+  "entityId": "manager:luiz-felipe-scolari",
+  "alias": "Felipao"
+ },
+ {
+  "entityId": "manager:marcello-lippi",
+  "alias": "Lippi"
+ },
+ {
+  "entityId": "manager:vicente-del-bosque",
+  "alias": "Del Bosque"
+ },
+ {
+  "entityId": "manager:joachim-low",
+  "alias": "Löw"
+ },
+ {
+  "entityId": "manager:joachim-low",
+  "alias": "Low"
+ },
+ {
+  "entityId": "manager:joachim-low",
+  "alias": "Jogi Löw"
+ },
+ {
+  "entityId": "manager:joachim-low",
+  "alias": "Joachim Loew"
+ },
+ {
+  "entityId": "manager:joachim-low",
+  "alias": "Loew"
+ },
+ {
+  "entityId": "manager:didier-deschamps",
+  "alias": "Deschamps"
+ },
+ {
+  "entityId": "manager:didier-deschamps",
+  "alias": "DD"
+ },
+ {
+  "entityId": "manager:lionel-scaloni",
+  "alias": "Scaloni"
+ },
+ {
+  "entityId": "manager:luis-de-la-fuente",
+  "alias": "De la Fuente"
+ },
+ {
+  "entityId": "manager:jose-villalonga",
+  "alias": "Villalonga"
+ },
+ {
+  "entityId": "manager:jose-villalonga",
+  "alias": "Jose Villalonga"
+ },
+ {
+  "entityId": "manager:luis-carniglia",
+  "alias": "Carniglia"
+ },
+ {
+  "entityId": "manager:miguel-munoz",
+  "alias": "Munoz"
+ },
+ {
+  "entityId": "manager:miguel-munoz",
+  "alias": "Muñoz"
+ },
+ {
+  "entityId": "manager:miguel-munoz",
+  "alias": "Miguel Munoz"
+ },
+ {
+  "entityId": "manager:bela-guttmann",
+  "alias": "Guttmann"
+ },
+ {
+  "entityId": "manager:bela-guttmann",
+  "alias": "Bela Guttmann"
+ },
+ {
+  "entityId": "manager:nereo-rocco",
+  "alias": "Rocco"
+ },
+ {
+  "entityId": "manager:helenio-herrera",
+  "alias": "Herrera"
+ },
+ {
+  "entityId": "manager:jock-stein",
+  "alias": "Stein"
+ },
+ {
+  "entityId": "manager:matt-busby",
+  "alias": "Busby"
+ },
+ {
+  "entityId": "manager:matt-busby",
+  "alias": "Sir Matt Busby"
+ },
+ {
+  "entityId": "manager:ernst-happel",
+  "alias": "Happel"
+ },
+ {
+  "entityId": "manager:rinus-michels",
+  "alias": "Michels"
+ },
+ {
+  "entityId": "manager:stefan-kovacs",
+  "alias": "Kovacs"
+ },
+ {
+  "entityId": "manager:stefan-kovacs",
+  "alias": "Kovács"
+ },
+ {
+  "entityId": "manager:stefan-kovacs",
+  "alias": "Stefan Kovacs"
+ },
+ {
+  "entityId": "manager:udo-lattek",
+  "alias": "Lattek"
+ },
+ {
+  "entityId": "manager:dettmar-cramer",
+  "alias": "Cramer"
+ },
+ {
+  "entityId": "manager:bob-paisley",
+  "alias": "Paisley"
+ },
+ {
+  "entityId": "manager:brian-clough",
+  "alias": "Clough"
+ },
+ {
+  "entityId": "manager:brian-clough",
+  "alias": "Cloughie"
+ },
+ {
+  "entityId": "manager:tony-barton",
+  "alias": "Barton"
+ },
+ {
+  "entityId": "manager:joe-fagan",
+  "alias": "Fagan"
+ },
+ {
+  "entityId": "manager:giovanni-trapattoni",
+  "alias": "Trapattoni"
+ },
+ {
+  "entityId": "manager:giovanni-trapattoni",
+  "alias": "Trap"
+ },
+ {
+  "entityId": "manager:emerich-jenei",
+  "alias": "Jenei"
+ },
+ {
+  "entityId": "manager:guus-hiddink",
+  "alias": "Hiddink"
+ },
+ {
+  "entityId": "manager:arrigo-sacchi",
+  "alias": "Sacchi"
+ },
+ {
+  "entityId": "manager:ljupko-petrovic",
+  "alias": "Petrovic"
+ },
+ {
+  "entityId": "manager:ljupko-petrovic",
+  "alias": "Petrović"
+ },
+ {
+  "entityId": "manager:raymond-goethals",
+  "alias": "Goethals"
+ },
+ {
+  "entityId": "manager:fabio-capello",
+  "alias": "Capello"
+ },
+ {
+  "entityId": "manager:louis-van-gaal",
+  "alias": "Van Gaal"
+ },
+ {
+  "entityId": "manager:louis-van-gaal",
+  "alias": "LVG"
+ },
+ {
+  "entityId": "manager:ottmar-hitzfeld",
+  "alias": "Hitzfeld"
+ },
+ {
+  "entityId": "manager:jupp-heynckes",
+  "alias": "Heynckes"
+ },
+ {
+  "entityId": "manager:rafael-benitez",
+  "alias": "Benitez"
+ },
+ {
+  "entityId": "manager:rafael-benitez",
+  "alias": "Benítez"
+ },
+ {
+  "entityId": "manager:rafael-benitez",
+  "alias": "Rafa Benítez"
+ },
+ {
+  "entityId": "manager:rafael-benitez",
+  "alias": "Rafa Benitez"
+ },
+ {
+  "entityId": "manager:rafael-benitez",
+  "alias": "Rafa"
+ },
+ {
+  "entityId": "manager:roberto-di-matteo",
+  "alias": "Di Matteo"
+ },
+ {
+  "entityId": "manager:hansi-flick",
+  "alias": "Flick"
+ },
+ {
+  "entityId": "manager:thomas-tuchel",
+  "alias": "Tuchel"
+ },
+ {
+  "entityId": "club:sporting-cp",
+  "alias": "Sporting"
+ },
+ {
+  "entityId": "club:sporting-cp",
+  "alias": "Sporting Lisbon"
+ },
+ {
+  "entityId": "club:sporting-cp",
+  "alias": "Sporting Clube de Portugal"
+ },
+ {
+  "entityId": "club:slovan-bratislava",
+  "alias": "Slovan"
+ },
+ {
+  "entityId": "club:slovan-bratislava",
+  "alias": "ŠK Slovan Bratislava"
+ },
+ {
+  "entityId": "club:fc-magdeburg",
+  "alias": "Magdeburg"
+ },
+ {
+  "entityId": "club:fc-magdeburg",
+  "alias": "FC Magdeburg"
+ },
+ {
+  "entityId": "club:dynamo-kyiv",
+  "alias": "Dynamo Kiev"
+ },
+ {
+  "entityId": "club:dynamo-kyiv",
+  "alias": "Dinamo Kiev"
+ },
+ {
+  "entityId": "club:dynamo-kyiv",
+  "alias": "Dynamo Kyiv"
+ },
+ {
+  "entityId": "club:dynamo-kyiv",
+  "alias": "Dinamo Kyiv"
+ },
+ {
+  "entityId": "club:dinamo-tbilisi",
+  "alias": "Dynamo Tbilisi"
+ },
+ {
+  "entityId": "club:kv-mechelen",
+  "alias": "Mechelen"
+ },
+ {
+  "entityId": "club:kv-mechelen",
+  "alias": "Malines"
+ },
+ {
+  "entityId": "club:real-zaragoza",
+  "alias": "Zaragoza"
+ }
+]
