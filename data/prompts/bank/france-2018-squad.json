@@ -1,0 +1,38 @@
+{
+  "id": "france-2018-squad",
+  "text": "Name a player in France's 2018 World Cup-winning squad",
+  "category": "world-cup-squad",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads#France"
+  ],
+  "notes": "23-man squad.",
+  "answers": [
+    ["player:hugo-lloris", 1],
+    ["player:steve-mandanda", 1],
+    ["player:alphonse-areola", 1],
+    ["player:benjamin-pavard", 1],
+    ["player:raphael-varane", 1],
+    ["player:samuel-umtiti", 1],
+    ["player:lucas-hernandez", 1],
+    ["player:presnel-kimpembe", 1],
+    ["player:benjamin-mendy", 1],
+    ["player:adil-rami", 1],
+    ["player:djibril-sidibe", 1],
+    ["player:ngolo-kante", 1],
+    ["player:paul-pogba", 1],
+    ["player:blaise-matuidi", 1],
+    ["player:corentin-tolisso", 1],
+    ["player:steven-nzonzi", 1],
+    ["player:thomas-lemar", 1],
+    ["player:antoine-griezmann", 1],
+    ["player:kylian-mbappe", 1.2],
+    ["player:olivier-giroud", 1],
+    ["player:ousmane-dembele", 1],
+    ["player:florian-thauvin", 1],
+    ["player:nabil-fekir", 1]
+  ]
+}

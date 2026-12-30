@@ -1,0 +1,38 @@
+{
+  "id": "spain-2010-squad",
+  "text": "Name a player in Spain's 2010 World Cup-winning squad",
+  "category": "world-cup-squad",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads#Spain"
+  ],
+  "notes": "23-man squad.",
+  "answers": [
+    ["player:iker-casillas", 1],
+    ["player:pepe-reina", 1],
+    ["player:victor-valdes", 1],
+    ["player:sergio-ramos", 1],
+    ["player:gerard-pique", 1],
+    ["player:carles-puyol", 1],
+    ["player:joan-capdevila", 1],
+    ["player:alvaro-arbeloa", 1],
+    ["player:raul-albiol", 1],
+    ["player:carlos-marchena", 1],
+    ["player:javi-martinez", 1],
+    ["player:xavi", 1],
+    ["player:andres-iniesta", 1.5],
+    ["player:xabi-alonso", 1],
+    ["player:sergio-busquets", 1],
+    ["player:cesc-fabregas", 1],
+    ["player:david-silva", 1],
+    ["player:jesus-navas", 1],
+    ["player:juan-mata", 1],
+    ["player:david-villa", 1],
+    ["player:fernando-torres", 1],
+    ["player:pedro-rodriguez", 1],
+    ["player:fernando-llorente", 1]
+  ]
+}

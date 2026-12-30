@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2027-01-01",
+    "prompts": ["world-cup-winners", "premier-league-winning-managers", "la-liga-champions", "barcelona-and-real-madrid", "germany-2014-squad", "uefa-cup-winners", "olympic-football-gold"]
+  },
+  {
+    "date": "2027-01-02",
+    "prompts": ["champions-league-winners", "euro-nations", "world-cup-finalists", "france-2018-squad", "premier-league-100-goals", "afcon-winners", "world-cup-winning-managers"]
+  },
+  {
+    "date": "2027-01-03",
+    "prompts": ["premier-league-clubs", "ballon-dor-winners", "copa-america-winners", "world-cup-semi-finalists", "arsenal-and-tottenham", "scottish-champions", "copa-libertadores-winners"]
+  },
+  {
+    "date": "2027-01-04",
+    "prompts": ["world-cup-nations", "bundesliga-champions", "fa-cup-winners", "spain-2010-squad", "cup-winners-cup-winners", "world-cup-top-scorers", "european-cup-winning-managers"]
+  },
+  {
+    "date": "2027-01-05",
+    "prompts": ["world-cup-hosts", "euro-winners", "argentina-2022-squad", "premier-league-golden-boot", "african-world-cup-nations", "serie-a-champions", "asian-cup-winners"]
+  }
+]

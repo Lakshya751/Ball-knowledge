@@ -1,0 +1,42 @@
+{
+  "id": "copa-libertadores-winners",
+  "text": "Name a club that has won the Copa Libertadores (up to and including 2026)",
+  "category": "libertadores",
+  "difficulty": 5,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Copa_Libertadores_finals"
+  ],
+  "notes": "27 clubs; 2025 Flamengo, 2026 Palmeiras.",
+  "answers": [
+    ["club:independiente", 2],
+    ["club:boca-juniors", 1.3],
+    ["club:penarol", 1],
+    ["club:river-plate", 1.3],
+    ["club:estudiantes", 1],
+    ["club:nacional", 1],
+    ["club:olimpia", 1],
+    ["club:sao-paulo", 1],
+    ["club:palmeiras", 1],
+    ["club:santos", 1],
+    ["club:gremio", 1],
+    ["club:flamengo", 1],
+    ["club:cruzeiro", 1],
+    ["club:internacional", 1],
+    ["club:racing-club", 1],
+    ["club:argentinos-juniors", 1],
+    ["club:velez-sarsfield", 1],
+    ["club:san-lorenzo", 1],
+    ["club:colo-colo", 1],
+    ["club:atletico-nacional", 1],
+    ["club:once-caldas", 1],
+    ["club:ldu-quito", 1],
+    ["club:corinthians", 1],
+    ["club:vasco-da-gama", 1],
+    ["club:atletico-mineiro", 1],
+    ["club:fluminense", 1],
+    ["club:botafogo", 1]
+  ]
+}

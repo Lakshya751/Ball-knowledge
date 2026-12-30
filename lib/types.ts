@@ -174,7 +174,17 @@ export interface AnswerResponse {
   msRemaining: number;
   /** True if the server clock for this prompt has run out (answer not accepted). */
   timedOut?: boolean;
+  /**
+   * Why an answer was not accepted (additive, optional; Backend agent):
+   *  - "ambiguous": matches several valid answers equally well; be more specific
+   *  - "not-in-answer-set": a known football name, but not a valid answer here
+   *  - "unrecognized": no known match
+   * Absent when correct, alreadyUsed or timedOut.
+   */
+  reason?: AnswerRejectReason;
 }
+
+export type AnswerRejectReason = "ambiguous" | "not-in-answer-set" | "unrecognized";
 
 /** One prompt's outcome inside a PlayResult. */
 export interface PromptResult {
@@ -235,5 +245,7 @@ export interface ApiError {
     | "already_finished"
     | "timed_out"
     | "no_daily"
+    | "rate_limited"
+    | "unauthorized"
     | "internal";
 }

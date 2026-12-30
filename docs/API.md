@@ -14,7 +14,9 @@ mock it until the real routes land.
   `GET /api/daily` if missing. One play per device per UTC day.
 - **Dates** are UTC `YYYY-MM-DD`. The daily resets at midnight UTC (`lib/date.ts`).
 - **Errors** use HTTP status codes plus an `ApiError` body: `{ error: string, code: ... }`.
-- All bodies are JSON. All routes are dynamic (no caching).
+- All bodies are JSON. All routes are dynamic (no caching; responses carry `Cache-Control: no-store`).
+- `POST` routes require the `bk_device` cookie of the device that owns `playId`. A missing or
+  mismatched cookie is treated like an unknown play (`400 bad_request`).
 
 ## Timer model
 
@@ -52,7 +54,8 @@ enforceable; it is not in the original plan.)
 Request — `StartPromptRequest` `{ "playId": "…", "promptId": "…" }`
 Response `200` — `StartPromptResponse` `{ "promptId": "…", "startedAt": "ISO", "msRemaining": 20000 }`
 Errors: `400 bad_request` (unknown play or a prompt that isn't in that play's daily),
-`409 already_finished`.
+`409 already_finished` (play finished, or the play's UTC day is over and this prompt was never
+started).
 
 ## `POST /api/answer`
 
@@ -67,10 +70,19 @@ Response `200` — `AnswerResponse`
 - Wrong answer: `{ "correct": false, "points": 0, "tier": null, "msRemaining": 9000 }`
 - Prompt already scored by this play: `{ "correct": false, "alreadyUsed": true, "points": 0, "tier": null, … }`
 - Too late: `{ "correct": false, "timedOut": true, "points": 0, "tier": null, "msRemaining": 0 }`
+- Rejected answers carry an optional `reason` (additive field, `AnswerRejectReason`):
+  - `"ambiguous"`: the input matches several valid answers equally well ("Laudrup" when both
+    brothers are valid). Ask the player to be more specific. The candidates are never revealed.
+  - `"not-in-answer-set"`: a known football name, but not a valid answer for this prompt.
+  - `"unrecognized"`: nothing we know.
+
+  `reason` is absent on correct, `alreadyUsed` and `timedOut` responses.
 
 `points` and `tier` are **provisional**: they are recomputed at the end of the day.
 Every submission, including wrong ones, is stored (wrong ones feed the alias review loop).
-Errors: `400 bad_request`, `409 already_finished`.
+Errors: `400 bad_request` (also: empty `input`, or longer than 100 characters after trimming),
+`409 already_finished`, `429 rate_limited` (more than 30 submissions for one prompt in one play;
+a brute-force guard, a normal player never hits it).
 
 ## `POST /api/finish`
 
@@ -87,7 +99,9 @@ Response `200` — `PlayResult`
   ]
 }
 ```
-Idempotent: calling it again returns the same result.
+Idempotent: calling it again returns the same result (points are re-derived from the latest answer
+counts each time, so they can drift slightly until the day is final). `share` is the share used for
+scoring, i.e. the prior-blended share while a prompt has fewer than 200 answers.
 
 ## `GET /api/results/:date`
 
@@ -105,11 +119,25 @@ Response `200` — `DailyResultsResponse`
   ]
 }
 ```
-`topAnswers` is only included for dates in the past, or when the device has finished that date's
-play. Errors: `400 bad_request` (bad date), `404 no_daily`.
+`topAnswers` is only non-empty for dates in the past, or when the device has finished that date's
+play; otherwise it is `[]`. It lists at most 10 answers that were actually given (never unanswered
+valid answers). `final` is true once the UTC day is over. Errors: `400 bad_request` (bad date, or a
+date in the future), `404 no_daily`.
+
+## `GET /api/cron/recompute` (server-to-server)
+
+End-of-day job for Vercel Cron. Requires `Authorization: Bearer $CRON_SECRET` (`401 unauthorized`
+otherwise, including when `CRON_SECRET` is unset). Finalizes the previous UTC day by default, or
+`?date=YYYY-MM-DD` (must be in the past; idempotent): refreshes answer counts, rewrites every correct
+submission's points/tier from the final counts, recomputes play totals, and closes unfinished plays.
+Response `200` `{ "date": "…", "prompts": 7, "scoredAnswers": 812, "plays": 5321 }`.
 
 ## Scoring (reference)
 
 See PLAN.md §1 and `lib/scoring.ts`: `points = round(100 * (1 - share)^2)`; tiers by share:
 `> 20%` tap-in, `5–20%` worldie, `1–5%` hidden-gem, `< 1%` ball-knowledge. Below
-`PRIOR_BLEND_THRESHOLD` (200) answers, the share is blended with a popularity prior.
+`PRIOR_BLEND_THRESHOLD` (200) answers, the share is blended with a popularity prior:
+`share = a * count/total + (1 - a) * priorShare` with `a = min(1, total / 200)` and
+`priorShare = popularity * priorWeight / sum over the answer set`.
+Tier boundaries: `share > 0.20` tap-in, `0.05 <= share <= 0.20` worldie, `0.01 <= share < 0.05`
+hidden-gem, `share < 0.01` ball-knowledge.

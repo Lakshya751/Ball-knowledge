@@ -1,0 +1,28 @@
+{
+  "id": "world-cup-finalists",
+  "text": "Name a country that has played in a men's World Cup final",
+  "category": "world-cup",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+  ],
+  "notes": "Includes 1950 deciding match (Uruguay v Brazil). Complete through 2026 (Spain v Argentina).",
+  "answers": [
+    ["country:uruguay", 1],
+    ["country:argentina", 1],
+    ["country:italy", 1],
+    ["country:czechoslovakia", 2],
+    ["country:hungary", 2],
+    ["country:germany", 1],
+    ["country:brazil", 1],
+    ["country:sweden", 2],
+    ["country:england", 1],
+    ["country:netherlands", 1.5],
+    ["country:france", 1],
+    ["country:spain", 1],
+    ["country:croatia", 1.5]
+  ]
+}

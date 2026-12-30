@@ -1,0 +1,23 @@
+{
+  "id": "copa-america-winners",
+  "text": "Name a country that has won the Copa América (up to and including 2024)",
+  "category": "copa-america",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+  ],
+  "notes": "Next edition 2028.",
+  "answers": [
+    ["country:uruguay", 3],
+    ["country:argentina", 1],
+    ["country:brazil", 1],
+    ["country:paraguay", 1],
+    ["country:peru", 1],
+    ["country:colombia", 1],
+    ["country:chile", 1.5],
+    ["country:bolivia", 1]
+  ]
+}
