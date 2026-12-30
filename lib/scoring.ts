@@ -1,18 +1,18 @@
 /**
  * Rarity scoring. OWNER: Backend agent. SERVER ONLY.
  *
- * v2 formula:
+ * v3 formula: five tiers, fixed points per tier.
  *   share  = count(answer) / total_answers_for_prompt
- *   points = clamp(round(100 * (-log10(share) - 0.5) / 2), 5, 100)
- *   (v1 used 100 * (1 - share)^2, which gave even the most common answer
- *   ~80 points on prompts with many answers.)
- *   tier   = share > 20% Tap-in | 5–20% Worldie | 1–5% Hidden Gem | < 1% Ball Knowledge
  *
- * Tier boundaries (inclusive side noted):
- *   share >  0.20          -> tap-in
- *   0.05 <= share <= 0.20  -> worldie
- *   0.01 <= share <  0.05  -> hidden-gem
- *   share <  0.01          -> ball-knowledge
+ *   tier (display name)        share               points
+ *   tap-in     (Tap-in)        > 20%               10
+ *   header     (Header)        10% – 20%           40
+ *   worldie    (Screamer)      5% – <10%           65
+ *   hidden-gem (Top Bin)       1% – <5%            85
+ *   ball-knowledge             < 1%                100
+ *
+ * (v1 used 100*(1-share)^2, v2 a continuous log scale. Internal tier ids are
+ * kept for DB compatibility.)
  *
  * Cold start (blend with the popularity prior):
  *   priorShare = prior / priorTotal            (prior = (popularity * priorWeight)^2)
@@ -25,32 +25,20 @@
  * continuous in `total` (no jump at the threshold) and equals the prior when
  * nobody has answered yet.
  */
-import { PRIOR_BLEND_THRESHOLD, type Tier } from "./types";
+import { PRIOR_BLEND_THRESHOLD, TIER_POINTS, type Tier } from "./types";
 
 const clamp01 = (x: number) => (Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0);
 
-/** Minimum points for any correct answer, however common. */
-export const MIN_POINTS = 5;
-
-/**
- * Points (MIN_POINTS..100) for a share in [0, 1], on a log scale so that
- * popular answers score low and the scale spreads out across rare ones:
- *   points = 100 * (-log10(share) - 0.5) / 2, clamped to [MIN_POINTS, 100]
- * Anchors: 31.6% → 0 (floored to 5), 20% → 10, 5% → 40, 1% → 75, ≤0.32% → 100.
- * The tier boundaries line up with point bands: tap-in ≲10, worldie 10–40,
- * hidden-gem 40–75, ball-knowledge 75–100.
- */
+/** Points for a share in [0, 1]: the fixed points of its tier (10/40/65/85/100). */
 export function pointsForShare(share: number): number {
-  const s = clamp01(share);
-  if (s <= 0) return 100;
-  const raw = (100 * (-Math.log10(s) - 0.5)) / 2;
-  return Math.round(Math.min(100, Math.max(MIN_POINTS, raw)));
+  return TIER_POINTS[tierForShare(share)];
 }
 
 /** Rarity tier for a share in [0, 1]. */
 export function tierForShare(share: number): Tier {
   const s = clamp01(share);
   if (s > 0.2) return "tap-in";
+  if (s >= 0.1) return "header";
   if (s >= 0.05) return "worldie";
   if (s >= 0.01) return "hidden-gem";
   return "ball-knowledge";

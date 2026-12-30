@@ -107,15 +107,28 @@ export interface AnswerCount {
 // ---------------------------------------------------------------------------
 
 /** Rarity tiers, most common -> rarest. */
-export type Tier = "tap-in" | "worldie" | "hidden-gem" | "ball-knowledge";
+export type Tier = "tap-in" | "header" | "worldie" | "hidden-gem" | "ball-knowledge";
 
-export const TIERS: readonly Tier[] = ["tap-in", "worldie", "hidden-gem", "ball-knowledge"];
+export const TIERS: readonly Tier[] = ["tap-in", "header", "worldie", "hidden-gem", "ball-knowledge"];
 
 export const TIER_LABELS: Record<Tier, string> = {
   "tap-in": "Tap-in",
+  header: "Header",
   worldie: "Screamer",
   "hidden-gem": "Top Bin",
   "ball-knowledge": "Ball Knowledge",
+};
+
+/**
+ * Fixed points per tier (internal ids kept for DB compatibility:
+ * worldie = "Screamer", hidden-gem = "Top Bin").
+ */
+export const TIER_POINTS: Record<Tier, number> = {
+  "tap-in": 10,
+  header: 40,
+  worldie: 65,
+  "hidden-gem": 85,
+  "ball-knowledge": 100,
 };
 
 // ---------------------------------------------------------------------------

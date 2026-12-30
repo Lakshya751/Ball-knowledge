@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { TIERS } from "@/lib/types";
+import { TIERS, TIER_POINTS } from "@/lib/types";
 import { COMMENTARY, commentaryFor, type CommentaryOutcome } from "@/lib/client/commentary";
 import { KITS, SCOREBOARD_BG, contrastRatio, kitById, DEFAULT_KIT_ID } from "@/lib/client/kits";
 import {
   KICK_SPOT,
   PITCH_W,
-  TIER_POINTS,
   TIER_ZONES,
   flightSamples,
   landingFor,
@@ -15,24 +14,21 @@ import {
 } from "@/lib/client/pitch";
 
 describe("pitch geometry (rarity = distance)", () => {
-  it("point bands match the log-scale tiers", () => {
-    expect(TIER_POINTS["tap-in"][1]).toBe(10);
-    expect(TIER_POINTS.worldie).toEqual([10, 40]);
-    expect(TIER_POINTS["hidden-gem"]).toEqual([40, 75]);
-    expect(TIER_POINTS["ball-knowledge"]).toEqual([75, 100]);
-    expect(tierFromPoints(5)).toBe("tap-in");
-    expect(tierFromPoints(25)).toBe("worldie");
-    expect(tierFromPoints(60)).toBe("hidden-gem");
-    expect(tierFromPoints(80)).toBe("ball-knowledge");
+  it("infers the tier from the fixed tier points", () => {
+    expect(tierFromPoints(10)).toBe("tap-in");
+    expect(tierFromPoints(40)).toBe("header");
+    expect(tierFromPoints(65)).toBe("worldie");
+    expect(tierFromPoints(85)).toBe("hidden-gem");
+    expect(tierFromPoints(100)).toBe("ball-knowledge");
   });
 
   it("lands each tier in its zone and further for rarer tiers", () => {
-    const dist = TIERS.map((t) => landingFor(TIER_POINTS[t][0] + 1, t, "seed").distance);
+    const dist = TIERS.map((t) => landingFor(TIER_POINTS[t], t, "seed").distance);
     for (let i = 1; i < dist.length; i++) expect(dist[i]).toBeGreaterThan(dist[i - 1]);
 
     for (const t of TIERS.filter((x) => x !== "ball-knowledge")) {
-      for (const pts of [TIER_POINTS[t][0], (TIER_POINTS[t][0] + TIER_POINTS[t][1]) / 2, TIER_POINTS[t][1]]) {
-        for (const seed of ["a", "b", "c", "prompt-x"]) {
+      for (const pts of [TIER_POINTS[t]]) {
+        for (const seed of ["a", "b", "c", "prompt-x", "q1", "q2", "q3"]) {
           const l = landingFor(pts, t, seed);
           expect(l.y).toBeLessThanOrEqual(TIER_ZONES[t].from + 0.01);
           expect(l.y).toBeGreaterThanOrEqual(TIER_ZONES[t].to - 0.01);
@@ -43,8 +39,9 @@ describe("pitch geometry (rarity = distance)", () => {
     }
   });
 
-  it("goes further within a tier as points rise", () => {
-    expect(landingFor(38, "worldie", "s").y).toBeLessThan(landingFor(12, "worldie", "s").y);
+  it("varies the spot within a tier between prompts", () => {
+    const ys = ["p1", "p2", "p3", "p4"].map((seed) => landingFor(65, "worldie", seed).y);
+    expect(new Set(ys.map((y) => y.toFixed(1))).size).toBeGreaterThan(1);
   });
 
   it("puts Ball Knowledge in the far goal's top corner", () => {
@@ -56,8 +53,9 @@ describe("pitch geometry (rarity = distance)", () => {
   });
 
   it("is deterministic per seed and infers a missing tier", () => {
-    expect(landingFor(30, "worldie", "p1")).toEqual(landingFor(30, "worldie", "p1"));
-    expect(landingFor(30, null, "p1").tier).toBe("worldie");
+    expect(landingFor(65, "worldie", "p1")).toEqual(landingFor(65, "worldie", "p1"));
+    expect(landingFor(65, null, "p1").tier).toBe("worldie");
+    expect(landingFor(40, null, "p1").tier).toBe("header");
   });
 
   it("scuffs a few centimetres or shanks into a corner flag", () => {

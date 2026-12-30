@@ -134,10 +134,9 @@ Response `200` `{ "date": "…", "prompts": 7, "scoredAnswers": 812, "plays": 53
 
 ## Scoring (reference)
 
-See PLAN.md §1 and `lib/scoring.ts`: `points = round(100 * (1 - share)^2)`; tiers by share:
-`> 20%` tap-in, `5–20%` worldie, `1–5%` hidden-gem, `< 1%` ball-knowledge. Below
-`PRIOR_BLEND_THRESHOLD` (200) answers, the share is blended with a popularity prior:
-`share = a * count/total + (1 - a) * priorShare` with `a = min(1, total / 200)` and
-`priorShare = popularity * priorWeight / sum over the answer set`.
-Tier boundaries: `share > 0.20` tap-in, `0.05 <= share <= 0.20` worldie, `0.01 <= share < 0.05`
-hidden-gem, `share < 0.01` ball-knowledge.
+See PLAN.md §1 and `lib/scoring.ts`. There are five tiers, each with fixed points:
+`share > 0.20` tap-in (10), `0.10 <= share <= 0.20` header (40), `0.05 <= share < 0.10`
+worldie, shown as "Screamer" (65), `0.01 <= share < 0.05` hidden-gem, shown as "Top Bin" (85),
+`share < 0.01` ball-knowledge (100). Below `PRIOR_BLEND_THRESHOLD` (200) answers, the share is
+blended with a popularity prior: `share = a * count/total + (1 - a) * priorShare` with
+`a = min(1, total / 200)` and `priorShare = (popularity * priorWeight)^2 / sum over the answer set`.

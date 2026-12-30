@@ -21,6 +21,18 @@ export const COMMENTARY: Record<CommentaryOutcome, readonly string[]> = {
     "Not flashy, but the scoreboard doesn't mind.",
     "Half the stadium saw that one coming.",
   ],
+  header: [
+    "Rises highest and nods it on. Lovely.",
+    "Good leap, good contact, good answer.",
+    "Heads up! That one's going places.",
+    "A brave header, right into the mixer.",
+    "Not everyone thinks of that one. Nicely done.",
+    "Up like a salmon and away it goes!",
+    "Forehead, meet football. A fine partnership.",
+    "That's a cut above the obvious.",
+    "Read the flight of that perfectly.",
+    "Clever movement to find that space.",
+  ],
   worldie: [
     "Ooh, that's got some curl on it!",
     "Now we're talking: a proper strike from distance.",

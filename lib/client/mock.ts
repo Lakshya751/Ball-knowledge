@@ -7,11 +7,12 @@
  * with a dynamic import, so it is only downloaded when the mock is actually used.
  *
  * Shares and points are invented but follow the v1 formula so the UI looks
- * realistic: points = clamp(round(100 * (-log10(share) - 0.5) / 2), 5, 100), tiers by share.
+ * realistic: five tiers by share with fixed points (10/40/65/85/100).
  */
 import {
   PROMPT_TIME_LIMIT_SECONDS,
   TIMER_GRACE_MS,
+  TIER_POINTS,
   type AnswerRejectReason,
   type AnswerResponse,
   type DailyPrompt,
@@ -214,14 +215,14 @@ export function mockNormalize(s: string): string {
 
 function tierForShare(share: number): Tier {
   if (share > 0.2) return "tap-in";
+  if (share >= 0.1) return "header";
   if (share >= 0.05) return "worldie";
   if (share >= 0.01) return "hidden-gem";
   return "ball-knowledge";
 }
 
-/** Mirrors lib/scoring.ts (log scale, 5..100); copied, never imported, by the client. */
-const pointsForShare = (share: number) =>
-  share <= 0 ? 100 : Math.round(Math.min(100, Math.max(5, (100 * (-Math.log10(share) - 0.5)) / 2)));
+/** Mirrors lib/scoring.ts: fixed points per tier (10/40/65/85/100). */
+const pointsForShare = (share: number) => TIER_POINTS[tierForShare(share)];
 
 type MatchResult = { hit: MockAnswer } | { hit: null; reason: AnswerRejectReason };
 

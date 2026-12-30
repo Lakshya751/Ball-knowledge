@@ -58,7 +58,7 @@ describe("mock API flow", () => {
     expect(hit.correct).toBe(true);
     expect(hit.canonicalName).toBe("Luís Figo");
     expect(hit.tier).toBe("tap-in");
-    expect(hit.points).toBe(5); // 31% share -> floor of 5 on the log scale
+    expect(hit.points).toBe(10); // 31% share -> Tap-in, 10 points
 
     const again = await api.answer({ playId, promptId, input: "Prosinecki" });
     expect(again).toMatchObject({ correct: false, alreadyUsed: true, points: 0 });
@@ -139,8 +139,8 @@ describe("mock API flow", () => {
     const junk = await api.answer({ playId: d.playId, promptId: italian, input: "zzz" });
     expect(junk).toMatchObject({ correct: false, reason: "unrecognized" });
     const ok = await api.answer({ playId: d.playId, promptId: italian, input: "AC Milan" });
-    expect(ok).toMatchObject({ correct: true, tier: "worldie" });
-    expect(ok.points).toBe(Math.round((100 * (-Math.log10(0.18) - 0.5)) / 2));
+    expect(ok).toMatchObject({ correct: true, tier: "header" });
+    expect(ok.points).toBe(40); // 18% share -> Header
   });
 
   it("normalizes input like the server intends", () => {

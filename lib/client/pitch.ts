@@ -5,7 +5,7 @@
  * the screen), y = 105 is the player's own goal line (bottom). Every kick starts
  * on the player's own penalty spot.
  */
-import type { Tier } from "@/lib/types";
+import { TIER_POINTS, type Tier } from "@/lib/types";
 
 export const PITCH_W = 68;
 export const PITCH_L = 105;
@@ -24,32 +24,24 @@ export interface Point {
 /** Where every kick is taken from: the player's own penalty spot. */
 export const KICK_SPOT: Point = { x: PITCH_W / 2, y: PITCH_L - PENALTY_SPOT_DIST };
 
-/**
- * Points band covered by each tier. Scoring is log-scale
- * (points = clamp(round(100 * (-log10(share) - 0.5) / 2), 5, 100)), so the tier
- * boundaries line up with: tap-in 5–10, worldie 10–40, hidden-gem 40–75,
- * ball-knowledge 75–100. Distance = tier zone + position within the band.
- */
-export const TIER_POINTS: Record<Tier, [number, number]> = {
-  "tap-in": [5, 10],
-  worldie: [10, 40],
-  "hidden-gem": [40, 75],
-  "ball-knowledge": [75, 100],
-};
+/** Where the own half splits between Tap-in and Header. */
+const OWN_HALF_SPLIT = (PITCH_L - BOX_DEPTH + HALFWAY_Y) / 2;
 
 /** Vertical zone (y from the far goal) each tier lands in, as [nearEnd, farEnd]. */
 export const TIER_ZONES: Record<Tier, { from: number; to: number; label: string }> = {
-  "tap-in": { from: PITCH_L - BOX_DEPTH, to: HALFWAY_Y + 1.5, label: "Just outside your box" },
+  "tap-in": { from: PITCH_L - BOX_DEPTH, to: OWN_HALF_SPLIT, label: "Just outside your box" },
+  header: { from: OWN_HALF_SPLIT, to: HALFWAY_Y + 1.5, label: "Into midfield" },
   worldie: { from: HALFWAY_Y, to: BOX_DEPTH * 2 + 1.5, label: "Past halfway" },
   "hidden-gem": { from: BOX_DEPTH * 2, to: BOX_DEPTH, label: "Edge of their box" },
   "ball-knowledge": { from: 0, to: -GOAL_DEPTH, label: "Top corner" },
 };
 
-/** Infer a tier from points when the server omitted it. */
+/** Infer a tier from (fixed) points when the server omitted it. */
 export function tierFromPoints(points: number): Tier {
-  if (points >= TIER_POINTS["ball-knowledge"][0]) return "ball-knowledge";
-  if (points >= TIER_POINTS["hidden-gem"][0]) return "hidden-gem";
-  if (points >= TIER_POINTS.worldie[0]) return "worldie";
+  if (points >= TIER_POINTS["ball-knowledge"]) return "ball-knowledge";
+  if (points >= TIER_POINTS["hidden-gem"]) return "hidden-gem";
+  if (points >= TIER_POINTS.worldie) return "worldie";
+  if (points >= TIER_POINTS.header) return "header";
   return "tap-in";
 }
 
@@ -75,8 +67,8 @@ export interface Landing extends Point {
 }
 
 /**
- * Where a correct answer lands. Points push it further down the pitch within the
- * tier's zone; `seed` (e.g. the prompt id) gives a stable sideways spread.
+ * Where a correct answer lands: the tier picks the zone (rarer = further down the
+ * pitch); `seed` (e.g. the prompt id) gives a stable spot within it.
  */
 export function landingFor(points: number, tier: Tier | null, seed: string): Landing {
   const t = tier ?? tierFromPoints(points);
@@ -91,12 +83,13 @@ export function landingFor(points: number, tier: Tier | null, seed: string): Lan
     y = -1.5; // inside the net (goal depth 2.4m)
     endHeight = 1.1;
   } else {
-    const [lo, hi] = TIER_POINTS[t];
+    // Points are fixed per tier, so the spot within the tier's zone comes from
+    // the seed: stable for a prompt, varied between prompts.
     const zone = TIER_ZONES[t];
-    const p = clamp01((points - lo) / (hi - lo));
+    const p = 0.15 + 0.7 * hashUnit(seed, 3);
     const inset = 1.5;
     y = lerp(zone.from - inset, zone.to + inset, p) + (v - 0.5) * 2;
-    const spread = t === "hidden-gem" ? 13 : t === "worldie" ? 18 : 15;
+    const spread = t === "hidden-gem" ? 13 : t === "worldie" ? 18 : t === "header" ? 17 : 15;
     x = PITCH_W / 2 + (u - 0.5) * 2 * spread;
   }
   return { x, y, tier: t, distance: Math.round(Math.hypot(x - KICK_SPOT.x, y - KICK_SPOT.y)), endHeight };

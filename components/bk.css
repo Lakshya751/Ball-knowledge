@@ -35,6 +35,7 @@
   --led: #ffe066;
 
   --tier-tap-in: #3ec5f0;
+  --tier-header: #ff8c42;
   --tier-worldie: #9b5de5;
   --tier-hidden-gem: #f15bb5;
   --tier-ball-knowledge: #ffb703;
@@ -272,6 +273,7 @@
   white-space: nowrap;
 }
 .bk-tier[data-tier="tap-in"] { background: var(--tier-tap-in); }
+.bk-tier[data-tier="header"] { background: var(--tier-header); }
 .bk-tier[data-tier="worldie"] { background: var(--tier-worldie); color: #fff; }
 .bk-tier[data-tier="hidden-gem"] { background: var(--tier-hidden-gem); }
 .bk-tier[data-tier="ball-knowledge"] { background: linear-gradient(135deg, #ffe66d, var(--tier-ball-knowledge) 60%, #fb5607); }

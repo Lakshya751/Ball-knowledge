@@ -12,26 +12,29 @@ import { PRIOR_BLEND_THRESHOLD } from "@/lib/types";
 describe("pointsForShare", () => {
   it.each([
     [0, 100],
-    [0.003, 100],
-    [0.01, 75],
-    [0.05, 40],
-    [0.2, 10],
-    [0.41, 5],
-    [0.5, 5],
-    [1, 5],
+    [0.0099, 100],
+    [0.01, 85],
+    [0.0499, 85],
+    [0.05, 65],
+    [0.0999, 65],
+    [0.1, 40],
+    [0.2, 40],
+    [0.2001, 10],
+    [1, 10],
   ])("share %f -> %i points", (share, points) => {
     expect(pointsForShare(share)).toBe(points);
   });
 
   it("clamps out-of-range and non-finite input", () => {
     expect(pointsForShare(-1)).toBe(100);
-    expect(pointsForShare(2)).toBe(5);
+    expect(pointsForShare(2)).toBe(10);
     expect(pointsForShare(Number.NaN)).toBe(100);
   });
 
   it("spreads popular vs rare answers far apart (regression: common answer scored 79)", () => {
     // ~16% share is roughly what the most famous player in a 23-man squad gets.
-    expect(pointsForShare(0.16)).toBeLessThan(20);
+    expect(pointsForShare(0.16)).toBe(40);
+    expect(pointsForShare(0.3)).toBe(10);
     expect(pointsForShare(0.001)).toBe(100);
   });
 
@@ -52,7 +55,9 @@ describe("tierForShare boundaries", () => {
     [0.01, "hidden-gem"],
     [0.0499, "hidden-gem"],
     [0.05, "worldie"],
-    [0.2, "worldie"],
+    [0.0999, "worldie"],
+    [0.1, "header"],
+    [0.2, "header"],
     [0.2001, "tap-in"],
     [1, "tap-in"],
   ] as const)("share %f -> %s", (share, tier) => {

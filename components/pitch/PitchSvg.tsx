@@ -159,6 +159,7 @@ function Goal({ y, dir }: { y: number; dir: 1 | -1 }) {
 
 const ZONE_FILL: Record<Tier, string> = {
   "tap-in": "var(--tier-tap-in)",
+  header: "var(--tier-header)",
   worldie: "var(--tier-worldie)",
   "hidden-gem": "var(--tier-hidden-gem)",
   "ball-knowledge": "var(--tier-ball-knowledge)",

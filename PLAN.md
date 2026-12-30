@@ -16,7 +16,7 @@ The mechanics are inspired by rarity-scored daily trivia games. The name, brandi
   - "Name a club that has won the Champions League / European Cup"
 - **About 20 seconds per prompt.** A wrong answer doesn't end the prompt, but the clock keeps running.
 - **Scoring is based on rarity:** `points = f(share of players who gave the same answer)`. "Messi" for a Barcelona question scores low and "Bojan" scores high.
-- **Rarity tiers** (our own names): Tap-in → Screamer → Top Bin → **Ball Knowledge** (the rarest tier).
+- **Rarity tiers** (our own names): Tap-in → Header → Screamer → Top Bin → **Ball Knowledge** (the rarest tier).
 - **Daily reset** at midnight UTC (this can be changed later).
 - **Share card:** an emoji grid showing the tier you hit on each prompt, which drives growth the way Wordle-style games do.
 
@@ -25,17 +25,19 @@ The mechanics are inspired by rarity-scored daily trivia games. The name, brandi
 - **Unlimited / Archive:** play past dailies.
 - **Themed weeks:** World Cup, Premier League, Serie A, and so on.
 
-### Scoring formula (v1)
+### Scoring: five tiers, fixed points
 ```
-share   = count(answer) / total_answers_for_prompt
-points  = clamp(round(100 * (-log10(share) - 0.5) / 2), 5, 100)   # log scale
-          # 20% → 10 pts, 5% → 40, 1% → 75, ≤0.3% → 100
-          # (v1 used 100*(1-share)^2, which gave common answers ~80 pts)
-tier    = share > 20% → Tap-in
-          5–20%      → Screamer
-          1–5%       → Top Bin
-          < 1%       → Ball Knowledge
+share = count(answer) / total_answers_for_prompt
+
+Tier             Share of players     Points
+Tap-in           > 20%                10
+Header           10–20%               40
+Screamer         5–10%                65
+Top Bin          1–5%                 85
+Ball Knowledge   < 1%                 100
 ```
+(Earlier versions used a continuous formula. Fixed points per tier are easier to understand. Internal tier ids are `tap-in`, `header`, `worldie`, `hidden-gem` and `ball-knowledge`.)
+
 **The cold start problem:** on day one, nobody has answered yet. Until a prompt has about 200 answers, we blend real answer counts with a **prior based on popularity**, using (popularity × weight)², because real answers cluster heavily on the few most famous names (Wikipedia page views and appearance counts for each player or club). This means the first players still get sensible scores. Scores are **recomputed at the end of the day**, and the share card shows the final results.
 
 ---
