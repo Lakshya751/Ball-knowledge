@@ -151,4 +151,4 @@ See PLAN.md §1 and `lib/scoring.ts`. There are five tiers, each with fixed poin
 worldie, shown as "Screamer" (65), `0.01 <= share < 0.05` hidden-gem, shown as "Top Bin" (85),
 `share < 0.01` ball-knowledge (100). Below `PRIOR_BLEND_THRESHOLD` (200) answers, the share is
 blended with a popularity prior: `share = a * count/total + (1 - a) * priorShare` with
-`a = min(1, total / 200)` and `priorShare = (popularity * priorWeight)^2 / sum over the answer set`.
+`a = min(1, total / 200)` and `priorShare = (popularity * priorWeight)^1.5 / sum over the answer set`.

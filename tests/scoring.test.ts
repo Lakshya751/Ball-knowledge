@@ -3,6 +3,7 @@ import {
   blendedShare,
   pointsForShare,
   priorMasses,
+  PRIOR_SHARPNESS,
   PromptScorer,
   scoreForShare,
   tierForShare,
@@ -121,7 +122,7 @@ describe("blendedShare", () => {
 describe("priorMasses", () => {
   const pop: Record<string, number> = { a: 100, b: 300, c: 0 };
 
-  it("uses (popularity * priorWeight) ^ 2", () => {
+  it("uses (popularity * priorWeight) ^ PRIOR_SHARPNESS", () => {
     const r = priorMasses(
       [
         { entityId: "a", priorWeight: 2 },
@@ -130,8 +131,8 @@ describe("priorMasses", () => {
       ],
       (id) => pop[id],
     );
-    expect(r.total).toBe(130000);
-    expect(r.masses.get("a")).toBe(40000);
+    expect(r.total).toBeCloseTo(200 ** PRIOR_SHARPNESS + 300 ** PRIOR_SHARPNESS);
+    expect(r.masses.get("a")).toBeCloseTo(200 ** PRIOR_SHARPNESS);
     expect(r.masses.get("c")).toBe(0);
   });
 

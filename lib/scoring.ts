@@ -15,7 +15,7 @@
  * kept for DB compatibility.)
  *
  * Cold start (blend with the popularity prior):
- *   priorShare = prior / priorTotal            (prior = (popularity * priorWeight)^2)
+ *   priorShare = prior / priorTotal            (prior = (popularity * priorWeight)^1.5)
  *   alpha      = min(1, total / T)             (T = PRIOR_BLEND_THRESHOLD = 200)
  *   share      = alpha * (count / total) + (1 - alpha) * priorShare
  *
@@ -83,10 +83,12 @@ export function scoreForShare(share: number): Score {
 /**
  * How strongly the prior concentrates on famous answers. Real answer
  * distributions are heavily skewed (most people type the same few stars), so
- * mass grows with the square of fame rather than linearly. With exponent 1, a
- * 23-player squad gave even the most famous player only ~11% share.
+ * mass grows faster than fame (exponent 1.5). Exponent 1 gave even the most
+ * famous player in a 23-man squad only ~11% share (Kroos scored 79); exponent 2
+ * over-concentrated it (Mbappé 43%, and well-known squad players like Kimpembe
+ * fell to Ball Knowledge).
  */
-export const PRIOR_SHARPNESS = 2;
+export const PRIOR_SHARPNESS = 1.5;
 
 /**
  * Prior mass per answer: (popularity * priorWeight) ^ PRIOR_SHARPNESS. If the whole answer set has

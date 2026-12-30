@@ -65,7 +65,7 @@ def dump_pretty(rows) -> str:
 
 
 # Day-one tiers, mirroring lib/scoring.ts: mass = (popularity * priorWeight) ** PRIOR_SHARPNESS.
-PRIOR_SHARPNESS = 2
+PRIOR_SHARPNESS = 1.5
 TIER_NAMES = ["Tap-in", "Header", "Screamer", "Top Bin", "Ball Knowledge"]
 
 

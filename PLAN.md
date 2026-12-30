@@ -38,7 +38,7 @@ Ball Knowledge   < 1%                 100
 ```
 (Earlier versions used a continuous formula. Fixed points per tier are easier to understand. Internal tier ids are `tap-in`, `header`, `worldie`, `hidden-gem` and `ball-knowledge`.)
 
-**The cold start problem:** on day one, nobody has answered yet. Until a prompt has about 200 answers, we blend real answer counts with a **prior based on popularity**, using (popularity × weight)², because real answers cluster heavily on the few most famous names (Wikipedia page views and appearance counts for each player or club). This means the first players still get sensible scores. Scores are **recomputed at the end of the day**, and the share card shows the final results.
+**The cold start problem:** on day one, nobody has answered yet. Until a prompt has about 200 answers, we blend real answer counts with a **prior based on popularity**, using (popularity × weight)^1.5, because real answers cluster heavily on the few most famous names (Wikipedia page views and appearance counts for each player or club). This means the first players still get sensible scores. Scores are **recomputed at the end of the day**, and the share card shows the final results.
 
 ---
 
