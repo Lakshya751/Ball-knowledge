@@ -122,6 +122,9 @@ def resolve_curated(entries: List[dict], cands: List[Candidate]) -> List[Tuple[C
         else:
             kinds = [e["kind"]] if e.get("kind") not in ("player", "manager") else ["player", "manager"]
             matches = [m for k in kinds for m in by_name.get((k, normalize(e["name"])), [])]
+            if not matches:  # fall back to Wikidata labels/aliases (display name may differ)
+                n = normalize(e["name"])
+                matches = [m for m in cands if m.kind in kinds and n in m.names]
             if matches:
                 c = max(matches, key=lambda m: m.popularity)
         if c is None:

@@ -12,7 +12,7 @@ python3 data/etl/build_seed.py --refresh   # ignore the cache, download everythi
 python3 -m pytest data/etl                 # unit tests (pip install -r data/etl/requirements.txt)
 ```
 
-A cold run sends about 450 SPARQL requests and about 8000 pageview requests (about 17 minutes at 8 requests/s), and takes about 50 minutes. Every response is cached in
+A cold run sends about 450 SPARQL requests and about 2000–3000 pageview requests, and takes about 45 minutes. Every response is cached in
 `data/raw/wikidata/` and `data/raw/pageviews/` (both gitignored), so later runs work offline and take seconds.
 
 Handy for checking answer sets (this was the M1 "played for A & B" check):
@@ -51,7 +51,7 @@ x          = 0.75 * x_pv + 0.25 * x_sl
 popularity = round(10000 * x ** 3)
 ```
 
-- **Which entities get pageviews:** the `PAGEVIEWS_TOP_N` (8000) entities with the most
+- **Which entities get pageviews:** the `PAGEVIEWS_TOP_N` (2000) entities with the most
   sitelinks, plus every entity in a prompt answer set (`data/seed/prompt_answers.json`). The enwiki
   title comes from the Wikidata sitelink. Countries use the **national team's** article
   (`Brazil national football team`), not the country's.
@@ -66,12 +66,20 @@ popularity = round(10000 * x ** 3)
   pageviews (Messi vs. a cult player is about 9×, against about 500× in raw views). If the prior
   should track the answer share more closely, the matcher can sharpen it (for example
   `popularity ** k`).
-- **Requests:** about 8000 calls to the Wikimedia Pageviews REST API (CC0 data), with a generic
-  User-Agent, at most 8 requests/s over 3 threads (the API allows 100/s), retries with backoff,
+- **Requests:** about 2000–3000 calls to the Wikimedia Pageviews REST API (CC0 data), with a generic
+  User-Agent, at most 40 requests/s over 8 threads (the documented cap is 100/s), 2 attempts per article, a 10-minute time budget,
   a circuit breaker that stops early (falling back to sitelinks) if the API keeps refusing, and
   a cache in `data/raw/pageviews/` keyed by the 12-month window, so a re-run resumes. Pass `--no-pageviews` to use
   sitelinks only, or `--pageviews-month YYYY-MM` to pin the window so offline rebuilds are
   reproducible.
+
+> **Status of the committed seed (2026-12-30): pageviews are partial.** The Pageviews API
+> rate-limited this machine (HTTP 429, `x-envoy-ratelimited`) well below the documented 100 req/s,
+> so the circuit breaker stopped the fetch. Only **355 of the ~40.9k ETL entities** have real
+> pageviews, from the cache of an earlier run. Those titles are mostly alphabetical A–C, not the
+> most famous. Every other entity uses the per-kind sitelinks fit, so all values are on one
+> consistent scale. To fill in the rest, run `python3 data/etl/build_seed.py` again later. It
+> resumes from the cache, and the Wikidata data comes from cache with no new SPARQL calls.
 
 ### Ids
 
