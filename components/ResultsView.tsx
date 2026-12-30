@@ -4,10 +4,12 @@ import Link from "next/link";
 import { startTransition, useEffect, useState } from "react";
 import type { DailyResultsResponse, IsoDate, PlayResult } from "@/lib/types";
 import { getGameApi } from "@/lib/client/api";
+import { createRevealCache } from "@/lib/client/reveal";
 import { todayUtc } from "@/lib/client/date";
 import { landingFor } from "@/lib/client/pitch";
 import { loadResult, saveResult } from "@/lib/client/storage";
 import { MatchReport } from "./results/MatchReport";
+import { RevealPanel } from "./results/RevealPanel";
 import { ShotMap } from "./results/ShotMap";
 import { ShareButton } from "./ShareButton";
 import { DevReplayButton } from "./DevReplayButton";
@@ -17,6 +19,9 @@ type State =
   | { status: "loading" }
   | { status: "none"; date: IsoDate }
   | { status: "ready"; result: PlayResult; stats: DailyResultsResponse["prompts"] | null };
+
+/** One cache per page load: each prompt's reveal is fetched at most once. */
+const revealCache = createRevealCache({ reveal: (date, promptId) => getGameApi().reveal(date, promptId) });
 
 export function ResultsView() {
   const [state, setState] = useState<State>({ status: "loading" });
@@ -69,7 +74,7 @@ export function ResultsView() {
     );
   }
 
-  const { result, stats } = state;
+  const { result } = state;
   const rows = [...result.results].sort((a, b) => a.position - b.position);
 
   return (
@@ -95,7 +100,6 @@ export function ResultsView() {
         </h2>
         <ol className="flex flex-col gap-3">
           {rows.map((r, i) => {
-            const top = stats?.find((p) => p.promptId === r.promptId)?.topAnswers ?? [];
             const distance = r.correct ? landingFor(r.points, r.tier, r.promptId).distance : null;
             return (
               <li key={r.promptId} className="bk-card bk-rise p-4" style={{ animationDelay: `${i * 50}ms` }}>
@@ -122,19 +126,7 @@ export function ResultsView() {
                     {formatShare(r.share)} of players said this · kick travelled {distance}m
                   </p>
                 ) : null}
-                {top.length > 0 ? (
-                  <details className="mt-2 text-sm">
-                    <summary className="cursor-pointer font-bold">Most common answers</summary>
-                    <ul className="mt-2 flex flex-col gap-1">
-                      {top.map((t) => (
-                        <li key={t.canonicalName} className="flex justify-between gap-2">
-                          <span>{t.canonicalName}</span>
-                          <span className="bk-num opacity-80">{formatShare(t.share)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ) : null}
+                <RevealPanel date={result.date} row={r} cache={revealCache} />
               </li>
             );
           })}
