@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          DATA_BACKEND: memory
+
+  etl:
+    name: Python ETL
+    runs-on: ubuntu-latest
+    # hashFiles() is not available in job-level `if`, so each step is gated
+    # instead: the job is a no-op until data/etl/requirements.txt exists.
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip (no data/etl/requirements.txt yet)
+        if: ${{ hashFiles('data/etl/requirements.txt') == '' }}
+        run: echo "No data/etl/requirements.txt; skipping Python job."
+      - uses: actions/setup-python@v5
+        if: ${{ hashFiles('data/etl/requirements.txt') != '' }}
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: data/etl/requirements.txt
+      - name: Install dependencies
+        if: ${{ hashFiles('data/etl/requirements.txt') != '' }}
+        run: pip install -r data/etl/requirements.txt
+      - name: Run ETL tests (or byte-compile if none)
+        if: ${{ hashFiles('data/etl/requirements.txt') != '' }}
+        run: |
+          if find data/etl -name 'test_*.py' | grep -q .; then
+            pip install pytest
+            python -m pytest data/etl
+          else
+            python -m compileall -q data/etl
+          fi

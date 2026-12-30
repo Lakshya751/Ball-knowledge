@@ -1,8 +1,29 @@
+# dependencies
 node_modules/
-.next/
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# env files (only the example is committed)
 .env*
 !.env.example
+
+# misc
 .DS_Store
+*.pem
+npm-debug.log*
+
+# python / data
 __pycache__/
 .venv/
 data/raw/
