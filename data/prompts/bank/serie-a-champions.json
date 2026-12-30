@@ -1,0 +1,31 @@
+{
+  "id": "serie-a-champions",
+  "text": "Name a club that has won the Italian league title (the Scudetto) (up to and including 2025/26)",
+  "category": "serie-a",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Italian_football_champions"
+  ],
+  "notes": "Includes pre-Serie A champions (Pro Vercelli, Casale, Novese, Genoa). 2025/26: Inter.",
+  "answers": [
+    ["club:juventus", 1.2],
+    ["club:inter-milan", 1],
+    ["club:ac-milan", 1],
+    ["club:genoa", 1],
+    ["club:torino", 1],
+    ["club:bologna", 1],
+    ["club:pro-vercelli", 1],
+    ["club:napoli", 1.2],
+    ["club:roma", 1],
+    ["club:fiorentina", 1],
+    ["club:lazio", 1],
+    ["club:casale", 1],
+    ["club:novese", 1],
+    ["club:cagliari", 1],
+    ["club:hellas-verona", 1],
+    ["club:sampdoria", 1]
+  ]
+}

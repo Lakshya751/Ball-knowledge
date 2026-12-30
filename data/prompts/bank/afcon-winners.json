@@ -1,0 +1,31 @@
+{
+  "id": "afcon-winners",
+  "text": "Name a country that has won the Africa Cup of Nations (up to and including AFCON 2025)",
+  "category": "afcon",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations",
+    "https://www.tntsports.co.uk/football/morocco-senegal-afcon-final-appeal-forfeit_sto23281952/story.shtml"
+  ],
+  "notes": "AFCON 2025 awarded to Morocco by CAF ruling after Senegal walked off; both already in the set (Senegal won 2021).",
+  "answers": [
+    ["country:egypt", 1.5],
+    ["country:cameroon", 1.5],
+    ["country:ghana", 1],
+    ["country:nigeria", 1],
+    ["country:ivory-coast", 1],
+    ["country:algeria", 1],
+    ["country:dr-congo", 1],
+    ["country:zambia", 1],
+    ["country:tunisia", 1],
+    ["country:sudan", 1],
+    ["country:ethiopia", 1],
+    ["country:morocco", 1],
+    ["country:south-africa", 1],
+    ["country:congo", 1],
+    ["country:senegal", 1]
+  ]
+}

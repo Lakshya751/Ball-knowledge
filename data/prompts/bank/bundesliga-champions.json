@@ -1,0 +1,28 @@
+{
+  "id": "bundesliga-champions",
+  "text": "Name a club that has won the Bundesliga (up to and including 2025/26)",
+  "category": "bundesliga",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_German_football_champions"
+  ],
+  "notes": "Bundesliga era only (since 1963/64); pre-Bundesliga German champions (e.g. Schalke) are NOT valid. 2025/26: Bayern.",
+  "answers": [
+    ["club:bayern-munich", 1.3],
+    ["club:borussia-dortmund", 1],
+    ["club:borussia-monchengladbach", 1],
+    ["club:werder-bremen", 1],
+    ["club:hamburger-sv", 1],
+    ["club:vfb-stuttgart", 1],
+    ["club:kaiserslautern", 1],
+    ["club:fc-koln", 1],
+    ["club:1860-munich", 1],
+    ["club:eintracht-braunschweig", 1],
+    ["club:fc-nurnberg", 1],
+    ["club:vfl-wolfsburg", 1],
+    ["club:bayer-leverkusen", 1.5]
+  ]
+}

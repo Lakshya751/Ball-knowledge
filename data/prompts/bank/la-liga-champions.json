@@ -1,0 +1,24 @@
+{
+  "id": "la-liga-champions",
+  "text": "Name a club that has won La Liga (up to and including 2025/26)",
+  "category": "la-liga",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Spanish_football_champions"
+  ],
+  "notes": "2025/26: Barcelona.",
+  "answers": [
+    ["club:real-madrid", 1],
+    ["club:fc-barcelona", 1],
+    ["club:atletico-madrid", 1.2],
+    ["club:athletic-bilbao", 1],
+    ["club:valencia", 1],
+    ["club:real-sociedad", 1],
+    ["club:deportivo-la-coruna", 1],
+    ["club:sevilla", 1],
+    ["club:real-betis", 1]
+  ]
+}

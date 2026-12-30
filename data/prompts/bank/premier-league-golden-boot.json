@@ -1,0 +1,42 @@
+{
+  "id": "premier-league-golden-boot",
+  "text": "Name a player who has won or shared the Premier League Golden Boot (up to and including 2025/26)",
+  "category": "premier-league",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Premier_League_Golden_Boot",
+    "https://www.premierleague.com/en/news/4591856"
+  ],
+  "notes": "Shared awards count (1997/98, 1998/99, 2010/11, 2018/19, 2021/22). 2025/26: Haaland.",
+  "answers": [
+    ["player:teddy-sheringham", 1],
+    ["player:andy-cole", 1],
+    ["player:alan-shearer", 2],
+    ["player:chris-sutton", 1],
+    ["player:dion-dublin", 1],
+    ["player:michael-owen", 1],
+    ["player:jimmy-floyd-hasselbaink", 1],
+    ["player:dwight-yorke", 1],
+    ["player:kevin-phillips", 1],
+    ["player:thierry-henry", 1.3],
+    ["player:ruud-van-nistelrooy", 1],
+    ["player:didier-drogba", 1],
+    ["player:cristiano-ronaldo", 0.4],
+    ["player:nicolas-anelka", 1],
+    ["player:dimitar-berbatov", 1],
+    ["player:carlos-tevez", 1],
+    ["player:robin-van-persie", 1],
+    ["player:luis-suarez", 1],
+    ["player:sergio-aguero", 1],
+    ["player:harry-kane", 1],
+    ["player:mohamed-salah", 1.3],
+    ["player:sadio-mane", 1],
+    ["player:pierre-emerick-aubameyang", 1],
+    ["player:jamie-vardy", 1],
+    ["player:son-heung-min", 1],
+    ["player:erling-haaland", 1]
+  ]
+}

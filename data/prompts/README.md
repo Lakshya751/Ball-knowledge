@@ -1,5 +1,154 @@
-# data/prompts/
+# data/prompts/ — the prompt bank
 
-OWNER: Question Designer agent. Prompt generators / definitions that produce
-`data/seed/prompts.json`, `data/seed/prompt_answers.json` and `data/seed/schedule.json`
-in the format in `docs/DATA_FORMAT.md`.
+OWNER: Question Designer agent. This folder is the source of truth for the daily prompts. It
+compiles into `data/seed/prompts.json`, `data/seed/prompt_answers.json` and `data/seed/schedule.json`
+(see `docs/DATA_FORMAT.md`).
+
+```
+data/prompts/
+├── bank/<prompt-id>.json   one file per prompt: wording, difficulty, sources, frozen answer set
+├── schedule.json           which 7 prompts run on which date, in order (position 1..7)
+├── entities_extra.json     entities the bank needs (union-able with the Data Engineer's ETL)
+├── aliases_extra.json      aliases for those entities
+├── build.py                validates everything and writes the seed files
+└── tools/
+    ├── wd_club_overlap.py  Wikidata SPARQL: players who were at club A and club B (candidate lists)
+    └── resolve_qids.py     fills/verifies wikidataId from English Wikipedia titles
+```
+
+Build (Python 3.9+, standard library only):
+
+```sh
+python3 data/prompts/build.py            # validate + write data/seed/*
+python3 data/prompts/build.py --check    # validate; exit 1 if the seed files are stale
+python3 data/prompts/build.py --verbose  # also list aliases that are ambiguous inside a prompt
+npm test                                 # tests/seed.test.ts checks referential integrity
+```
+
+`build.py` fully rewrites the three files the Question Designer owns. It only **appends** to
+`entities.json` / `aliases.json` (entities whose id is missing, aliases whose
+`(entityId, normalize(alias))` is new). It never modifies or removes an existing entry. An entity the
+ETL already provides wins over the copy in `entities_extra.json`. Note that when it appends, it
+re-serializes the file in the one-object-per-line style.
+
+## Bank file format
+
+```json
+{
+  "id": "euro-winners",
+  "text": "Name a country that has won the men's European Championship (the Euros)",
+  "category": "euros",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_European_Championship"],
+  "notes": "Complete through Euro 2024 (next: 2028).",
+  "answers": [
+    ["country:spain", 1.3],
+    ["country:greece", 2]
+  ]
+}
+```
+
+- `answers` is `[entityId, priorWeight]`, and it is the **complete** set of valid answers.
+- `priorWeight` multiplies `entity.popularity` to make the day-one prior
+  (`prior = popularity × priorWeight`, see `lib/scoring.ts`). Leave it at `1` unless the prompt
+  changes how obvious the answer is. Raise it (1.2–3) for answers that are *more* obvious than
+  general fame suggests, like Uruguay for World Cup winners, Sevilla for the Europa League or Alan
+  Shearer for PL goals. Lower it (0.2–0.8) for famous entities that are *less* likely for this prompt,
+  like Real Madrid for the UEFA Cup or Juventus for the European Cup.
+- `method` is `manual`, `wikidata` or `wikidata+manual`. `sources` lists every reference used to
+  build or check the set. `notes` records edge-case decisions so reviewers can see why.
+- `asOf` is the date the set was last verified.
+
+## Wording rules
+
+1. Start with **"Name a/an …"** and ask for exactly one thing: a country, club, player or manager.
+2. Use the common English name of the competition, and the women's/men's qualifier where it matters
+   ("the men's World Cup").
+3. **Time-bound anything that can change**, by adding "(up to and including 2025/26)" or "(as of
+   December 2026)". Leave the time bound out only when the set can't change before the prompt runs
+   (closed competitions, or one whose next edition comes after the scheduled date). Write that
+   reasoning in `notes`.
+4. Keep the text short enough to read in about 2 seconds, with one clause and at most one
+   parenthesis.
+5. Spell out what counts in the text: "won **or shared**", "**(joint)** top scorer", "**top four**",
+   "hosted **or co-hosted**". If the boundary is subtle (Fairs Cup vs. UEFA Cup, pre-Bundesliga
+   champions), choose the reading most players will assume and record it in `notes`.
+6. No trick questions, and no answer sets smaller than about 8. Rarity only matters when there are
+   many valid answers.
+7. Use our own wording. Don't copy prompts from other trivia games.
+
+## Difficulty and scheduling
+
+| difficulty | meaning | example |
+|---|---|---|
+| 1 | Almost everyone gets an answer instantly | World Cup winners, PL clubs |
+| 2 | Obvious answers exist, but the long tail is deep | Ballon d'Or winners, FA Cup winners |
+| 3 | You need real knowledge to answer within 20s | Germany 2014 squad, PL Golden Boot |
+| 4 | Specialist knowledge | Cup Winners' Cup winners, Scottish champions |
+| 5 | Ball-knowledge only | World Cup-winning managers, Asian Cup winners |
+
+Each day has 7 prompts in **non-decreasing difficulty** (the build warns otherwise). A typical day is
+`1, 2, 2, 3, 3, 4, 5`. Spread themes across the day: no more than about two World Cup prompts, one
+squad prompt and one club-overlap prompt per day, and avoid putting a set next to its own
+subset/superset (e.g. World Cup winners and World Cup top four) on the same day.
+
+## Entities
+
+- Ids follow `docs/DATA_FORMAT.md`: `<kind>:<slug>`, where the slug comes from the common English name
+  (lowercase ASCII, hyphens), e.g. `club:paris-saint-germain`, `player:son-heung-min`. Add a
+  disambiguator only on a clash (`player:luis-suarez` for the Uruguayan,
+  `player:luis-suarez-miramontes` for the 1960 Ballon d'Or winner).
+- **One entity per person.** `kind` is the role the person is best known for today. Guardiola,
+  Ancelotti and Zagallo are `manager:`. Cruyff, Zidane, Beckenbauer and Dalglish are `player:`.
+  A manager prompt can still list a `player:` entity as an answer.
+- Countries use the country's Wikidata item (not the national team's). Defunct teams are separate
+  entities (`country:soviet-union`, `country:yugoslavia`, `country:czechoslovakia`,
+  `country:east-germany`, `country:serbia-and-montenegro`, `country:cis`). Renamed teams are
+  **aliases** (`West Germany → germany`, `Zaire → dr-congo`, `Dutch East Indies → indonesia`).
+  Great Britain (Olympics) is `country:great-britain` (Wikidata: United Kingdom).
+- `popularity` in `entities_extra.json` is a rough fame estimate on the **same scale as the
+  existing seed** (0–10,000, i.e. a 0–100 estimate × 100). The Data Engineer's page-view ETL can
+  replace it later. `priorWeight` is relative, so rescaling doesn't break it.
+- `entities_extra.json` also carries `enwiki` (English Wikipedia title), which
+  `tools/resolve_qids.py` uses to fill and verify `wikidataId`. `build.py` drops it from the seed.
+- Aliases: add surnames, nicknames, native spellings, short forms ("Barca", "Man Utd", "Spurs",
+  "PSG", "Gladbach") and former names. Ambiguous aliases are fine ("Ronaldo", "Müller"). The matcher
+  resolves them within the prompt's answer set. Run `build.py --verbose` to list them.
+
+## How to add a prompt
+
+1. Pick a **closed, verifiable** set: a competition's winners, an award, a fixed squad, or a
+   Wikidata club overlap. Avoid sets you can't enumerate with confidence.
+2. Build the list from at least one authoritative source (Wikipedia list page or Wikidata). For club
+   overlaps, run `python3 data/prompts/tools/wd_club_overlap.py <QID_A> <QID_B>`. WDQS is
+   rate-limited, so leave about a minute between queries.
+3. Cross-check against a second source, and check the **latest edition** with a web search (the
+   most recent season, tournament or award is where lists go stale).
+4. Write `bank/<id>.json`. Add any missing entities and aliases to `entities_extra.json` /
+   `aliases_extra.json`, then run `python3 data/prompts/tools/resolve_qids.py --write` and review
+   every row it flags (`MISSING`, `DISAMBIG`, `CHECK`, `MISMATCH`).
+5. Add the prompt to `schedule.json`, run `python3 data/prompts/build.py`, then run
+   `npm run lint && npm run typecheck && npm test && npm run build`.
+
+## Verification checklist (per prompt)
+
+- [ ] The answer count matches the source's own total (e.g. "45 different clubs have won the FA Cup").
+- [ ] The most recent edition is included (checked with a web search, not from memory).
+- [ ] Shared/joint, defunct, renamed and successor cases are handled and written in `notes`.
+- [ ] Every answer has the obvious aliases (surname, nickname, short name, native spelling).
+- [ ] When in doubt, **include** a borderline answer. Rejecting a correct answer is the worst
+      outcome for a player, and accepting an arguable one costs little.
+- [ ] The prompt's time bound covers every date it is scheduled on.
+- [ ] `priorWeight` is set for the answers whose prompt-specific salience differs a lot from their
+      general fame.
+
+## Current bank (M2)
+
+35 prompts, scheduled 2027-01-01 → 2027-01-05 (7 per day). Sets were verified on 2026-12-30
+against Wikipedia list pages and news reports for 2025/26 and the 2026 World Cup: Spain won the
+2026 World Cup under Luis de la Fuente, Mbappé won the Golden Boot, PSG won the Champions League,
+Aston Villa the Europa League, Arsenal the Premier League, Manchester City the FA Cup, Harry Kane the
+2026 Ballon d'Or, and Morocco were awarded AFCON 2025.

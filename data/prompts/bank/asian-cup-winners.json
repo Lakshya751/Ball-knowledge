@@ -1,0 +1,24 @@
+{
+  "id": "asian-cup-winners",
+  "text": "Name a country that has won the AFC Asian Cup (up to and including 2023)",
+  "category": "asian-cup",
+  "difficulty": 5,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/AFC_Asian_Cup"
+  ],
+  "notes": "2027 Asian Cup final is on 5 Feb 2027, after this bank's scheduled dates.",
+  "answers": [
+    ["country:japan", 1.5],
+    ["country:saudi-arabia", 1],
+    ["country:iran", 1],
+    ["country:south-korea", 1],
+    ["country:qatar", 1],
+    ["country:australia", 1],
+    ["country:kuwait", 1.5],
+    ["country:israel", 0.5],
+    ["country:iraq", 1]
+  ]
+}

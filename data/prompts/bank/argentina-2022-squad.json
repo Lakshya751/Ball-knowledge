@@ -1,0 +1,41 @@
+{
+  "id": "argentina-2022-squad",
+  "text": "Name a player in Argentina's 2022 World Cup-winning squad",
+  "category": "world-cup-squad",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads#Argentina"
+  ],
+  "notes": "Final 26-man squad.",
+  "answers": [
+    ["player:emiliano-martinez", 1],
+    ["player:franco-armani", 1],
+    ["player:geronimo-rulli", 1],
+    ["player:nahuel-molina", 1],
+    ["player:gonzalo-montiel", 1],
+    ["player:cristian-romero", 1],
+    ["player:german-pezzella", 1],
+    ["player:nicolas-otamendi", 1],
+    ["player:lisandro-martinez", 1],
+    ["player:marcos-acuna", 1],
+    ["player:nicolas-tagliafico", 1],
+    ["player:juan-foyth", 1],
+    ["player:rodrigo-de-paul", 1],
+    ["player:leandro-paredes", 1],
+    ["player:alexis-mac-allister", 1],
+    ["player:guido-rodriguez", 1],
+    ["player:enzo-fernandez", 1],
+    ["player:exequiel-palacios", 1],
+    ["player:papu-gomez", 1],
+    ["player:thiago-almada", 1],
+    ["player:lionel-messi", 1.5],
+    ["player:angel-di-maria", 1],
+    ["player:lautaro-martinez", 1],
+    ["player:julian-alvarez", 1],
+    ["player:paulo-dybala", 1],
+    ["player:angel-correa", 1]
+  ]
+}
