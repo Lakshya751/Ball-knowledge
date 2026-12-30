@@ -8,6 +8,7 @@ import { formatIsoDate, todayUtc } from "@/lib/client/date";
 import { KICK_SPOT } from "@/lib/client/pitch";
 import { loadResult } from "@/lib/client/storage";
 import { Ball } from "./pitch/Ball";
+import { DevReplayButton } from "./DevReplayButton";
 import { PitchSvg } from "./pitch/PitchSvg";
 
 /** Crop of your own penalty area. */
@@ -111,6 +112,7 @@ export function HomeHero() {
             Full-time report <span aria-hidden="true">📋</span>
           </Link>
           <p className="bk-chip text-sm">New prompts at midnight UTC</p>
+          <DevReplayButton />
         </div>
       ) : (
         <Link href="/play" onClick={kickOff} className="bk-btn bk-btn-primary bk-btn-big w-full max-w-xs">

@@ -10,6 +10,7 @@ import { loadResult, saveResult } from "@/lib/client/storage";
 import { MatchReport } from "./results/MatchReport";
 import { ShotMap } from "./results/ShotMap";
 import { ShareButton } from "./ShareButton";
+import { DevReplayButton } from "./DevReplayButton";
 import { TierBadge } from "./TierBadge";
 
 type State =
@@ -75,6 +76,9 @@ export function ResultsView() {
     <div className="flex flex-col gap-5">
       <MatchReport result={result} />
       <ShareButton result={result} />
+      <div className="flex justify-center">
+        <DevReplayButton />
+      </div>
 
       {!result.final ? (
         <p className="bk-card p-4 text-sm leading-snug">
