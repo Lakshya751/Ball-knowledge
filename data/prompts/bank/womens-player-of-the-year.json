@@ -1,0 +1,30 @@
+{
+  "id": "womens-player-of-the-year",
+  "text": "Name a player who has won FIFA's women's world player award or the women's Ballon d'Or",
+  "category": "womens",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Best_FIFA_Women%27s_Player",
+    "https://en.wikipedia.org/wiki/Ballon_d%27Or_F%C3%A9minin"
+  ],
+  "notes": "FIFA Women's World Player of the Year 2001-2015 and The Best 2016-2025; Ballon d'Or Féminin 2018-2026 (Hegerberg, Rapinoe, Putellas, Bonmatí). The 2026 FIFA award had not been presented as of 2026-12-30.",
+  "answers": [
+    ["player:mia-hamm", 1],
+    ["player:birgit-prinz", 1],
+    ["player:marta", 1],
+    ["player:homare-sawa", 1],
+    ["player:abby-wambach", 1],
+    ["player:nadine-angerer", 1],
+    ["player:nadine-kessler", 1],
+    ["player:carli-lloyd", 1],
+    ["player:lieke-martens", 1],
+    ["player:megan-rapinoe", 1],
+    ["player:lucy-bronze", 1],
+    ["player:alexia-putellas", 1],
+    ["player:aitana-bonmati", 1],
+    ["player:ada-hegerberg", 1]
+  ]
+}

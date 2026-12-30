@@ -1,0 +1,35 @@
+{
+  "id": "serie-a-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Serie A",
+  "category": "serie-a",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
+  ],
+  "notes": "Promoted: Frosinone, Monza, Venezia.",
+  "answers": [
+    ["club:atalanta", 1],
+    ["club:bologna", 1],
+    ["club:cagliari", 1],
+    ["club:como", 1],
+    ["club:fiorentina", 1],
+    ["club:frosinone", 1],
+    ["club:genoa", 1],
+    ["club:inter-milan", 1],
+    ["club:juventus", 1],
+    ["club:lazio", 1],
+    ["club:lecce", 1],
+    ["club:ac-milan", 1],
+    ["club:monza", 1],
+    ["club:napoli", 1],
+    ["club:parma", 1],
+    ["club:roma", 1],
+    ["club:sassuolo", 1],
+    ["club:torino", 1],
+    ["club:udinese", 1],
+    ["club:venezia", 1]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "premier-league-one-word-clubs",
+  "text": "Name a Premier League club whose name is a single word (like Chelsea)",
+  "category": "wordplay",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Premier_League_clubs"
+  ],
+  "notes": "Up to and including 2026/27. Single-word common names; AFC Bournemouth accepted as 'Bournemouth' (borderline, accepting is safer). Nicknames such as 'Wolves' or 'Spurs' don't count.",
+  "answers": [
+    ["club:arsenal", 1],
+    ["club:barnsley", 1],
+    ["club:blackpool", 1],
+    ["club:brentford", 1],
+    ["club:burnley", 1],
+    ["club:chelsea", 1],
+    ["club:everton", 1],
+    ["club:fulham", 1],
+    ["club:liverpool", 1],
+    ["club:middlesbrough", 1],
+    ["club:portsmouth", 1],
+    ["club:reading", 1],
+    ["club:southampton", 1],
+    ["club:sunderland", 1],
+    ["club:watford", 1],
+    ["club:wimbledon-fc", 1],
+    ["club:afc-bournemouth", 1]
+  ]
+}

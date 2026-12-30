@@ -1,0 +1,38 @@
+{
+  "id": "spain-women-2023-squad",
+  "text": "Name a player in Spain's 2023 Women's World Cup-winning squad",
+  "category": "womens",
+  "difficulty": 5,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2023_FIFA_Women%27s_World_Cup_squads#Spain"
+  ],
+  "notes": "23-player squad.",
+  "answers": [
+    ["player:misa-rodriguez", 1],
+    ["player:enith-salon", 1],
+    ["player:cata-coll", 1],
+    ["player:ona-batlle", 1],
+    ["player:irene-paredes", 1],
+    ["player:ivana-andres", 1],
+    ["player:oihane-hernandez", 1],
+    ["player:laia-codina", 1],
+    ["player:olga-carmona", 1],
+    ["player:rocio-galvez", 1],
+    ["player:teresa-abelleira", 1],
+    ["player:aitana-bonmati", 1],
+    ["player:irene-guerrero", 1],
+    ["player:jenni-hermoso", 1],
+    ["player:alexia-putellas", 1],
+    ["player:eva-navarro", 1],
+    ["player:maria-perez", 1],
+    ["player:claudia-zornoza", 1],
+    ["player:athenea-del-castillo", 1],
+    ["player:mariona-caldentey", 1],
+    ["player:esther-gonzalez", 1],
+    ["player:alba-redondo", 1],
+    ["player:salma-paralluelo", 1]
+  ]
+}

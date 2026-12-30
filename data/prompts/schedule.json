@@ -18,5 +18,25 @@
   {
     "date": "2027-01-05",
     "prompts": ["world-cup-hosts", "euro-winners", "argentina-2022-squad", "premier-league-golden-boot", "african-world-cup-nations", "serie-a-champions", "asian-cup-winners"]
+  },
+  {
+    "date": "2027-01-06",
+    "prompts": ["world-cup-2026-teams", "bundesliga-2026-27-clubs", "england-managers", "manchester-united-and-real-madrid", "golden-boy-winners", "ligue-1-champions", "womens-world-cup-top-scorers"]
+  },
+  {
+    "date": "2027-01-07",
+    "prompts": ["premier-league-city-clubs", "serie-a-2026-27-clubs", "england-1966-squad", "euro-hosts", "liverpool-and-everton", "copa-del-rey-winners", "spain-women-2023-squad"]
+  },
+  {
+    "date": "2027-01-08",
+    "prompts": ["champions-league-2026-27-clubs", "womens-world-cup-nations", "premier-league-player-of-the-season", "brazil-2002-squad", "world-cup-golden-ball", "primeira-liga-2026-27-clubs", "dfb-pokal-winners"]
+  },
+  {
+    "date": "2027-01-09",
+    "prompts": ["world-cup-nations-s", "england-centurions", "mls-2026-clubs", "england-women-euro-2022-squad", "manchester-united-and-city", "premier-league-golden-glove", "european-cup-final-losers"]
+  },
+  {
+    "date": "2027-01-10",
+    "prompts": ["premier-league-one-word-clubs", "concacaf-world-cup-nations", "league-cup-winners", "womens-player-of-the-year", "manchester-united-managers", "world-cup-final-scorers", "celtic-and-rangers"]
   }
 ]

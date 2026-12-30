@@ -64,6 +64,38 @@ def dump_pretty(rows) -> str:
     return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
 
+# Day-one tiers, mirroring lib/scoring.ts: mass = (popularity * priorWeight) ** PRIOR_SHARPNESS.
+PRIOR_SHARPNESS = 2
+TIER_NAMES = ["Tap-in", "Header", "Screamer", "Top Bin", "Ball Knowledge"]
+
+
+def tier_of(share: float) -> int:
+    if share > 0.2:
+        return 0
+    if share >= 0.1:
+        return 1
+    if share >= 0.05:
+        return 2
+    if share >= 0.01:
+        return 3
+    return 4
+
+
+def tier_report(p, entities, verbose=False) -> str:
+    masses = [(eid, (entities[eid].get("popularity", 0) * w) ** PRIOR_SHARPNESS) for eid, w in p["answers"]]
+    total = sum(m for _, m in masses) or 1
+    rows = sorted(((m / total, eid) for eid, m in masses), reverse=True)
+    counts = [0] * 5
+    for share, _ in rows:
+        counts[tier_of(share)] += 1
+    head = f"{p['id']} (d{p['difficulty']}, {len(rows)}): " + " / ".join(
+        f"{TIER_NAMES[i]} {c}" for i, c in enumerate(counts))
+    if not verbose:
+        top = ", ".join(f"{eid.split(':')[1]} {s:.0%}" for s, eid in rows[:3])
+        return head + f"   [{top}]"
+    return head + "\n" + "\n".join(f"    {s:6.2%}  {TIER_NAMES[tier_of(s)]:14} {eid}" for s, eid in rows)
+
+
 class Errors(list):
     def add(self, msg):
         self.append(msg)
@@ -235,6 +267,12 @@ def main() -> int:
         print("unscheduled:", ", ".join(unscheduled))
     if ambiguous and "--verbose" in sys.argv:
         print("ambiguous aliases within prompts:\n  " + "\n  ".join(ambiguous))
+    if "--tiers" in sys.argv:
+        only = [a for a in sys.argv[1:] if not a.startswith("--")]
+        for p in bank:
+            if only and p["id"] not in only:
+                continue
+            print(tier_report(p, entities, verbose=bool(only)))
     if check_only and stale:
         print("out of date:", ", ".join(stale), "-> run python3 data/prompts/build.py", file=sys.stderr)
         return 1

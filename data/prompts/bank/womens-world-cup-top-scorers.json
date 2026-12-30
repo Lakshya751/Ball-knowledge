@@ -1,0 +1,28 @@
+{
+  "id": "womens-world-cup-top-scorers",
+  "text": "Name a player who finished as (joint) top scorer at a Women's World Cup",
+  "category": "womens",
+  "difficulty": 5,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/FIFA_Women%27s_World_Cup_awards"
+  ],
+  "notes": "1991-2023 incl. joint top scorers (1999, 2015, 2019).",
+  "answers": [
+    ["player:michelle-akers", 1],
+    ["player:ann-kristin-aarones", 1],
+    ["player:sun-wen", 1],
+    ["player:sissi", 1],
+    ["player:birgit-prinz", 1],
+    ["player:marta", 1],
+    ["player:homare-sawa", 1],
+    ["player:celia-sasic", 1],
+    ["player:carli-lloyd", 1],
+    ["player:megan-rapinoe", 1],
+    ["player:alex-morgan", 1],
+    ["player:ellen-white", 1],
+    ["player:hinata-miyazawa", 1]
+  ]
+}

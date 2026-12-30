@@ -1,0 +1,31 @@
+{
+  "id": "copa-del-rey-winners",
+  "text": "Name a club that has won the Copa del Rey (up to and including 2026)",
+  "category": "copa-del-rey",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Copa_del_Rey_finals"
+  ],
+  "notes": "16 clubs per the performance table; 2026 winner Real Sociedad. 1902 Bizcaya title not recognised by RFEF.",
+  "answers": [
+    ["club:fc-barcelona", 1],
+    ["club:athletic-bilbao", 1],
+    ["club:real-madrid", 1],
+    ["club:atletico-madrid", 1],
+    ["club:valencia", 1],
+    ["club:real-zaragoza", 1],
+    ["club:sevilla", 1],
+    ["club:espanyol", 1],
+    ["club:real-sociedad", 1],
+    ["club:real-betis", 1],
+    ["club:real-union", 1],
+    ["club:deportivo-la-coruna", 1],
+    ["club:arenas-club", 1],
+    ["club:mallorca", 1],
+    ["club:ciclista-san-sebastian", 1],
+    ["club:racing-irun", 1]
+  ]
+}

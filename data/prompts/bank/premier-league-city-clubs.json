@@ -1,0 +1,25 @@
+{
+  "id": "premier-league-city-clubs",
+  "text": "Name a club with 'City' in its name that has played in the Premier League",
+  "category": "wordplay",
+  "difficulty": 1,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Premier_League_clubs"
+  ],
+  "notes": "Up to and including 2026/27.",
+  "answers": [
+    ["club:birmingham-city", 1],
+    ["club:bradford-city", 1],
+    ["club:cardiff-city", 1],
+    ["club:coventry-city", 1],
+    ["club:hull-city", 1],
+    ["club:leicester-city", 1],
+    ["club:manchester-city", 0.7],
+    ["club:norwich-city", 1],
+    ["club:stoke-city", 1],
+    ["club:swansea-city", 1]
+  ]
+}
