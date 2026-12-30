@@ -21,10 +21,13 @@ import {
   type IsoDate,
   type PlayResult,
   type PromptAnswerStat,
+  type RevealAnswer,
+  type RevealResponse,
   type PromptResult,
   type Tier,
 } from "@/lib/types";
 import { ApiRequestError, type GameApi } from "./api";
+import { normalizeName } from "./normalize";
 import { todayUtc } from "./date";
 
 interface MockAnswer {
@@ -200,18 +203,8 @@ export const MOCK_PROMPTS: readonly MockPrompt[] = [
   },
 ];
 
-/** Mock-only normalizer (mirrors the server's intent; not shared code). */
-export function mockNormalize(s: string): string {
-  return s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/['’`]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim()
-    .replace(/^the /, "");
-}
+/** Mock matcher normaliser (shared with the reveal search; see ./normalize). */
+export const mockNormalize = normalizeName;
 
 function tierForShare(share: number): Tier {
   if (share > 0.2) return "tap-in";
@@ -440,6 +433,42 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       return s.result;
     },
 
+    async reveal(date, promptId): Promise<RevealResponse> {
+      await delay();
+      const s = current();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > s.date) {
+        throw new ApiRequestError(400, "bad_request", "Bad date");
+      }
+      const index = prompts.findIndex((p) => p.id === promptId);
+      if (index < 0) throw new ApiRequestError(404, "not_found", "Prompt not scheduled on that date");
+      const isToday = date === s.date;
+      if (isToday && !s.result) {
+        throw new ApiRequestError(403, "not_revealed", "Finish today's play to see every answer");
+      }
+      const prompt = prompts[index];
+      const yours = isToday ? s.scored[promptId] : undefined;
+      const answers: RevealAnswer[] = prompt.answers
+        .map((ans) => ({
+          entityId: mockEntityId(ans.name),
+          canonicalName: ans.name,
+          tier: tierForShare(ans.share),
+          points: pointsForShare(ans.share),
+          share: ans.share,
+          count: mockCount(ans.share),
+        }))
+        .sort((x, y) => y.points - x.points || x.canonicalName.localeCompare(y.canonicalName));
+      return {
+        date,
+        promptId,
+        position: index + 1,
+        text: prompt.text,
+        final: !isToday,
+        totalAnswers: answers.reduce((sum, ans) => sum + ans.count, 0),
+        yourEntityId: yours ? mockEntityId(yours.name) : null,
+        answers,
+      };
+    },
+
     async results(date): Promise<DailyResultsResponse> {
       await delay();
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -471,6 +500,19 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       };
     },
   };
+}
+
+/** Stable mock entity id for an answer name. */
+export function mockEntityId(name: string): string {
+  return `mock:${normalizeName(name).replace(/ /g, "-")}`;
+}
+
+/**
+ * Invented "real player" counts for the reveal: proportional to share, with the
+ * very rarest answers still unfound (count 0) so the UI can tease them.
+ */
+export function mockCount(share: number): number {
+  return share < 0.005 ? 0 : Math.max(1, Math.round(share * 1200));
 }
 
 let shared: GameApi | null = null;
