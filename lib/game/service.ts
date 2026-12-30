@@ -345,7 +345,7 @@ export async function finishPlay(
 // GET /api/results/:date
 // ---------------------------------------------------------------------------
 
-async function findPlay(
+export async function findPlay(
   repo: GameRepository,
   deviceId: string,
   date: IsoDate,

@@ -24,3 +24,6 @@ export const noDaily = (message = "No daily is scheduled for this date") =>
 export const rateLimited = (message: string) => new GameError(429, "rate_limited", message);
 export const unauthorized = (message = "Unauthorized") =>
   new GameError(401, "unauthorized", message);
+export const notFound = (message = "Not found") => new GameError(404, "not_found", message);
+export const notRevealed = (message = "Answers are revealed once you finish this daily") =>
+  new GameError(403, "not_revealed", message);
