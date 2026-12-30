@@ -1,9 +1,14 @@
 // OWNER: Backend agent. Contract: docs/API.md (POST /api/finish FinishRequest -> PlayResult).
-import type { ApiError } from "@/lib/types";
+import { readDeviceId } from "@/lib/device";
+import { handle, json, readJsonObject, stringField } from "@/lib/game/http";
+import { finishPlay } from "@/lib/game/service";
+import { getRepository } from "@/lib/repo";
 
-export async function POST() {
-  // TODO(backend): mark play finished, compute total, return PlayResult.
-  return Response.json({ error: "Not implemented", code: "internal" } satisfies ApiError, {
-    status: 501,
+export async function POST(request: Request) {
+  const deviceId = await readDeviceId();
+  return handle(async () => {
+    const body = await readJsonObject(request);
+    const input = { playId: stringField(body, "playId") };
+    return json(await finishPlay(getRepository(), deviceId, input, new Date()));
   });
 }

@@ -148,6 +148,32 @@ export class MemoryRepository implements GameRepository {
     return this.schedule.filter((s) => s.date === first).map((s) => ({ ...s, date }));
   }
 
+  // --- Optional capabilities (additive; see lib/game/capabilities.ts) --------
+  private nameIndex?: Map<string, string[]>;
+  /** Ids of all entities whose normalized canonical name or alias equals `normalized`. */
+  async findEntityIdsByName(normalized: string) {
+    if (!this.nameIndex) {
+      const index = new Map<string, Set<string>>();
+      const add = (key: string, id: string) => {
+        if (!index.has(key)) index.set(key, new Set());
+        index.get(key)!.add(id);
+      };
+      for (const e of this.entities.values()) add(e.normalizedName, e.id);
+      for (const list of this.aliasesByEntity.values()) {
+        for (const a of list) add(a.normalizedAlias, a.entityId);
+      }
+      this.nameIndex = new Map([...index].map(([k, v]) => [k, [...v]]));
+    }
+    return [...(this.nameIndex.get(normalized) ?? [])];
+  }
+  /** The play for (deviceId, date), without creating it. */
+  async findPlay(deviceId: string, date: IsoDate) {
+    for (const p of this.plays.values()) {
+      if (p.deviceId === deviceId && p.date === date) return { ...p };
+    }
+    return null;
+  }
+
   // --- Plays ----------------------------------------------------------------
   async getOrCreatePlay(deviceId: string, date: IsoDate) {
     for (const p of this.plays.values()) {
