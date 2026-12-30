@@ -144,6 +144,30 @@ export interface DailyPrompt {
   timeLimitSeconds: number;
 }
 
+/** Where a prompt stands for this play (GET /api/daily `progress`). */
+export type PromptStatus = "unstarted" | "active" | "scored" | "missed";
+
+/** Server-side progress of one prompt in this play, so a reload resumes exactly. */
+export interface PromptProgress {
+  promptId: string;
+  /** 1..7 */
+  position: number;
+  /**
+   * unstarted: clock never started. active: clock running (msRemaining > 0).
+   * scored: a correct answer is locked in (never replay it). missed: clock ran
+   * out (or attempt cap hit) without a correct answer.
+   */
+  status: PromptStatus;
+  /** Provisional points of the locked-in answer (0 unless scored). */
+  points: number;
+  tier: Tier | null;
+  canonicalName: string | null;
+  /** Ms left on the clock for an active prompt, else null. */
+  msRemaining: number | null;
+  /** Submissions (right or wrong) already used on this prompt. */
+  attempts: number;
+}
+
 /** GET /api/daily */
 export interface DailyResponse {
   date: IsoDate;
@@ -151,6 +175,8 @@ export interface DailyResponse {
   prompts: DailyPrompt[];
   /** True if this device already finished today's daily. */
   finished: boolean;
+  /** Per-prompt progress of this play, in position order (additive, optional). */
+  progress?: PromptProgress[];
 }
 
 /** POST /api/start request body: starts the server-side clock for one prompt. */
@@ -195,6 +221,12 @@ export interface AnswerResponse {
    * Absent when correct, alreadyUsed or timedOut.
    */
   reason?: AnswerRejectReason;
+  /**
+   * With reason "ambiguous" only (additive, optional): up to 4 canonical names
+   * the input could mean, ALL from this prompt's answer set (e.g. "Ronaldo" ->
+   * "Cristiano Ronaldo", "Ronaldo Nazário"). Submitting one is a normal guess.
+   */
+  candidates?: string[];
 }
 
 export type AnswerRejectReason = "ambiguous" | "not-in-answer-set" | "unrecognized";

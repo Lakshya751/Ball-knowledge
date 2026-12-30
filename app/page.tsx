@@ -5,7 +5,7 @@ import { Shell } from "@/components/Shell";
 
 export default function Home() {
   return (
-    <Shell kitPrompt>
+    <Shell>
       <div className="flex flex-col gap-6">
         <HomeHero />
         <HowToPlay />

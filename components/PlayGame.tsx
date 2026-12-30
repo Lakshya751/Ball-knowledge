@@ -7,7 +7,8 @@ import { TIER_LABELS, type AnswerResponse, type DailyResponse, type Tier } from 
 import { ApiRequestError, getGameApi } from "@/lib/client/api";
 import { commentaryFor, type CommentaryOutcome } from "@/lib/client/commentary";
 import { landingFor, markerFor } from "@/lib/client/pitch";
-import { clearProgress, loadProgress, saveProgress, saveResult } from "@/lib/client/storage";
+import { SKIP_CONFIRM_MS, inputAfterAnswer, resumeFrom, skipTap, type Outcome } from "@/lib/client/play";
+import { clearProgress, loadProgress, readJson, saveProgress, saveResult, writeJson } from "@/lib/client/storage";
 import { CommentaryBanner } from "./play/CommentaryBanner";
 import { KickStage, type KickHandle, type KickMarker } from "./play/KickStage";
 import { Whistle } from "./play/Whistle";
@@ -17,11 +18,12 @@ import { useCountdown } from "./useCountdown";
 
 type Feedback =
   | { kind: "correct"; name: string; tier: Tier; points: number; distance: number; caption: string }
-  | { kind: "wrong"; input: string; caption: string; message: string }
+  | { kind: "wrong"; input: string; caption: string; message: string; candidates?: string[] }
   | { kind: "timeup"; caption: string }
   | null;
 
-type Outcome = "pending" | "hit" | "miss";
+/** Set once the one-time "first correct answer locks in" hint has been shown. */
+const HINT_KEY = "bk:hint-lockin";
 
 type Load =
   | { status: "loading" }
@@ -37,7 +39,13 @@ function rejectFeedback(res: AnswerResponse, input: string): { outcome: Commenta
   if (res.alreadyUsed) return { outcome: "already-used", message: `You've already tried “${input}”.`, kick: "hop" };
   switch (res.reason) {
     case "ambiguous":
-      return { outcome: "ambiguous", message: `“${input}” could be a few people. Try a fuller name.`, kick: "hop" };
+      return {
+        outcome: "ambiguous",
+        message: res.candidates?.length
+          ? `“${input}” could be a few people. Did you mean…`
+          : `“${input}” could be a few people. Try a fuller name.`,
+        kick: "hop",
+      };
     case "not-in-answer-set":
       return { outcome: "wrong", message: `“${input}” is a real name, but not a right answer here.`, kick: "flag" };
     default:
@@ -65,6 +73,8 @@ export function PlayGame() {
   const [input, setInput] = useState("");
   const [mock, setMock] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [skipArmedAt, setSkipArmedAt] = useState<number | null>(null);
+  const [showHint, setShowHint] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const shakeRef = useRef<HTMLDivElement>(null);
@@ -72,10 +82,39 @@ export function PlayGame() {
   const readoutRef = useRef<HTMLSpanElement>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tries = useRef(0);
+  const attemptsUsed = useRef<number[]>([]);
+  const skipped = useRef<string[]>([]);
+  const selectAfter = useRef(false);
+  const skipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const daily = load.status === "ready" ? load.daily : null;
   const prompt = daily?.prompts[index] ?? null;
   const totalMs = (prompt?.timeLimitSeconds ?? 20) * 1000;
+
+  // --- Finish ---------------------------------------------------------------
+  const finishWith = useCallback(
+    async (daily: DailyResponse) => {
+      setFinishing(true);
+      setLocked(true);
+      setDeadline(null);
+      setWhistle("Full time!");
+      setAnnounce("Full time! Tallying your score.");
+      try {
+        const result = await api.finish({ playId: daily.playId });
+        saveResult(result);
+        clearProgress(daily.date);
+        router.push("/results");
+      } catch {
+        setFinishing(false);
+        setWhistle(null);
+        setLoad({ status: "error", message: "Couldn't submit your match. Check your connection.", retry: true });
+      }
+    },
+    [api, router],
+  );
+  const finish = useCallback(async () => {
+    if (daily) await finishWith(daily);
+  }, [daily, finishWith]);
 
   // --- Load today's daily -------------------------------------------------
   useEffect(() => {
@@ -89,12 +128,20 @@ export function PlayGame() {
           router.replace("/results");
           return;
         }
+        // Resume exactly where this play is (server progress): scored prompts are
+        // never replayed, the running total and markers come back.
         const saved = loadProgress(d.date);
-        const start = saved && saved.playId === d.playId ? Math.min(saved.index, d.prompts.length - 1) : 0;
-        setOutcomes(d.prompts.map((_, i) => (i < start ? "miss" : "pending")));
-        setPoints(d.prompts.map(() => 0));
-        setIndex(start);
+        const r = resumeFrom(d, saved);
+        skipped.current = saved && saved.playId === d.playId ? (saved.skipped ?? []) : [];
+        attemptsUsed.current = r.attempts;
+        setOutcomes(r.outcomes);
+        setPoints(r.points);
+        setMarkers(r.markers);
+        setIndex(r.index);
+        setShowHint(r.index === 0 && r.outcomes.every((o) => o === "pending") && readJson<boolean>(HINT_KEY) !== true);
         setLoad({ status: "ready", daily: d });
+        // Everything already scored or missed (e.g. reloaded after the last kick): finish.
+        if (r.done) void finishWith(d);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -107,34 +154,21 @@ export function PlayGame() {
     return () => {
       cancelled = true;
     };
-  }, [api, router, attempt]);
+  }, [api, router, attempt, finishWith]);
 
   useEffect(
     () => () => {
       if (advanceTimer.current) clearTimeout(advanceTimer.current);
+      if (skipTimer.current) clearTimeout(skipTimer.current);
     },
     [],
   );
 
-  // --- Finish ---------------------------------------------------------------
-  const finish = useCallback(async () => {
-    if (!daily) return;
-    setFinishing(true);
-    setLocked(true);
-    setDeadline(null);
-    setWhistle("Full time!");
-    setAnnounce("Full time! Tallying your score.");
-    try {
-      const result = await api.finish({ playId: daily.playId });
-      saveResult(result);
-      clearProgress(daily.date);
-      router.push("/results");
-    } catch {
-      setFinishing(false);
-      setWhistle(null);
-      setLoad({ status: "error", message: "Couldn't submit your match. Check your connection.", retry: true });
-    }
-  }, [api, daily, router]);
+  const saveLocal = useCallback(
+    (d: DailyResponse, i: number) => saveProgress(d.date, { playId: d.playId, index: i, skipped: skipped.current }),
+    [],
+  );
+
 
   const advance = useCallback(
     (delayMs: number) => {
@@ -147,28 +181,34 @@ export function PlayGame() {
         setFrozenMs(null);
         setFeedback(null);
         setWhistle(null);
+        setSkipArmedAt(null);
+        if (index === 0) {
+          writeJson(HINT_KEY, true);
+          setShowHint(false);
+        }
         if (next >= daily.prompts.length) {
           void finish();
         } else {
           stageRef.current?.reset();
-          saveProgress(daily.date, { playId: daily.playId, index: next });
+          saveLocal(daily, next);
           setIndex(next);
         }
       }, delayMs);
     },
-    [daily, finish, index],
+    [daily, finish, index, saveLocal],
   );
+
 
   // --- Start the server clock for each prompt ------------------------------
   useEffect(() => {
     if (!daily || !prompt) return;
     let cancelled = false;
-    saveProgress(daily.date, { playId: daily.playId, index });
+    saveLocal(daily, index);
     api
       .start({ playId: daily.playId, promptId: prompt.id })
       .then((res) => {
         if (cancelled) return;
-        tries.current = 0;
+        tries.current = attemptsUsed.current[index] ?? 0;
         setFeedback(null);
         setInput("");
         setFrozenMs(null);
@@ -188,7 +228,7 @@ export function PlayGame() {
     return () => {
       cancelled = true;
     };
-  }, [api, daily, prompt, index, router]);
+  }, [api, daily, prompt, index, router, saveLocal]);
 
   const markOutcome = useCallback((i: number, o: Outcome, pts = 0) => {
     setOutcomes((prev) => prev.map((v, j) => (j === i ? o : v)));
@@ -241,13 +281,21 @@ export function PlayGame() {
   }
 
   // --- Answer ---------------------------------------------------------------
-  async function submit(e: FormEvent) {
+  function submit(e: FormEvent) {
     e.preventDefault();
-    const text = input.trim();
+    void shoot(input.trim());
+  }
+
+  async function shoot(text: string) {
     if (!daily || !prompt || locked || pending || !text) return;
     setPending(true);
+    setSkipArmedAt(null);
+    selectAfter.current = false;
     try {
       const res = await api.answer({ playId: daily.playId, promptId: prompt.id, input: text });
+      const next = inputAfterAnswer(res, text);
+      setInput(next.value);
+      selectAfter.current = next.select;
       if (res.correct) {
         const i = index;
         const tier = landingFor(res.points, res.tier, prompt.id).tier;
@@ -277,10 +325,10 @@ export function PlayGame() {
         const caption = commentaryFor(r.outcome, seedFor());
         tries.current += 1;
         setDeadline(performance.now() + res.msRemaining);
-        setFeedback({ kind: "wrong", input: text, caption, message: r.message });
-        setAnnounce(`${r.message} ${caption}`);
+        const candidates = res.reason === "ambiguous" ? res.candidates : undefined;
+        setFeedback({ kind: "wrong", input: text, caption, message: r.message, candidates });
+        setAnnounce(`${r.message}${candidates?.length ? ` ${candidates.join(", ")}?` : ""} ${caption}`);
         shake();
-        setInput("");
         void stageRef.current?.miss(r.kick, `${prompt.id}|${tries.current}`);
       }
     } catch (err) {
@@ -290,18 +338,37 @@ export function PlayGame() {
           : "That shot didn't reach the ref. Check your connection and try again.";
       setFeedback({ kind: "wrong", input: text, caption: "Technical problems in the commentary box…", message });
       setAnnounce(message);
+      selectAfter.current = true;
     } finally {
       setPending(false);
-      requestAnimationFrame(() => inputRef.current?.focus());
+      requestAnimationFrame(() => {
+        const el = inputRef.current;
+        el?.focus();
+        // Keep a rejected guess and select it: fix the typo or just type over it.
+        if (selectAfter.current) el?.select();
+      });
     }
   }
 
+  /** Two-tap skip: "Skip?" arms it, a second tap within 3s skips. */
   function skip() {
-    if (!daily || locked) return;
+    if (!daily || !prompt || locked) return;
+    const tap = skipTap(skipArmedAt, Date.now());
+    if (skipTimer.current) clearTimeout(skipTimer.current);
+    if (tap.action === "arm") {
+      setSkipArmedAt(tap.armedAt);
+      setAnnounce("Tap Skip again to skip this prompt.");
+      skipTimer.current = setTimeout(() => setSkipArmedAt(null), SKIP_CONFIRM_MS);
+      return;
+    }
+    setSkipArmedAt(null);
     setLocked(true);
     setDeadline(null);
     markOutcome(index, "miss");
+    skipped.current = [...skipped.current, prompt.id];
+    saveLocal(daily, index + 1);
     setAnnounce("Skipped.");
+    requestAnimationFrame(() => inputRef.current?.focus());
     advance(0);
   }
 
@@ -388,8 +455,51 @@ export function PlayGame() {
         </div>
 
         <div className="min-h-[5.5rem]">
-          <ResultBanner feedback={feedback} />
+          {showHint && !feedback ? (
+            <div className="bk-hint pointer-events-auto" role="note">
+              <span aria-hidden="true">💡</span>
+              <p>
+                <strong>Your first right answer locks in.</strong> Common answers score 10, rare ones up to 100,
+                so go for a rare one first!
+              </p>
+              <button
+                type="button"
+                className="bk-hint-close"
+                aria-label="Dismiss tip"
+                onClick={() => {
+                  writeJson(HINT_KEY, true);
+                  setShowHint(false);
+                  inputRef.current?.focus();
+                }}
+              >
+                ✕
+              </button>
+            </div>
+          ) : (
+            <ResultBanner feedback={feedback} />
+          )}
         </div>
+
+        {feedback?.kind === "wrong" && feedback.candidates?.length && !locked ? (
+          <div className="pointer-events-auto flex flex-wrap items-center gap-2" role="group" aria-label="Did you mean">
+            <span className="bk-chip text-sm">Did you mean</span>
+            {feedback.candidates.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className="bk-filter bk-candidate"
+                data-tier="all"
+                disabled={pending}
+                onClick={() => {
+                  setInput(c);
+                  void shoot(c);
+                }}
+              >
+                {c}?
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         <form onSubmit={submit} className="pointer-events-auto flex flex-col gap-2" noValidate>
           <label htmlFor="answer" className="bk-sr-only">
@@ -424,8 +534,15 @@ export function PlayGame() {
             >
               {pending ? "Checking…" : "Shoot!"} <span aria-hidden="true">⚽</span>
             </button>
-            <button type="button" className="bk-btn bk-btn-ghost" onClick={skip} disabled={locked || finishing}>
-              Skip
+            <button
+              type="button"
+              className="bk-btn bk-skip"
+              data-armed={skipArmedAt !== null || undefined}
+              onClick={skip}
+              disabled={locked || finishing}
+              aria-label={skipArmedAt !== null ? "Tap again to skip this prompt" : "Skip this prompt"}
+            >
+              {skipArmedAt !== null ? "Tap again to skip" : "Skip?"}
             </button>
           </div>
           {mock ? (

@@ -4,11 +4,12 @@ import Link from "next/link";
 import { startTransition, useEffect, useState } from "react";
 import type { DailyResultsResponse, IsoDate, PlayResult } from "@/lib/types";
 import { getGameApi } from "@/lib/client/api";
-import { createRevealCache } from "@/lib/client/reveal";
+import { createRevealCache, shareLabel } from "@/lib/client/reveal";
 import { todayUtc } from "@/lib/client/date";
 import { landingFor } from "@/lib/client/pitch";
 import { loadResult, saveResult } from "@/lib/client/storage";
 import { MatchReport } from "./results/MatchReport";
+import { KitOffer } from "./results/KitOffer";
 import { RevealPanel } from "./results/RevealPanel";
 import { ShotMap } from "./results/ShotMap";
 import { ShareButton } from "./ShareButton";
@@ -74,7 +75,7 @@ export function ResultsView() {
     );
   }
 
-  const { result } = state;
+  const { result, stats } = state;
   const rows = [...result.results].sort((a, b) => a.position - b.position);
 
   return (
@@ -84,6 +85,7 @@ export function ResultsView() {
       <div className="flex justify-center">
         <DevReplayButton />
       </div>
+      <KitOffer />
 
       {!result.final ? (
         <p className="bk-card p-4 text-sm leading-snug">
@@ -121,9 +123,16 @@ export function ResultsView() {
                     <span className="bk-num w-10 text-right text-xl">{r.points}</span>
                   </div>
                 </div>
-                {r.correct && r.share !== null ? (
+                {r.correct ? (
                   <p className="mt-1 text-xs" style={{ color: "var(--ink-soft)" }}>
-                    {formatShare(r.share)} of players said this · kick travelled {distance}m
+                    {(() => {
+                      // Real % only once the prompt has enough real answers; before that the
+                      // share is mostly the popularity estimate, so don't present it as players.
+                      const total = stats?.find((p) => p.promptId === r.promptId)?.totalAnswers;
+                      const label = shareLabel(r.share, total);
+                      return label ? `${label} said this` : "Early estimate (not enough players yet)";
+                    })()}{" "}
+                    · kick travelled {distance}m
                   </p>
                 ) : null}
                 <RevealPanel date={result.date} row={r} cache={revealCache} />
@@ -143,9 +152,4 @@ export function ResultsView() {
       </p>
     </div>
   );
-}
-
-function formatShare(share: number): string {
-  const pct = share * 100;
-  return pct < 1 ? "<1%" : `${Math.round(pct)}%`;
 }

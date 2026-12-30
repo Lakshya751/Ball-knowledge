@@ -49,6 +49,8 @@ export interface LocalProgress {
   playId: string;
   /** Index (0-based) of the prompt the player is on. */
   index: number;
+  /** Prompts skipped on this device (skips never reach the server). */
+  skipped?: string[];
 }
 
 export const saveProgress = (date: IsoDate, p: LocalProgress) => writeJson(progressKey(date), p);

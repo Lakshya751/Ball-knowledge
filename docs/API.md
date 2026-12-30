@@ -44,6 +44,22 @@ Response `200` — `DailyResponse`
   ]
 }
 ```
+`progress` (additive, optional) gives this play's state per prompt so a reloaded client resumes
+exactly (`PromptProgress` in `lib/types.ts`):
+```json
+"progress": [
+  { "promptId": "…", "position": 1, "status": "scored", "points": 40, "tier": "header",
+    "canonicalName": "Brazil", "msRemaining": null, "attempts": 2 },
+  { "promptId": "…", "position": 2, "status": "active", "points": 0, "tier": null,
+    "canonicalName": null, "msRemaining": 12450, "attempts": 1 },
+  { "promptId": "…", "position": 3, "status": "unstarted", "points": 0, "tier": null,
+    "canonicalName": null, "msRemaining": null, "attempts": 0 }
+]
+```
+`status`: `unstarted` (clock never started), `active` (clock running), `scored` (a correct answer is
+locked in: never replay it), `missed` (clock ran out or the attempt cap was hit). `points`/`tier` are
+the provisional values stored with the correct answer.
+
 Errors: `404 no_daily` if nothing is scheduled for today.
 
 ## `POST /api/start`
@@ -77,6 +93,14 @@ Response `200` — `AnswerResponse`
   - `"unrecognized"`: nothing we know.
 
   `reason` is absent on correct, `alreadyUsed` and `timedOut` responses.
+- With `reason: "ambiguous"`, the response may include `candidates` (additive, optional): up to 4
+  canonical names the input could mean, most popular first. They are included only when every
+  candidate is in this prompt's answer set (so nothing outside it leaks). Submitting one is an
+  ordinary guess under the same rules (timer, attempt cap, first correct answer locks the prompt).
+  ```json
+  { "correct": false, "points": 0, "tier": null, "msRemaining": 15200, "reason": "ambiguous",
+    "candidates": ["Cristiano Ronaldo", "Ronaldo Nazário"] }
+  ```
 
 `points` and `tier` are **provisional**: they are recomputed at the end of the day.
 Every submission, including wrong ones, is stored (wrong ones feed the alias review loop).
