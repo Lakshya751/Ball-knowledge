@@ -1,0 +1,4 @@
+{
+  "_comment": "Wikidata QID -> canonicalName override, for labels that are confusing on their own. The Wikidata label is kept as an alias.",
+  "Q529207": "Ronaldo Nazário"
+}

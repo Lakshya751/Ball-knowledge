@@ -1,0 +1,7 @@
+{
+  "_comment": "Wikidata QID -> entity id. Pins ids that were published before the ETL existed (data/seed v0) so prompt answers keep resolving. Add a row here if the automatic id would otherwise change.",
+  "Q483145": "player:luis-figo",
+  "Q529207": "player:ronaldo-nazario",
+  "Q188720": "player:michael-laudrup",
+  "Q222789": "player:luis-enrique"
+}

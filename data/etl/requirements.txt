@@ -1,0 +1,3 @@
+# The ETL itself uses only the Python standard library (urllib, json, unicodedata).
+# Python >= 3.9. Tests: pytest (CI installs it separately; listed here for local use).
+pytest>=7

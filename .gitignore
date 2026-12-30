@@ -30,3 +30,4 @@ data/raw/
 
 # Agent worktrees
 .claude/
+.pytest_cache/
