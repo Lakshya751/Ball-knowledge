@@ -1,0 +1,16 @@
+[
+  {
+    "id": "barcelona-and-real-madrid",
+    "text": "Name a player who played for both Barcelona and Real Madrid",
+    "category": "club-overlap",
+    "difficulty": 2,
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "world-cup-winners",
+    "text": "Name a country that has won the men's World Cup",
+    "category": "world-cup",
+    "difficulty": 1,
+    "createdAt": "2026-12-30T00:00:00Z"
+  }
+]

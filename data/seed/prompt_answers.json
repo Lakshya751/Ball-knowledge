@@ -1,0 +1,15 @@
+[
+  { "promptId": "barcelona-and-real-madrid", "entityId": "player:luis-figo", "priorWeight": 1 },
+  { "promptId": "barcelona-and-real-madrid", "entityId": "player:ronaldo-nazario", "priorWeight": 1 },
+  { "promptId": "barcelona-and-real-madrid", "entityId": "player:michael-laudrup", "priorWeight": 1 },
+  { "promptId": "barcelona-and-real-madrid", "entityId": "player:luis-enrique", "priorWeight": 1 },
+  { "promptId": "barcelona-and-real-madrid", "entityId": "player:gheorghe-hagi", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:brazil", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:germany", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:italy", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:argentina", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:france", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:uruguay", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:england", "priorWeight": 1 },
+  { "promptId": "world-cup-winners", "entityId": "country:spain", "priorWeight": 1 }
+]

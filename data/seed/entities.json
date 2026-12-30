@@ -1,0 +1,15 @@
+[
+  { "id": "player:luis-figo", "kind": "player", "canonicalName": "Luís Figo", "wikidataId": null, "popularity": 3200 },
+  { "id": "player:ronaldo-nazario", "kind": "player", "canonicalName": "Ronaldo Nazário", "wikidataId": null, "popularity": 9100 },
+  { "id": "player:michael-laudrup", "kind": "player", "canonicalName": "Michael Laudrup", "wikidataId": null, "popularity": 1400 },
+  { "id": "player:luis-enrique", "kind": "player", "canonicalName": "Luis Enrique", "wikidataId": null, "popularity": 2100 },
+  { "id": "player:gheorghe-hagi", "kind": "player", "canonicalName": "Gheorghe Hagi", "wikidataId": null, "popularity": 1300 },
+  { "id": "country:brazil", "kind": "country", "canonicalName": "Brazil", "wikidataId": "Q155", "popularity": 8000 },
+  { "id": "country:germany", "kind": "country", "canonicalName": "Germany", "wikidataId": "Q183", "popularity": 6500 },
+  { "id": "country:italy", "kind": "country", "canonicalName": "Italy", "wikidataId": "Q38", "popularity": 5200 },
+  { "id": "country:argentina", "kind": "country", "canonicalName": "Argentina", "wikidataId": "Q414", "popularity": 7800 },
+  { "id": "country:france", "kind": "country", "canonicalName": "France", "wikidataId": "Q142", "popularity": 6000 },
+  { "id": "country:uruguay", "kind": "country", "canonicalName": "Uruguay", "wikidataId": "Q77", "popularity": 900 },
+  { "id": "country:england", "kind": "country", "canonicalName": "England", "wikidataId": "Q21", "popularity": 4000 },
+  { "id": "country:spain", "kind": "country", "canonicalName": "Spain", "wikidataId": "Q29", "popularity": 4500 }
+]

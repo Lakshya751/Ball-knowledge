@@ -1,0 +1,239 @@
+/**
+ * Shared contracts for Ball Knowledge.
+ *
+ * OWNER: Architect. Other agents must not change existing types; propose
+ * changes in your PR description (small additive optional fields are OK if
+ * noted). See docs/OWNERSHIP.md and docs/API.md.
+ */
+
+// ---------------------------------------------------------------------------
+// Constants
+// ---------------------------------------------------------------------------
+
+/** Prompts per daily. */
+export const PROMPTS_PER_DAY = 7;
+
+/** Seconds a player has to answer each prompt (server-enforced). */
+export const PROMPT_TIME_LIMIT_SECONDS = 20;
+
+/** Grace window (ms) added server-side for network latency. */
+export const TIMER_GRACE_MS = 1500;
+
+/** Below this many answers for a prompt, blend real counts with the popularity prior. */
+export const PRIOR_BLEND_THRESHOLD = 200;
+
+/** ISO date string "YYYY-MM-DD" (UTC). */
+export type IsoDate = string;
+
+// ---------------------------------------------------------------------------
+// Domain entities (server-side; mirror supabase/migrations/0001_init.sql)
+// ---------------------------------------------------------------------------
+
+export type EntityKind = "player" | "club" | "country" | "competition" | "manager";
+
+export interface Entity {
+  /** Stable slug id, e.g. "player:lionel-messi". */
+  id: string;
+  kind: EntityKind;
+  canonicalName: string;
+  /** Output of normalize(canonicalName). */
+  normalizedName: string;
+  wikidataId: string | null;
+  /** Non-negative popularity score (e.g. Wikipedia page views). Higher = more famous. */
+  popularity: number;
+}
+
+export interface Alias {
+  entityId: string;
+  alias: string;
+  /** Output of normalize(alias). */
+  normalizedAlias: string;
+}
+
+export interface Prompt {
+  id: string;
+  text: string;
+  /** Free-form category, e.g. "club-overlap", "world-cup", "position". */
+  category: string;
+  /** 1 (easy) .. 5 (hard). */
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  createdAt: string;
+}
+
+/** One valid answer for a prompt (the frozen answer set). SERVER ONLY. */
+export interface PromptAnswer {
+  promptId: string;
+  entityId: string;
+  /** Relative weight for the popularity prior (cold start). */
+  priorWeight: number;
+}
+
+export interface ScheduleEntry {
+  date: IsoDate;
+  /** 1..7 */
+  position: number;
+  promptId: string;
+}
+
+export interface Play {
+  id: string;
+  deviceId: string;
+  date: IsoDate;
+  startedAt: string;
+  finishedAt: string | null;
+  totalScore: number | null;
+}
+
+export interface Submission {
+  playId: string;
+  promptId: string;
+  rawInput: string;
+  entityId: string | null;
+  isCorrect: boolean;
+  points: number;
+  tier: Tier | null;
+  msElapsed: number;
+  createdAt: string;
+}
+
+export interface AnswerCount {
+  promptId: string;
+  entityId: string;
+  count: number;
+}
+
+// ---------------------------------------------------------------------------
+// Scoring
+// ---------------------------------------------------------------------------
+
+/** Rarity tiers, most common -> rarest. */
+export type Tier = "tap-in" | "worldie" | "hidden-gem" | "ball-knowledge";
+
+export const TIERS: readonly Tier[] = ["tap-in", "worldie", "hidden-gem", "ball-knowledge"];
+
+export const TIER_LABELS: Record<Tier, string> = {
+  "tap-in": "Tap-in",
+  worldie: "Worldie",
+  "hidden-gem": "Hidden Gem",
+  "ball-knowledge": "Ball Knowledge",
+};
+
+// ---------------------------------------------------------------------------
+// Client-facing API contracts (see docs/API.md). NEVER include answer sets.
+// ---------------------------------------------------------------------------
+
+/** What the client sees for a prompt. Contains no answers. */
+export interface DailyPrompt {
+  id: string;
+  text: string;
+  /** 1..7 */
+  position: number;
+  timeLimitSeconds: number;
+}
+
+/** GET /api/daily */
+export interface DailyResponse {
+  date: IsoDate;
+  playId: string;
+  prompts: DailyPrompt[];
+  /** True if this device already finished today's daily. */
+  finished: boolean;
+}
+
+/** POST /api/start request body: starts the server-side clock for one prompt. */
+export interface StartPromptRequest {
+  playId: string;
+  promptId: string;
+}
+
+/** POST /api/start response body (idempotent: repeated calls return the original start). */
+export interface StartPromptResponse {
+  promptId: string;
+  startedAt: string;
+  msRemaining: number;
+}
+
+/** POST /api/answer request body */
+export interface AnswerRequest {
+  playId: string;
+  promptId: string;
+  input: string;
+}
+
+/** POST /api/answer response body */
+export interface AnswerResponse {
+  correct: boolean;
+  /** Canonical name of the matched entity (only when correct). */
+  canonicalName?: string;
+  /** True if the player already scored this prompt (or repeated an answer). */
+  alreadyUsed?: boolean;
+  /** Provisional points (final points are recomputed end of day). 0 when incorrect. */
+  points: number;
+  tier: Tier | null;
+  /** Milliseconds remaining on the server-side clock for this prompt. */
+  msRemaining: number;
+  /** True if the server clock for this prompt has run out (answer not accepted). */
+  timedOut?: boolean;
+}
+
+/** One prompt's outcome inside a PlayResult. */
+export interface PromptResult {
+  promptId: string;
+  position: number;
+  text: string;
+  correct: boolean;
+  canonicalName: string | null;
+  points: number;
+  tier: Tier | null;
+  /** Share (0..1) of players who gave the same answer. Null if incorrect. */
+  share: number | null;
+}
+
+/** POST /api/finish response, and per-play part of GET /api/results/:date */
+export interface PlayResult {
+  playId: string;
+  date: IsoDate;
+  totalScore: number;
+  results: PromptResult[];
+  /** True once the end-of-day recompute has run; false = provisional. */
+  final: boolean;
+}
+
+/** POST /api/finish request body */
+export interface FinishRequest {
+  playId: string;
+}
+
+/** Popular answers for a prompt, revealed on results pages. */
+export interface PromptAnswerStat {
+  canonicalName: string;
+  share: number;
+  tier: Tier;
+}
+
+/** GET /api/results/:date response */
+export interface DailyResultsResponse {
+  date: IsoDate;
+  final: boolean;
+  /** This device's play for the date, if any. */
+  play: PlayResult | null;
+  prompts: Array<{
+    promptId: string;
+    position: number;
+    text: string;
+    totalAnswers: number;
+    topAnswers: PromptAnswerStat[];
+  }>;
+}
+
+/** Standard error body for all API routes. */
+export interface ApiError {
+  error: string;
+  code:
+    | "bad_request"
+    | "not_found"
+    | "already_finished"
+    | "timed_out"
+    | "no_daily"
+    | "internal";
+}

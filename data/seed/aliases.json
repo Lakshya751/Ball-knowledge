@@ -1,0 +1,14 @@
+[
+  { "entityId": "player:luis-figo", "alias": "Figo" },
+  { "entityId": "player:ronaldo-nazario", "alias": "Ronaldo" },
+  { "entityId": "player:ronaldo-nazario", "alias": "R9" },
+  { "entityId": "player:ronaldo-nazario", "alias": "Ronaldo Luís Nazário de Lima" },
+  { "entityId": "player:michael-laudrup", "alias": "Laudrup" },
+  { "entityId": "player:luis-enrique", "alias": "Luis Enrique Martínez" },
+  { "entityId": "player:gheorghe-hagi", "alias": "Hagi" },
+  { "entityId": "country:brazil", "alias": "Brasil" },
+  { "entityId": "country:germany", "alias": "West Germany" },
+  { "entityId": "country:germany", "alias": "Deutschland" },
+  { "entityId": "country:italy", "alias": "Italia" },
+  { "entityId": "country:spain", "alias": "España" }
+]
