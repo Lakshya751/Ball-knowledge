@@ -124,9 +124,10 @@ MAX_ALIAS_LEN = 50
 # Surname-only alias is added when the surname is unique among people in the dataset,
 # or the most popular holder is at least this many times as popular as the runner-up.
 SURNAME_DOMINANCE = 4.0
-# Popularity = 10000 * (min(sitelinks, CAP) / CAP) ** EXPONENT  (0..10,000 scale shared with
-# hand-curated rows in data/prompts/entities_extra.json).
-POPULARITY_SITELINKS_CAP = 250
-POPULARITY_EXPONENT = 1.5
 # Ambiguity report: only list aliases whose most popular target has at least this popularity.
 AMBIGUITY_REPORT_MIN_POPULARITY = 0
+
+# Popularity (formula in popularity.py and the README): enwiki pageviews over the last 12 months
+# are fetched for the PAGEVIEWS_TOP_N entities with the most sitelinks, plus every entity used in
+# a prompt answer set. The rest get a sitelinks-based estimate.
+PAGEVIEWS_TOP_N = 2000

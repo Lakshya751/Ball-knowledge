@@ -12,8 +12,8 @@ python3 data/etl/build_seed.py --refresh   # ignore the cache, download everythi
 python3 -m pytest data/etl                 # unit tests (pip install -r data/etl/requirements.txt)
 ```
 
-A cold run sends about 450 SPARQL requests and takes about 15 minutes. Every response is cached in
-`data/raw/wikidata/` (gitignored), so later runs work offline and take seconds.
+A cold run sends about 450 SPARQL requests and about 8000 pageview requests (about 17 minutes at 8 requests/s), and takes about 50 minutes. Every response is cached in
+`data/raw/wikidata/` and `data/raw/pageviews/` (both gitignored), so later runs work offline and take seconds.
 
 Handy for checking answer sets (this was the M1 "played for A & B" check):
 
@@ -32,10 +32,46 @@ python3 data/etl/query.py both club:liverpool-fc --role manager
 | Competitions | The curated QID list `config.COMPETITIONS`: World Cup, Euros, Copa América, UCL, the top leagues, the main cups and so on. |
 | Players | Anyone who was a member (`P54`) of an in-scope club or national team. They need at least 15 sitelinks, or at least 9 if they played for a "core" club (top-five league since 1988, or a UCL/European Cup club). |
 | Managers | Head coaches (`P286` on the team, or `P6087` on the person, excluding assistant and youth roles) of in-scope teams with at least 5 sitelinks. A person who both played and managed is kind `manager` only when their in-scope coaching years outnumber their playing years (so Zidane is a player and Ferguson is a manager). |
-| Popularity | Based on the Wikidata **sitelink count**, a proxy for fame that feeds the rarity prior, mapped onto the seed's **0–10,000** scale: `10000 * (min(sitelinks, 250) / 250) ** 1.5`. So 250 or more sitelinks (Messi, Ronaldo) is 10000, 112 (the Brazil national team) is about 3000, 50 is about 900 and 9 is about 70. The convex curve separates household names from cult answers more than raw sitelinks do. Hand-curated rows in `data/prompts/entities_extra.json` use the same 0–10,000 range. For entities the ETL produces, ETL values replace the hand estimates. |
+| Popularity | English Wikipedia **pageviews** over the last 12 complete months, blended with the Wikidata **sitelink count** onto the seed's 0–10,000 scale. See [Popularity](#popularity) below. |
 
 All thresholds live in [`config.py`](config.py). The P54 download uses a fixed floor
 (`STINT_FETCH_MIN_SITELINKS`), so tuning the player thresholds doesn't invalidate the cache.
+
+### Popularity
+
+The rarity prior is driven by `popularity` on a **0–10,000** scale. The scale is shared with the
+hand estimates in `data/prompts/entities_extra.json`. For entities the ETL produces, the ETL value
+replaces the hand estimate.
+
+```
+views      = enwiki pageviews, agent=user, all-access, summed over the last 12 complete months
+x_pv       = clamp01((log10(views + 1) - 2.0) / (7.3 - 2.0))     # 100/yr -> 0, ~20M/yr -> 1
+x_sl       = clamp01(ln(max(sitelinks, 1)) / ln(250))             # 250+ sitelinks -> 1
+x          = 0.75 * x_pv + 0.25 * x_sl
+popularity = round(10000 * x ** 3)
+```
+
+- **Which entities get pageviews:** the `PAGEVIEWS_TOP_N` (8000) entities with the most
+  sitelinks, plus every entity in a prompt answer set (`data/seed/prompt_answers.json`). The enwiki
+  title comes from the Wikidata sitelink. Countries use the **national team's** article
+  (`Brazil national football team`), not the country's.
+- **Fallback:** entities without pageviews (outside the top N, or with no enwiki article) get an
+  estimated `x_pv` from a per-kind least-squares fit, `x_pv ≈ a + b·x_sl`, over the entities that
+  have both signals. The fit coefficients are recorded in `out/build_summary.json`.
+- **Rough values:** Messi-level (250 sitelinks, 15M views) is about 9500. The Brazil national team
+  (112 sitelinks, 3M views) is about 6100. A cult player (15 sitelinks, 30k views) is about 1100, and
+  an obscure one (9 sitelinks, 5k views) is about 400.
+- **Why logs plus a cube:** logs stop a single viral month from dominating, and the cube restores
+  separation between household names and cult answers. This is still much flatter than raw
+  pageviews (Messi vs. a cult player is about 9×, against about 500× in raw views). If the prior
+  should track the answer share more closely, the matcher can sharpen it (for example
+  `popularity ** k`).
+- **Requests:** about 8000 calls to the Wikimedia Pageviews REST API (CC0 data), with a generic
+  User-Agent, at most 8 requests/s over 3 threads (the API allows 100/s), retries with backoff,
+  a circuit breaker that stops early (falling back to sitelinks) if the API keeps refusing, and
+  a cache in `data/raw/pageviews/` keyed by the 12-month window, so a re-run resumes. Pass `--no-pageviews` to use
+  sitelinks only, or `--pageviews-month YYYY-MM` to pin the window so offline rebuilds are
+  reproducible.
 
 ### Ids
 
@@ -106,20 +142,20 @@ Because of the union, an alias the ETL emitted once stays until someone removes 
 
 ## Sources and licenses
 
-- **Wikidata** (query.wikidata.org SPARQL): CC0. This is the only source fetched. Requests use a
-  generic User-Agent (`BallKnowledgeETL/0.1`), are batched, retry with exponential backoff
-  (honouring `Retry-After`), pause between calls and are cached.
+- **Wikidata** (query.wikidata.org SPARQL): CC0. Requests use a generic User-Agent
+  (`BallKnowledgeETL/0.1`), are batched, retry with exponential backoff (honouring
+  `Retry-After`), pause between calls and are cached.
+- **Wikimedia Pageviews REST API** (wikimedia.org/api/rest_v1): the pageview data is CC0. It is
+  used only for the popularity number. The same User-Agent, rate limits and caching apply.
 - Considered but not used yet:
   - **openfootball** (public domain, CC0-style) for match results and winners.
   - **dcaribou/transfermarkt-datasets** for appearances. The code is MIT-licensed, but the data
     comes from scraping Transfermarkt, whose terms forbid commercial reuse. Treat it as unclear
     and don't ship it without review. We do **not** scrape Transfermarkt.
-  - Wikipedia pageviews (Wikimedia REST API, CC0 data) as a sharper popularity signal for the
-    top N entities.
 
 ## Files
 
-`build_seed.py` (entry point) · `fetch.py` (SPARQL queries) · `wikidata.py` (HTTP client and
+`build_seed.py` (entry point) · `fetch.py` (SPARQL queries) · `pageviews.py` + `popularity.py` (popularity) · `wikidata.py` (HTTP client and
 cache) · `aliases.py` (alias rules, pure functions) · `merge.py` (ids and union) · `textnorm.py`
 (normalize/slugify) · `config.py` (scope and thresholds) · `query.py` (ad-hoc queries) ·
 `curated/` (hand-maintained pins, nicknames, blocklist) · `test_*.py` (pytest).

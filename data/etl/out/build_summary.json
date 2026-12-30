@@ -1,0 +1,16 @@
+{
+ "entities": 40729,
+ "aliases": 46022,
+ "byKind": {
+  "club": 1256,
+  "competition": 53,
+  "country": 296,
+  "manager": 1920,
+  "player": 37204
+ },
+ "entitiesBytes": 4978643,
+ "aliasesBytes": 2952596,
+ "ambiguousAliases": 780,
+ "stints": 201085,
+ "sparqlRequests": 388
+}

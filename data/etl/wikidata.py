@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Dict, Iterable, Iterator, List, Optional, Sequence
 
 ENDPOINT = "https://query.wikidata.org/sparql"
-USER_AGENT = "BallKnowledgeETL/0.1 (football trivia seed builder; python-urllib)"
+USER_AGENT = "BallKnowledgeETL/0.1"
 ENTITY_PREFIX = "http://www.wikidata.org/entity/"
 
 Row = Dict[str, str]

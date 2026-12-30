@@ -11,6 +11,7 @@ See data/etl/README.md for the pipeline, the merge rule and the output files.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
 from collections import defaultdict
@@ -28,6 +29,8 @@ from aliases import (  # noqa: E402
 )
 from merge import Candidate, assign_ids, merge_aliases, merge_entities  # noqa: E402
 from textnorm import is_latin_text, normalize  # noqa: E402
+import pageviews  # noqa: E402
+import popularity as pop  # noqa: E402
 from wikidata import Sparql  # noqa: E402
 
 REPO = ETL_DIR.parent.parent
@@ -53,14 +56,28 @@ def write_rows(path: Path, rows: List[dict]) -> int:
     return len(text.encode("utf-8"))
 
 
-def popularity_score(sitelinks: float) -> int:
-    """Map a sitelink count onto the seed's 0-10,000 popularity scale.
+def score_popularity(
+    cands: List[Candidate], pv_qid: Dict[str, str], views: Dict[str, int]
+) -> Tuple[Dict[str, int], Dict[str, list]]:
+    """QID -> 0..10,000 popularity, blending pageviews (where known) with sitelinks.
 
-    Convex (power 1.5) so the prior separates household names from cult answers more than raw
-    sitelinks do: 250+ sitelinks -> 10000, 112 -> 3000, 50 -> 894, 20 -> 226, 9 -> 68.
+    The sitelinks -> pageviews fallback fit is done per kind (global fit if a kind has too few
+    samples). Returns the scores and the fits used.
     """
-    s = min(max(float(sitelinks), 0.0), config.POPULARITY_SITELINKS_CAP)
-    return int(round(10000 * (s / config.POPULARITY_SITELINKS_CAP) ** config.POPULARITY_EXPONENT))
+    by_kind: Dict[str, List[Tuple[float, float]]] = defaultdict(list)
+    all_pairs: List[Tuple[float, float]] = []
+    for c in cands:
+        v = views.get(pv_qid.get(c.qid, c.qid))
+        if v is not None:
+            by_kind[c.kind].append((v, c.popularity))
+            all_pairs.append((v, c.popularity))
+    global_fit = pop.fit_pv_from_sitelinks(all_pairs)
+    fits = {k: pop.fit_pv_from_sitelinks(p) if len(p) >= 50 else global_fit for k, p in by_kind.items()}
+    out: Dict[str, int] = {}
+    for c in cands:
+        v = views.get(pv_qid.get(c.qid, c.qid))
+        out[c.qid] = pop.popularity(c.popularity, v, fits.get(c.kind, global_fit))
+    return out, {k: [round(a, 4), round(b, 4)] for k, (a, b) in fits.items()}
 
 
 def covered_years(stints: Iterable[fetch.Stint]) -> int:
@@ -310,10 +327,28 @@ def build(args: argparse.Namespace) -> None:
         for a in pick_aliases(pri, max(limit, n_cur)):
             etl_alias_rows.append((c.id, a))  # type: ignore[arg-type]
 
+    # -------- popularity: enwiki pageviews (top N + prompt answers) blended with sitelinks --------
+    log("popularity ...")
+    # countries: the national team's article, not the country's
+    pv_qid = {key: r["team"] for key, r in best_team.items()}
+    views: Dict[str, int] = {}
+    if not args.no_pageviews:
+        answer_ids = {a["entityId"] for a in read_json(seed_dir / "prompt_answers.json", [])}
+        ranked = sorted(cands, key=lambda c: (-c.popularity, c.qid))
+        chosen = {c.qid for c in ranked[: config.PAGEVIEWS_TOP_N]} | {c.qid for c in cands if c.id in answer_ids}
+        targets = sorted({pv_qid.get(q, q) for q in chosen if q.startswith("Q")})
+        titles = pageviews.fetch_enwiki_titles(sq, targets)
+        start, end = pageviews.last_12_months(args.pageviews_month)
+        pv = pageviews.Pageviews(REPO / "data" / "raw" / "pageviews", start, end, offline=args.offline)
+        views = pv.annual_views(titles)
+        log("  pageviews %s..%s for %d of %d entities (%d requests)"
+            % (start[:6], end[:6], len(views), len(cands), pv.requests_made))
+    scores, fits = score_popularity(cands, pv_qid, views)
+
     # -------- merge + write --------
     etl_entities = [
         {"id": c.id, "kind": c.kind, "canonicalName": c.name, "wikidataId": c.qid
-         if c.qid.startswith("Q") else None, "popularity": popularity_score(c.popularity)}
+         if c.qid.startswith("Q") else None, "popularity": scores[c.qid]}
         for c in cands
     ]
     # A pre-existing (hand-curated) display name that the ETL replaces stays as an alias.
@@ -365,6 +400,7 @@ def build(args: argparse.Namespace) -> None:
         "entities": len(entities), "aliases": len(alias_rows), "byKind": dict(sorted(counts.items())),
         "entitiesBytes": size_e, "aliasesBytes": size_a, "ambiguousAliases": len(report),
         "stints": len(stint_rows), "sparqlRequests": sq.requests_made,
+        "withPageviews": len(views), "pageviewFallbackFits": fits,
     }
     (out_dir / "build_summary.json").write_text(json.dumps(summary, indent=1) + "\n", "utf-8")
     log(json.dumps(summary, indent=1))
@@ -376,6 +412,11 @@ def main(argv: Optional[List[str]] = None) -> None:
     ap.add_argument("--offline", action="store_true", help="use only the download cache")
     ap.add_argument("--no-merge", action="store_true",
                     help="do not union with the current entities.json/aliases.json (pinned ids still apply)")
+    ap.add_argument("--no-pageviews", action="store_true",
+                    help="skip Wikipedia pageviews; popularity from sitelinks only")
+    ap.add_argument("--pageviews-month", type=lambda s: dt.date.fromisoformat(s + "-01"),
+                    default=dt.date.today(), metavar="YYYY-MM",
+                    help="pageviews cover the 12 months before this month (default: current month)")
     ap.add_argument("--seed-dir", default=str(REPO / "data" / "seed"))
     ap.add_argument("--out-dir", default=str(ETL_DIR / "out"))
     build(ap.parse_args(argv))

@@ -102,10 +102,3 @@ def test_covered_years_counts_overlaps_once():
     assert covered_years(s) == 7 + 2
 
 
-def test_popularity_score_scale():
-    from build_seed import popularity_score
-    assert popularity_score(0) == 0
-    assert popularity_score(250) == 10000
-    assert popularity_score(400) == 10000  # capped
-    assert popularity_score(112) == 2999
-    assert popularity_score(9) < popularity_score(10) < popularity_score(50)
