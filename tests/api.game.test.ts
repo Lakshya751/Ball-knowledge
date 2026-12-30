@@ -135,14 +135,21 @@ describe("submitAnswer", () => {
     expect(ok).toMatchObject({ correct: true, canonicalName: "Diego Costa" });
   });
 
-  it("reports ambiguity without revealing candidates", async () => {
+  it("reports ambiguity with in-set candidates only", async () => {
     // Put a second "Laudrup" into the answer set.
     const seed = fixtureSeed();
     seed.promptAnswers.push({ promptId: "barca-real", entityId: "player:brian-laudrup" });
     const r2 = new MemoryRepository(seed, { scheduleFallback: false });
     const { playId } = await getDaily(r2, DEV, T0);
     const r = await submitAnswer(r2, DEV, { playId, promptId: "barca-real", input: "Laudrup" }, T0);
-    expect(r).toEqual({ correct: false, points: 0, tier: null, msRemaining: 20000, reason: "ambiguous" });
+    expect(r).toEqual({
+      correct: false,
+      points: 0,
+      tier: null,
+      msRemaining: 20000,
+      reason: "ambiguous",
+      candidates: ["Michael Laudrup", "Brian Laudrup"],
+    });
     const ok = await submitAnswer(r2, DEV, { playId, promptId: "barca-real", input: "Michael Laudrup" }, at(500));
     expect(ok.correct).toBe(true);
   });
