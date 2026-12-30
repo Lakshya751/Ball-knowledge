@@ -1,16 +1,39 @@
 {
- "entities": 40729,
- "aliases": 46022,
+ "entities": 40887,
+ "aliases": 46351,
  "byKind": {
-  "club": 1256,
+  "club": 1262,
   "competition": 53,
-  "country": 296,
-  "manager": 1920,
-  "player": 37204
+  "country": 297,
+  "manager": 1938,
+  "player": 37337
  },
- "entitiesBytes": 4978643,
- "aliasesBytes": 2952596,
- "ambiguousAliases": 780,
+ "entitiesBytes": 5013738,
+ "aliasesBytes": 2968621,
+ "ambiguousAliases": 845,
  "stints": 201085,
- "sparqlRequests": 388
+ "sparqlRequests": 3,
+ "withPageviews": 355,
+ "pageviewFallbackFits": {
+  "competition": [
+   -0.3224,
+   1.2887
+  ],
+  "country": [
+   -0.3224,
+   1.2887
+  ],
+  "club": [
+   -0.1379,
+   1.0696
+  ],
+  "manager": [
+   -0.3224,
+   1.2887
+  ],
+  "player": [
+   -0.2797,
+   1.2054
+  ]
+ }
 }
