@@ -124,6 +124,18 @@ play; otherwise it is `[]`. It lists at most 10 answers that were actually given
 valid answers). `final` is true once the UTC day is over. Errors: `400 bad_request` (bad date, or a
 date in the future), `404 no_daily`.
 
+## `GET /api/reveal/:date/:promptId`
+
+Every accepted answer for one prompt of `date`, with its tier, points, share and
+real-player count (`RevealResponse` in `lib/types.ts`), sorted rarest first.
+
+- **Only after the play is over.** Served if this device has finished its play for
+  `date`, or if `date` is before today (UTC). Otherwise `403 not_revealed`.
+  Answer sets must never reach a client that can still play that prompt.
+- `404 not_found` if `promptId` isn't scheduled on `date`. `400 bad_request` for a malformed or future date.
+- `yourEntityId` is the entity this device scored with on the prompt (null if it missed).
+- Points and tiers use the same scorer as `/api/results` (live blend, or final after recompute).
+
 ## `GET /api/cron/recompute` (server-to-server)
 
 End-of-day job for Vercel Cron. Requires `Authorization: Bearer $CRON_SECRET` (`401 unauthorized`

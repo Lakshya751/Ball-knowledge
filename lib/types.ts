@@ -249,6 +249,38 @@ export interface DailyResultsResponse {
   }>;
 }
 
+/** One accepted answer in the full reveal. */
+export interface RevealAnswer {
+  entityId: string;
+  canonicalName: string;
+  tier: Tier;
+  /** Fixed tier points (10/40/65/85/100) for this answer right now. */
+  points: number;
+  /** Blended share used for the tier (0..1). */
+  share: number;
+  /** Real players who gave this answer (0 if nobody yet). */
+  count: number;
+}
+
+/**
+ * GET /api/reveal/:date/:promptId response: EVERY accepted answer for one
+ * prompt. Only served once this device has finished its play for `date`, or
+ * for dates before today (UTC); otherwise 403 `not_revealed`.
+ */
+export interface RevealResponse {
+  date: IsoDate;
+  promptId: string;
+  position: number;
+  text: string;
+  final: boolean;
+  /** Correct answers submitted by all players for this prompt. */
+  totalAnswers: number;
+  /** The answer this device scored with on this prompt, if any. */
+  yourEntityId: string | null;
+  /** Sorted by points desc (rarest first), then canonicalName. */
+  answers: RevealAnswer[];
+}
+
 /** Standard error body for all API routes. */
 export interface ApiError {
   error: string;
@@ -260,5 +292,6 @@ export interface ApiError {
     | "no_daily"
     | "rate_limited"
     | "unauthorized"
+    | "not_revealed"
     | "internal";
 }
