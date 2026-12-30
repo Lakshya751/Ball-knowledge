@@ -9,6 +9,7 @@ import {
   REVEAL_TIER_ORDER,
   filterAnswers,
   formatPercent,
+  hasRealShares,
   othersWhoChose,
   tierCounts,
   yourAnswer,
@@ -70,6 +71,7 @@ export function RevealPanel({ date, row, cache }: { date: IsoDate; row: PromptRe
   const mine = data ? yourAnswer(data) : null;
   const maxShare = data ? Math.max(0.0001, ...data.answers.map((a) => a.share)) : 1;
   const visible = filtered.slice(0, shown);
+  const real = data ? hasRealShares(data.totalAnswers) : false;
 
   const buttonLabel = data ? `See all ${data.answers.length} answers` : "See every answer";
 
@@ -102,6 +104,11 @@ export function RevealPanel({ date, row, cache }: { date: IsoDate; row: PromptRe
               <p className="text-xs font-bold opacity-90">
                 {data.answers.length} answers · {data.totalAnswers.toLocaleString("en-GB")} correct answers given
                 {data.final ? "" : " · provisional"}
+              </p>
+            ) : null}
+            {data && !real ? (
+              <p className="text-xs font-bold opacity-90">
+                Early estimate: tiers come from how well-known each answer is until enough people have played.
               </p>
             ) : null}
           </header>
@@ -238,6 +245,11 @@ export function RevealPanel({ date, row, cache }: { date: IsoDate; row: PromptRe
                             {a.count === 0 ? (
                               <p className="text-xs font-bold italic" style={{ color: "var(--sheet-gold)" }}>
                                 Nobody&apos;s found this one yet ⭐
+                              </p>
+                            ) : !real ? (
+                              <p className="text-xs" style={{ color: "var(--ink-soft)" }}>
+                                Found by {a.count.toLocaleString("en-GB")} player{a.count === 1 ? "" : "s"} · early
+                                estimate
                               </p>
                             ) : (
                               <div className="flex items-center gap-2">

@@ -40,32 +40,45 @@ export function Shirt({ kit, size = 44 }: { kit: Kit; size?: number }) {
   );
 }
 
+/** Window event that opens the kit picker (e.g. from the results-page kit offer). */
+export const OPEN_KIT_EVENT = "bk:open-kit";
+
+/** Ask the header kit picker to open. */
+export function openKitPicker() {
+  try {
+    window.dispatchEvent(new Event(OPEN_KIT_EVENT));
+  } catch {
+    // ignore
+  }
+}
+
 /**
- * Header "Kit" button + picker dialog. Applies the stored kit on mount.
- * With `autoOpen`, opens on the player's first visit (no stored kit yet).
+ * Header "Kit" button + picker dialog. Applies the stored kit on mount. It never
+ * opens by itself: first-time players are offered it after their first game.
  */
-export function KitPicker({ autoOpen = false }: { autoOpen?: boolean }) {
+export function KitPicker() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [kitId, setKitId] = useState(DEFAULT_KIT_ID);
 
   useEffect(() => {
-    const stored = loadKitId();
-    const kit = kitById(stored);
+    const kit = kitById(loadKitId());
     applyKit(kit);
     queueMicrotask(() => setKitId(kit.id));
-    if (autoOpen && stored === null) {
+    const onOpen = () => {
       try {
         dialogRef.current?.showModal();
       } catch {
-        // <dialog> unsupported: the Kit button still works as a fallback.
+        dialogRef.current?.setAttribute("open", "");
       }
-    }
-  }, [autoOpen]);
+    };
+    window.addEventListener(OPEN_KIT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_KIT_EVENT, onOpen);
+  }, []);
 
   function choose(kit: Kit) {
     setKitId(kit.id);
-    applyKit(kit);
     saveKitId(kit.id);
+    applyKit(kit);
   }
 
   function open() {
@@ -77,7 +90,7 @@ export function KitPicker({ autoOpen = false }: { autoOpen?: boolean }) {
   }
 
   function close() {
-    saveKitId(kitId); // closing counts as choosing, so first-visit prompt won't nag again
+    saveKitId(kitId); // closing counts as choosing, so the kit offer won't nag again
     dialogRef.current?.close();
   }
 

@@ -3,7 +3,7 @@ import { TIER_BLURB } from "@/lib/client/tiers";
 import { PitchSvg } from "./pitch/PitchSvg";
 import { TierBadge } from "./TierBadge";
 
-/** Compact how-to-play: the clock, rarity = distance, and the four zones on a mini pitch. */
+/** Compact how-to-play: the clock, rarity = distance, the lock-in rule, and the five zones on a mini pitch. */
 export function HowToPlay() {
   return (
     <section aria-labelledby="how-to-play" className="bk-card p-5">
@@ -17,7 +17,14 @@ export function HowToPlay() {
             <strong>
               {PROMPTS_PER_DAY} prompts, {PROMPT_TIME_LIMIT_SECONDS} seconds each.
             </strong>{" "}
-            Type any right answer. Wrong guesses only cost time.
+            Wrong guesses only cost time.
+          </span>
+        </li>
+        <li className="flex gap-3">
+          <span aria-hidden="true">🔒</span>
+          <span>
+            <strong>Your first right answer locks in.</strong> One goal per prompt, so don&apos;t settle
+            for the obvious one: go for a rare answer first.
           </span>
         </li>
         <li className="flex gap-3">
@@ -30,7 +37,7 @@ export function HowToPlay() {
       </ul>
       <div className="flex items-stretch gap-4">
         <div className="bk-stripes w-[112px] shrink-0 self-center overflow-hidden rounded-xl border-[3px] border-[var(--card-line)]">
-          <PitchSvg zones className="block h-auto w-full" title="Mini pitch: the four scoring zones" />
+          <PitchSvg zones className="block h-auto w-full" title="Mini pitch: the five scoring zones" />
         </div>
         <ol className="flex flex-col justify-between gap-2" aria-label="Scoring zones, furthest first">
           {[...TIERS].reverse().map((t) => (

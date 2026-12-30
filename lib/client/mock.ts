@@ -21,6 +21,7 @@ import {
   type IsoDate,
   type PlayResult,
   type PromptAnswerStat,
+  type PromptProgress,
   type RevealAnswer,
   type RevealResponse,
   type PromptResult,
@@ -217,7 +218,7 @@ function tierForShare(share: number): Tier {
 /** Mirrors lib/scoring.ts: fixed points per tier (10/40/65/85/100). */
 const pointsForShare = (share: number) => TIER_POINTS[tierForShare(share)];
 
-type MatchResult = { hit: MockAnswer } | { hit: null; reason: AnswerRejectReason };
+type MatchResult = { hit: MockAnswer } | { hit: null; reason: AnswerRejectReason; candidates?: string[] };
 
 function exactMatch(prompt: MockPrompt, n: string): MockAnswer | undefined {
   return prompt.answers.find(
@@ -232,7 +233,10 @@ function matchAnswer(prompts: readonly MockPrompt[], prompt: MockPrompt, input: 
   // Surname match ("figo" style) as a small fuzzy fallback; several = ambiguous.
   const bySurname = prompt.answers.filter((ans) => mockNormalize(ans.name).split(" ").at(-1) === n);
   if (bySurname.length === 1) return { hit: bySurname[0] };
-  if (bySurname.length > 1) return { hit: null, reason: "ambiguous" };
+  if (bySurname.length > 1) {
+    const candidates = [...bySurname].sort((x, y) => y.share - x.share).slice(0, 4).map((a) => a.name);
+    return { hit: null, reason: "ambiguous", candidates };
+  }
   const known = prompts.some((p) => p !== prompt && exactMatch(p, n));
   return { hit: null, reason: known ? "not-in-answer-set" : "unrecognized" };
 }
@@ -370,7 +374,26 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
         position: i + 1,
         timeLimitSeconds: PROMPT_TIME_LIMIT_SECONDS,
       }));
-      return { date: s.date, playId: s.playId, prompts: list, finished: s.result !== null };
+      const progress: PromptProgress[] = prompts.map((p, i) => {
+        const hit = s.scored[p.id];
+        const attempts = (s.tried[p.id]?.length ?? 0) + (hit ? 1 : 0);
+        const base = { promptId: p.id, position: i + 1, attempts };
+        if (hit) {
+          return {
+            ...base,
+            status: "scored",
+            points: pointsForShare(hit.share),
+            tier: tierForShare(hit.share),
+            canonicalName: hit.name,
+            msRemaining: null,
+          };
+        }
+        const started = s.starts[p.id];
+        const left = started === undefined ? null : Math.max(0, started + limitMs - now());
+        const status = left === null ? "unstarted" : left === 0 || s.result ? "missed" : "active";
+        return { ...base, status, points: 0, tier: null, canonicalName: null, msRemaining: status === "active" ? left : null };
+      });
+      return { date: s.date, playId: s.playId, prompts: list, finished: s.result !== null, progress };
     },
 
     async start({ playId, promptId }) {
@@ -417,7 +440,12 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       persist();
       return {
         correct: false,
-        ...(repeated ? { alreadyUsed: true } : { reason: "reason" in match ? match.reason : "unrecognized" }),
+        ...(repeated
+          ? { alreadyUsed: true }
+          : {
+              reason: "reason" in match ? match.reason : "unrecognized",
+              ...("candidates" in match && match.candidates ? { candidates: match.candidates } : {}),
+            }),
         points: 0,
         tier: null,
         msRemaining: remaining,

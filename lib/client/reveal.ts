@@ -51,6 +51,23 @@ export function othersWhoChose(answer: RevealAnswer): number {
   return Math.max(0, answer.count - 1);
 }
 
+/**
+ * Below this many real correct answers on a prompt, shares come mostly from the
+ * popularity estimate, so we don't show "x% of players".
+ */
+export const REAL_SHARE_MIN_ANSWERS = 30;
+
+/** True once a prompt has enough real answers for honest percentages. */
+export function hasRealShares(totalAnswers: number | null | undefined): boolean {
+  return (totalAnswers ?? 0) >= REAL_SHARE_MIN_ANSWERS;
+}
+
+/** "31% of players" when real, otherwise null (callers show "Early estimate"). */
+export function shareLabel(share: number | null, totalAnswers: number | null | undefined): string | null {
+  if (share === null || !hasRealShares(totalAnswers)) return null;
+  return `${formatPercent(share)} of players`;
+}
+
 /** "12%" / "<1%" / "0%" label for a share 0..1. */
 export function formatPercent(share: number): string {
   if (share <= 0) return "0%";

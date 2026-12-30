@@ -12,12 +12,9 @@ import "./bk.css";
 export function Shell({
   children,
   backdrop = true,
-  kitPrompt = false,
 }: {
   children: ReactNode;
   backdrop?: boolean;
-  /** Open the kit picker on the player's first visit. */
-  kitPrompt?: boolean;
 }) {
   return (
     <div className="bk bk-stripes relative flex min-h-full flex-1 flex-col">
@@ -27,7 +24,7 @@ export function Shell({
           <Ball size={22} />
           <span className="bk-display text-lg">Ball Knowledge</span>
         </Link>
-        <KitPicker autoOpen={kitPrompt} />
+        <KitPicker />
       </header>
       <main className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col px-4 pt-3 pb-8">{children}</main>
     </div>
