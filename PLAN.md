@@ -28,13 +28,15 @@ The mechanics are inspired by rarity-scored daily trivia games. The name, brandi
 ### Scoring formula (v1)
 ```
 share   = count(answer) / total_answers_for_prompt
-points  = round(100 * (1 - share) ^ 2)            # 0–100
+points  = clamp(round(100 * (-log10(share) - 0.5) / 2), 5, 100)   # log scale
+          # 20% → 10 pts, 5% → 40, 1% → 75, ≤0.3% → 100
+          # (v1 used 100*(1-share)^2, which gave common answers ~80 pts)
 tier    = share > 20% → Tap-in
           5–20%      → Worldie
           1–5%       → Hidden Gem
           < 1%       → Ball Knowledge
 ```
-**The cold start problem:** on day one, nobody has answered yet. Until a prompt has about 200 answers, we blend real answer counts with a **prior based on popularity** (Wikipedia page views and appearance counts for each player or club). This means the first players still get sensible scores. Scores are **recomputed at the end of the day**, and the share card shows the final results.
+**The cold start problem:** on day one, nobody has answered yet. Until a prompt has about 200 answers, we blend real answer counts with a **prior based on popularity**, using (popularity × weight)², because real answers cluster heavily on the few most famous names (Wikipedia page views and appearance counts for each player or club). This means the first players still get sensible scores. Scores are **recomputed at the end of the day**, and the share card shows the final results.
 
 ---
 

@@ -12,20 +12,27 @@ import { PRIOR_BLEND_THRESHOLD } from "@/lib/types";
 describe("pointsForShare", () => {
   it.each([
     [0, 100],
-    [0.01, 98],
-    [0.05, 90],
-    [0.2, 64],
-    [0.41, 35],
-    [0.5, 25],
-    [1, 0],
+    [0.003, 100],
+    [0.01, 75],
+    [0.05, 40],
+    [0.2, 10],
+    [0.41, 5],
+    [0.5, 5],
+    [1, 5],
   ])("share %f -> %i points", (share, points) => {
     expect(pointsForShare(share)).toBe(points);
   });
 
   it("clamps out-of-range and non-finite input", () => {
     expect(pointsForShare(-1)).toBe(100);
-    expect(pointsForShare(2)).toBe(0);
+    expect(pointsForShare(2)).toBe(5);
     expect(pointsForShare(Number.NaN)).toBe(100);
+  });
+
+  it("spreads popular vs rare answers far apart (regression: common answer scored 79)", () => {
+    // ~16% share is roughly what the most famous player in a 23-man squad gets.
+    expect(pointsForShare(0.16)).toBeLessThan(20);
+    expect(pointsForShare(0.001)).toBe(100);
   });
 
   it("is monotonically non-increasing", () => {
@@ -109,7 +116,7 @@ describe("blendedShare", () => {
 describe("priorMasses", () => {
   const pop: Record<string, number> = { a: 100, b: 300, c: 0 };
 
-  it("uses popularity * priorWeight", () => {
+  it("uses (popularity * priorWeight) ^ 2", () => {
     const r = priorMasses(
       [
         { entityId: "a", priorWeight: 2 },
@@ -118,8 +125,8 @@ describe("priorMasses", () => {
       ],
       (id) => pop[id],
     );
-    expect(r.total).toBe(500);
-    expect(r.masses.get("a")).toBe(200);
+    expect(r.total).toBe(130000);
+    expect(r.masses.get("a")).toBe(40000);
     expect(r.masses.get("c")).toBe(0);
   });
 
@@ -157,7 +164,7 @@ describe("PromptScorer", () => {
   it("uses the prior while cold", () => {
     const s = new PromptScorer([], prior);
     expect(s.score("messi", 1).tier).toBe("tap-in");
-    expect(s.score("bojan", 1).tier).toBe("hidden-gem");
+    expect(s.score("bojan", 1).tier).toBe("ball-knowledge");
   });
 
   it("lists top answers by count", () => {

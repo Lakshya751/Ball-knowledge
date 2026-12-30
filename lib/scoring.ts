@@ -1,9 +1,11 @@
 /**
  * Rarity scoring. OWNER: Backend agent. SERVER ONLY.
  *
- * v1 formula (PLAN.md §1):
+ * v2 formula:
  *   share  = count(answer) / total_answers_for_prompt
- *   points = round(100 * (1 - share) ^ 2)
+ *   points = clamp(round(100 * (-log10(share) - 0.5) / 2), 5, 100)
+ *   (v1 used 100 * (1 - share)^2, which gave even the most common answer
+ *   ~80 points on prompts with many answers.)
  *   tier   = share > 20% Tap-in | 5–20% Worldie | 1–5% Hidden Gem | < 1% Ball Knowledge
  *
  * Tier boundaries (inclusive side noted):
@@ -13,7 +15,7 @@
  *   share <  0.01          -> ball-knowledge
  *
  * Cold start (blend with the popularity prior):
- *   priorShare = prior / priorTotal            (prior = popularity * priorWeight)
+ *   priorShare = prior / priorTotal            (prior = (popularity * priorWeight)^2)
  *   alpha      = min(1, total / T)             (T = PRIOR_BLEND_THRESHOLD = 200)
  *   share      = alpha * (count / total) + (1 - alpha) * priorShare
  *
@@ -27,10 +29,22 @@ import { PRIOR_BLEND_THRESHOLD, type Tier } from "./types";
 
 const clamp01 = (x: number) => (Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0);
 
-/** Points (0..100) for a share in [0, 1]. */
+/** Minimum points for any correct answer, however common. */
+export const MIN_POINTS = 5;
+
+/**
+ * Points (MIN_POINTS..100) for a share in [0, 1], on a log scale so that
+ * popular answers score low and the scale spreads out across rare ones:
+ *   points = 100 * (-log10(share) - 0.5) / 2, clamped to [MIN_POINTS, 100]
+ * Anchors: 31.6% → 0 (floored to 5), 20% → 10, 5% → 40, 1% → 75, ≤0.32% → 100.
+ * The tier boundaries line up with point bands: tap-in ≲10, worldie 10–40,
+ * hidden-gem 40–75, ball-knowledge 75–100.
+ */
 export function pointsForShare(share: number): number {
   const s = clamp01(share);
-  return Math.round(100 * (1 - s) ** 2);
+  if (s <= 0) return 100;
+  const raw = (100 * (-Math.log10(s) - 0.5)) / 2;
+  return Math.round(Math.min(100, Math.max(MIN_POINTS, raw)));
 }
 
 /** Rarity tier for a share in [0, 1]. */
@@ -79,7 +93,15 @@ export function scoreForShare(share: number): Score {
 }
 
 /**
- * Prior mass per answer: popularity * priorWeight. If the whole answer set has
+ * How strongly the prior concentrates on famous answers. Real answer
+ * distributions are heavily skewed (most people type the same few stars), so
+ * mass grows with the square of fame rather than linearly. With exponent 1, a
+ * 23-player squad gave even the most famous player only ~11% share.
+ */
+export const PRIOR_SHARPNESS = 2;
+
+/**
+ * Prior mass per answer: (popularity * priorWeight) ^ PRIOR_SHARPNESS. If the whole answer set has
  * zero popularity (no data yet), fall back to priorWeight alone, and if that is
  * zero too, to a uniform prior, so priorTotal is always > 0 for a non-empty set.
  */
@@ -98,7 +120,9 @@ export function priorMasses(
     return { masses, total };
   };
   const finite = (x: number) => (Number.isFinite(x) ? x : 0);
-  let r = build((a) => finite(popularityOf(a.entityId)) * finite(a.priorWeight));
+  let r = build((a) =>
+    (Math.max(0, finite(popularityOf(a.entityId))) * Math.max(0, finite(a.priorWeight))) ** PRIOR_SHARPNESS,
+  );
   if (r.total <= 0) r = build((a) => finite(a.priorWeight));
   if (r.total <= 0) r = build(() => 1);
   return r;
