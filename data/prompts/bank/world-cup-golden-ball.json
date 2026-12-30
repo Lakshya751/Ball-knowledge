@@ -1,0 +1,26 @@
+{
+  "id": "world-cup-golden-ball",
+  "text": "Name a player who has won the Golden Ball (best player) at a men's World Cup",
+  "category": "world-cup",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/FIFA_World_Cup_awards"
+  ],
+  "notes": "Official award since 1982; up to and including 2026 (Rodri).",
+  "answers": [
+    ["player:paolo-rossi", 1],
+    ["player:diego-maradona", 1],
+    ["player:salvatore-schillaci", 1],
+    ["player:romario", 1],
+    ["player:ronaldo-nazario", 1],
+    ["player:oliver-kahn", 1],
+    ["player:zinedine-zidane", 1],
+    ["player:diego-forlan", 1],
+    ["player:lionel-messi", 1],
+    ["player:luka-modric", 1],
+    ["player:rodri", 1]
+  ]
+}

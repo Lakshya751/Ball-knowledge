@@ -1,0 +1,39 @@
+{
+  "id": "league-cup-winners",
+  "text": "Name a club that has won the English League Cup (up to and including 2026)",
+  "category": "league-cup",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+  ],
+  "notes": "24 clubs; 2026 winner Manchester City.",
+  "answers": [
+    ["club:liverpool", 1],
+    ["club:manchester-city", 1],
+    ["club:manchester-united", 1],
+    ["club:chelsea", 1],
+    ["club:aston-villa", 1],
+    ["club:tottenham-hotspur", 1],
+    ["club:nottingham-forest", 1],
+    ["club:leicester-city", 1],
+    ["club:arsenal", 1],
+    ["club:norwich-city", 1],
+    ["club:birmingham-city", 1],
+    ["club:wolverhampton-wanderers", 1],
+    ["club:west-bromwich-albion", 1],
+    ["club:middlesbrough", 1],
+    ["club:newcastle-united", 1],
+    ["club:queens-park-rangers", 1],
+    ["club:leeds-united", 1],
+    ["club:stoke-city", 1],
+    ["club:luton-town", 1],
+    ["club:sheffield-wednesday", 1],
+    ["club:swindon-town", 1],
+    ["club:oxford-united", 1],
+    ["club:blackburn-rovers", 1],
+    ["club:swansea-city", 1]
+  ]
+}

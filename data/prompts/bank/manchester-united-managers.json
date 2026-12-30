@@ -1,0 +1,36 @@
+{
+  "id": "manchester-united-managers",
+  "text": "Name a Manchester United manager since 1945 (including caretakers)",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Manchester_United_F.C._managers",
+    "https://www.aljazeera.com/sports/2026/11/13/manchester-united-new-manager-mauricio-pochettino-usa-soccer"
+  ],
+  "notes": "Up to December 2026: Amorim (2024-26), Fletcher (caretaker), Carrick (2026), Pochettino (Nov 2026-).",
+  "answers": [
+    ["manager:matt-busby", 2],
+    ["manager:jimmy-murphy", 1],
+    ["manager:wilf-mcguinness", 1],
+    ["manager:frank-ofarrell", 1],
+    ["manager:tommy-docherty", 1],
+    ["manager:dave-sexton", 1],
+    ["manager:ron-atkinson", 1],
+    ["manager:alex-ferguson", 1.6],
+    ["manager:david-moyes", 1.3],
+    ["manager:louis-van-gaal", 1],
+    ["manager:jose-mourinho", 0.8],
+    ["manager:ralf-rangnick", 1],
+    ["manager:erik-ten-hag", 1.2],
+    ["manager:ruben-amorim", 1.2],
+    ["manager:mauricio-pochettino", 1],
+    ["player:ryan-giggs", 1],
+    ["player:ole-gunnar-solskjaer", 1],
+    ["player:michael-carrick", 1],
+    ["player:ruud-van-nistelrooy", 1],
+    ["player:darren-fletcher", 1]
+  ]
+}

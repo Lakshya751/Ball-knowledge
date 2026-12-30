@@ -1,0 +1,27 @@
+{
+  "id": "manchester-united-and-real-madrid",
+  "text": "Name a player who played for both Manchester United and Real Madrid",
+  "category": "club-overlap",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "petscan",
+  "sources": [
+    "https://petscan.toolforge.org/ (enwiki categories 'Manchester United F.C. players' AND 'Real Madrid CF players', depth 0)"
+  ],
+  "notes": "Generated with tools/petscan_overlap.py and reviewed by hand. Wikipedia club-player categories also include some youth-team, reserve and wartime-guest players; they are kept (accepting a borderline answer is better than rejecting a correct one).",
+  "answers": [
+    ["player:cristiano-ronaldo", 1],
+    ["player:david-beckham", 1],
+    ["player:javier-hernandez", 1],
+    ["player:michael-owen", 1],
+    ["player:angel-di-maria", 1],
+    ["player:ruud-van-nistelrooy", 1],
+    ["player:casemiro", 1],
+    ["player:raphael-varane", 1],
+    ["player:gabriel-heinze", 1],
+    ["player:sergio-reguilon", 1],
+    ["player:alvaro-carreras", 1],
+    ["player:laurie-cunningham", 1]
+  ]
+}

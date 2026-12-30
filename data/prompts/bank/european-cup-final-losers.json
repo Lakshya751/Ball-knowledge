@@ -1,0 +1,33 @@
+{
+  "id": "european-cup-final-losers",
+  "text": "Name a club that has lost a European Cup / Champions League final but never won one",
+  "category": "champions-league",
+  "difficulty": 5,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+  ],
+  "notes": "Every runner-up 1956-2026 minus clubs that have also won the trophy. Arsenal lost 2006 and 2026.",
+  "answers": [
+    ["club:reims", 1],
+    ["club:fiorentina", 1],
+    ["club:eintracht-frankfurt", 1],
+    ["club:partizan", 1],
+    ["club:panathinaikos", 1],
+    ["club:atletico-madrid", 1],
+    ["club:leeds-united", 1],
+    ["club:saint-etienne", 1],
+    ["club:borussia-monchengladbach", 1],
+    ["club:club-brugge", 1],
+    ["club:malmo", 1],
+    ["club:roma", 1],
+    ["club:sampdoria", 1],
+    ["club:valencia", 1],
+    ["club:bayer-leverkusen", 1],
+    ["club:monaco", 1],
+    ["club:arsenal", 1],
+    ["club:tottenham-hotspur", 1]
+  ]
+}

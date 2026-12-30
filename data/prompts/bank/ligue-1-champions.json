@@ -1,0 +1,33 @@
+{
+  "id": "ligue-1-champions",
+  "text": "Name a club that has won the French top-flight title (Ligue 1 / Division 1)",
+  "category": "ligue-1",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_French_football_champions"
+  ],
+  "notes": "Professional era since 1932/33, up to and including 2025/26. Olympique Lillois (1933) accepted as Lille via alias.",
+  "answers": [
+    ["club:paris-saint-germain", 0.8],
+    ["club:saint-etienne", 1],
+    ["club:marseille", 1],
+    ["club:monaco", 1],
+    ["club:nantes", 1],
+    ["club:lyon", 1],
+    ["club:bordeaux", 1],
+    ["club:reims", 1],
+    ["club:lille", 1],
+    ["club:nice", 1],
+    ["club:sochaux", 1],
+    ["club:sete", 1],
+    ["club:lens", 1],
+    ["club:rc-paris", 1],
+    ["club:strasbourg", 1],
+    ["club:roubaix-tourcoing", 1],
+    ["club:auxerre", 1],
+    ["club:montpellier", 1]
+  ]
+}

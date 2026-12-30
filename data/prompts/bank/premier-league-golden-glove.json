@@ -1,0 +1,26 @@
+{
+  "id": "premier-league-golden-glove",
+  "text": "Name a goalkeeper who has won or shared the Premier League Golden Glove (up to and including 2025/26)",
+  "category": "awards",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Premier_League_Golden_Glove"
+  ],
+  "notes": "Award since 2004/05; shared 2013/14, 2021/22, 2024/25.",
+  "answers": [
+    ["player:petr-cech", 1.8],
+    ["player:pepe-reina", 1],
+    ["player:edwin-van-der-sar", 1],
+    ["player:joe-hart", 1.5],
+    ["player:wojciech-szczesny", 1],
+    ["player:thibaut-courtois", 1],
+    ["player:david-de-gea", 1],
+    ["player:alisson", 1],
+    ["player:ederson", 1],
+    ["player:david-raya", 1.4],
+    ["player:matz-sels", 1]
+  ]
+}

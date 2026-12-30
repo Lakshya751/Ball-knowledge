@@ -1,0 +1,41 @@
+{
+  "id": "dfb-pokal-winners",
+  "text": "Name a club that has won the German Cup (DFB-Pokal, including the pre-war Tschammerpokal)",
+  "category": "dfb-pokal",
+  "difficulty": 5,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_DFB-Pokal_finals"
+  ],
+  "notes": "26 clubs, up to and including 2026 (Bayern). Austrian clubs First Vienna and Rapid Wien won it in 1938-1943.",
+  "answers": [
+    ["club:bayern-munich", 1],
+    ["club:werder-bremen", 1],
+    ["club:schalke-04", 1],
+    ["club:borussia-dortmund", 1],
+    ["club:eintracht-frankfurt", 1],
+    ["club:fc-koln", 1],
+    ["club:vfb-stuttgart", 1],
+    ["club:fc-nurnberg", 1],
+    ["club:hamburger-sv", 1],
+    ["club:borussia-monchengladbach", 1],
+    ["club:kaiserslautern", 1],
+    ["club:fortuna-dusseldorf", 1],
+    ["club:bayer-leverkusen", 1],
+    ["club:karlsruher-sc", 1],
+    ["club:rb-leipzig", 1],
+    ["club:dresdner-sc", 1],
+    ["club:1860-munich", 1],
+    ["club:rot-weiss-essen", 1],
+    ["club:vfl-wolfsburg", 1],
+    ["club:schwarz-weiss-essen", 1],
+    ["club:hannover-96", 1],
+    ["club:vfb-leipzig", 1],
+    ["club:kickers-offenbach", 1],
+    ["club:bayer-uerdingen", 1],
+    ["club:first-vienna", 1],
+    ["club:rapid-wien", 1]
+  ]
+}

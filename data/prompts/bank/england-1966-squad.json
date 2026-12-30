@@ -1,0 +1,37 @@
+{
+  "id": "england-1966-squad",
+  "text": "Name a player in England's 1966 World Cup-winning squad",
+  "category": "world-cup-squad",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup_squads#England"
+  ],
+  "notes": "22-man squad.",
+  "answers": [
+    ["player:gordon-banks", 1],
+    ["player:george-cohen", 1],
+    ["player:ray-wilson", 1],
+    ["player:nobby-stiles", 1],
+    ["player:jack-charlton", 1],
+    ["player:bobby-moore", 1],
+    ["player:alan-ball", 1],
+    ["player:jimmy-greaves", 1],
+    ["player:bobby-charlton", 1],
+    ["player:geoff-hurst", 1.5],
+    ["player:john-connelly", 1],
+    ["player:ron-springett", 1],
+    ["player:peter-bonetti", 1],
+    ["player:jimmy-armfield", 1],
+    ["player:gerry-byrne", 1],
+    ["player:martin-peters", 1],
+    ["player:ron-flowers", 1],
+    ["player:norman-hunter", 1],
+    ["player:terry-paine", 1],
+    ["player:ian-callaghan", 1],
+    ["player:roger-hunt", 1],
+    ["player:george-eastham", 1]
+  ]
+}

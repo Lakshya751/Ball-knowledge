@@ -1,0 +1,27 @@
+{
+  "id": "concacaf-world-cup-nations",
+  "text": "Name a country from North/Central America or the Caribbean that has played at a men's World Cup",
+  "category": "world-cup",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/National_team_appearances_in_the_FIFA_World_Cup"
+  ],
+  "notes": "CONCACAF members, up to and including 2026.",
+  "answers": [
+    ["country:mexico", 1],
+    ["country:united-states", 1],
+    ["country:costa-rica", 1],
+    ["country:honduras", 1],
+    ["country:el-salvador", 1],
+    ["country:haiti", 1],
+    ["country:canada", 1],
+    ["country:jamaica", 1],
+    ["country:trinidad-and-tobago", 1],
+    ["country:panama", 1],
+    ["country:cuba", 1],
+    ["country:curacao", 1]
+  ]
+}

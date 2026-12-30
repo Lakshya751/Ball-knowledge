@@ -1,0 +1,25 @@
+{
+  "id": "england-centurions",
+  "text": "Name a man who has won 100 or more caps for England",
+  "category": "england",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/England_national_football_team_records_and_statistics"
+  ],
+  "notes": "10 players as of December 2026 (Kane the latest).",
+  "answers": [
+    ["player:peter-shilton", 1],
+    ["player:wayne-rooney", 1],
+    ["player:david-beckham", 1],
+    ["player:steven-gerrard", 1],
+    ["player:bobby-moore", 1],
+    ["player:ashley-cole", 1],
+    ["player:bobby-charlton", 1],
+    ["player:frank-lampard", 1],
+    ["player:billy-wright", 1],
+    ["player:harry-kane", 1]
+  ]
+}
