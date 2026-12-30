@@ -4,13 +4,14 @@ import { useState } from "react";
 
 /**
  * LOCAL TESTING ONLY: "Play again" button. Renders nothing in production builds
- * (Next.js inlines NODE_ENV, so this is compiled away on the live site).
+ * unless built with NEXT_PUBLIC_ENABLE_TEST_MODE=1 (`npm run preview`). Next.js
+ * inlines both values, so it is compiled away on the live site.
  * Resets the server-side device id, clears saved progress/results in this
  * browser (the kit choice is kept) and starts the next practice round.
  */
 export function DevReplayButton() {
   const [busy, setBusy] = useState(false);
-  if (process.env.NODE_ENV === "production") return null;
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_ENABLE_TEST_MODE !== "1") return null;
 
   async function replay() {
     setBusy(true);

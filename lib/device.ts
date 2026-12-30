@@ -25,7 +25,8 @@ export const deviceCookieOptions = () =>
   ({
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // Secure on the live site; off for the local `npm run preview` build (http://localhost).
+    secure: process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_ENABLE_TEST_MODE !== "1",
     path: "/",
     maxAge: DEVICE_COOKIE_MAX_AGE,
   }) as const;

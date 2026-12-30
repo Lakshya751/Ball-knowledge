@@ -1,5 +1,6 @@
-// LOCAL TESTING ONLY. Disabled (404) whenever NODE_ENV=production, so it never
-// exists on the deployed site.
+// LOCAL TESTING ONLY. Disabled (404) in production builds unless the build was
+// made with NEXT_PUBLIC_ENABLE_TEST_MODE=1 (used by `npm run preview` locally).
+// Never set that variable on Vercel.
 //
 // POST /api/dev/reset -> gives this browser a fresh device id (so it can play
 // again today) and, with the memory backend, rotates to the next seeded day's
@@ -10,7 +11,7 @@ import { DEVICE_COOKIE, deviceCookieOptions, newDeviceId } from "@/lib/device";
 import { getRepository } from "@/lib/repo";
 
 export async function POST() {
-  if (process.env.NODE_ENV === "production") {
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_ENABLE_TEST_MODE !== "1") {
     return NextResponse.json({ error: { code: "not_found", message: "Not found" } }, { status: 404 });
   }
   const store = await cookies();
