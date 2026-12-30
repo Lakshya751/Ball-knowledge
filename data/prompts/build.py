@@ -69,31 +69,35 @@ PRIOR_SHARPNESS = 1.5
 TIER_NAMES = ["Tap-in", "Header", "Screamer", "Top Bin", "Ball Knowledge"]
 
 
-def tier_of(share: float) -> int:
-    if share > 0.2:
-        return 0
-    if share >= 0.1:
-        return 1
-    if share >= 0.05:
-        return 2
-    if share >= 0.01:
-        return 3
+# Rank bands, mirroring RANK_BANDS in lib/scoring.ts: answers sorted most common
+# first; the midpoint of each answer's cumulative slice picks the tier.
+RANK_BANDS = [0.5, 0.75, 0.88, 0.97]
+
+
+def tier_of_rank(rank: float) -> int:
+    for i, limit in enumerate(RANK_BANDS):
+        if rank <= limit:
+            return i
     return 4
 
 
 def tier_report(p, entities, verbose=False) -> str:
     masses = [(eid, (entities[eid].get("popularity", 0) * w) ** PRIOR_SHARPNESS) for eid, w in p["answers"]]
     total = sum(m for _, m in masses) or 1
-    rows = sorted(((m / total, eid) for eid, m in masses), reverse=True)
+    rows = sorted(((m / total, eid) for eid, m in masses), key=lambda r: (-r[0], r[1]))
+    ranked, cum = [], 0.0
+    for share, eid in rows:
+        ranked.append((share, eid, tier_of_rank(cum + share / 2)))
+        cum += share
     counts = [0] * 5
-    for share, _ in rows:
-        counts[tier_of(share)] += 1
+    for _, _, t in ranked:
+        counts[t] += 1
     head = f"{p['id']} (d{p['difficulty']}, {len(rows)}): " + " / ".join(
         f"{TIER_NAMES[i]} {c}" for i, c in enumerate(counts))
     if not verbose:
-        top = ", ".join(f"{eid.split(':')[1]} {s:.0%}" for s, eid in rows[:3])
+        top = ", ".join(f"{eid.split(':')[1]} {s:.0%}" for s, eid, _ in ranked[:3])
         return head + f"   [{top}]"
-    return head + "\n" + "\n".join(f"    {s:6.2%}  {TIER_NAMES[tier_of(s)]:14} {eid}" for s, eid in rows)
+    return head + "\n" + "\n".join(f"    {s:6.2%}  {TIER_NAMES[t]:14} {eid}" for s, eid, t in ranked)
 
 
 class Errors(list):

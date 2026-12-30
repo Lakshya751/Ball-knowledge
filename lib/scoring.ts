@@ -44,6 +44,27 @@ export function tierForShare(share: number): Tier {
   return "ball-knowledge";
 }
 
+/**
+ * Cumulative-rank bands (v4 scoring). Answers are sorted most common first;
+ * `rank` is the midpoint of an answer's slice of all expected answers:
+ *   ≤ 50%  tap-in          the answers half of all players give
+ *   ≤ 75%  header
+ *   ≤ 88%  worldie   (Screamer)
+ *   ≤ 97%  hidden-gem (Top Bin)
+ *   >  97% ball-knowledge  the last ~3% of answers
+ */
+export const RANK_BANDS: ReadonlyArray<[number, Tier]> = [
+  [0.5, "tap-in"],
+  [0.75, "header"],
+  [0.88, "worldie"],
+  [0.97, "hidden-gem"],
+];
+
+export function tierForRank(rank: number): Tier {
+  for (const [limit, tier] of RANK_BANDS) if (rank <= limit) return tier;
+  return "ball-knowledge";
+}
+
 export interface BlendInput {
   /** Correct answers for this entity on this prompt. */
   count: number;
@@ -139,19 +160,51 @@ export class PromptScorer {
     return this.counts.get(entityId) ?? 0;
   }
 
-  /**
-   * Score for an entity. `extra` adds hypothetical answers for that entity
-   * (e.g. 1 = "including the answer being submitted right now").
-   */
-  score(entityId: string, extra = 0): Score {
-    const share = blendedShare({
-      count: this.countOf(entityId) + extra,
-      total: this.total + extra,
+  private shareOf(entityId: string, extraFor: string | null, extra: number): number {
+    const own = entityId === extraFor ? extra : 0;
+    return blendedShare({
+      count: this.countOf(entityId) + own,
+      total: this.total + (extraFor ? extra : 0),
       prior: this.prior.masses.get(entityId) ?? 0,
       priorTotal: this.prior.total,
       threshold: this.threshold,
     });
-    return scoreForShare(share);
+  }
+
+  private cachedRanks?: Map<string, number>;
+
+  /** Midpoint cumulative share of every answer, most common first (see tierForRank). */
+  private ranks(extraFor: string | null, extra: number): Map<string, number> {
+    if (!extraFor && this.cachedRanks) return this.cachedRanks;
+    const ids = new Set<string>([...this.prior.masses.keys(), ...this.counts.keys()]);
+    if (extraFor) ids.add(extraFor);
+    const rows = [...ids].map((id) => ({ id, share: this.shareOf(id, extraFor, extra) }));
+    rows.sort((a, b) => b.share - a.share || a.id.localeCompare(b.id));
+    const sum = rows.reduce((s, r) => s + r.share, 0) || 1;
+    const out = new Map<string, number>();
+    let cum = 0;
+    for (const r of rows) {
+      const s = r.share / sum;
+      out.set(r.id, cum + s / 2);
+      cum += s;
+    }
+    if (!extraFor) this.cachedRanks = out;
+    return out;
+  }
+
+  /**
+   * Score for an entity. `extra` adds hypothetical answers for that entity
+   * (e.g. 1 = "including the answer being submitted right now").
+   *
+   * The tier comes from the answer's RANK within the prompt (tierForRank), not
+   * its raw share, so famous answers are always low-scoring whether a prompt
+   * has 8 answers or 88.
+   */
+  score(entityId: string, extra = 0): Score {
+    const share = this.shareOf(entityId, extra ? entityId : null, extra);
+    const rank = this.ranks(extra ? entityId : null, extra).get(entityId) ?? 1;
+    const tier = tierForRank(rank);
+    return { share, points: TIER_POINTS[tier], tier };
   }
 
   /** Entities with at least one answer, most common first. */

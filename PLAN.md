@@ -25,18 +25,18 @@ The mechanics are inspired by rarity-scored daily trivia games. The name, brandi
 - **Unlimited / Archive:** play past dailies.
 - **Themed weeks:** World Cup, Premier League, Serie A, and so on.
 
-### Scoring: five tiers, fixed points
-```
-share = count(answer) / total_answers_for_prompt
+### Scoring: five tiers, fixed points, by rank
+Answers are sorted from most to least common. Each answer's tier depends on where it falls in that list, measured by the share of all players' answers it accounts for:
 
-Tier             Share of players     Points
-Tap-in           > 20%                10
-Header           10–20%               40
-Screamer         5–10%                65
-Top Bin          1–5%                 85
-Ball Knowledge   < 1%                 100
 ```
-(Earlier versions used a continuous formula. Fixed points per tier are easier to understand. Internal tier ids are `tap-in`, `header`, `worldie`, `hidden-gem` and `ball-knowledge`.)
+Tier             Where it falls in the most-common-first list      Points
+Tap-in           the answers that make up the first 50% of all answers      10
+Header           the next 25% (50–75%)                              40
+Screamer         the next 13% (75–88%)                              65
+Top Bin          the next 9% (88–97%)                               85
+Ball Knowledge   the last 3%: the answers almost nobody gives       100
+```
+Ranking within each prompt, rather than using raw percentages, keeps scores reliable whether a prompt has 8 answers or 88. Famous answers (Brazil, Spain, Man United) are always cheap, and only genuinely obscure answers reach 100. The same rule applies to the day-one estimate and to real player answers.
 
 **The cold start problem:** on day one, nobody has answered yet. Until a prompt has about 200 answers, we blend real answer counts with a **prior based on popularity**, using (popularity × weight)^1.5, because real answers cluster heavily on the few most famous names (Wikipedia page views and appearance counts for each player or club). This means the first players still get sensible scores. Scores are **recomputed at the end of the day**, and the share card shows the final results.
 

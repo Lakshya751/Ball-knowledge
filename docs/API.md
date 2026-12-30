@@ -170,9 +170,6 @@ Response `200` `{ "date": "…", "prompts": 7, "scoredAnswers": 812, "plays": 53
 
 ## Scoring (reference)
 
-See PLAN.md §1 and `lib/scoring.ts`. There are five tiers, each with fixed points:
-`share > 0.20` tap-in (10), `0.10 <= share <= 0.20` header (40), `0.05 <= share < 0.10`
-worldie, shown as "Screamer" (65), `0.01 <= share < 0.05` hidden-gem, shown as "Top Bin" (85),
-`share < 0.01` ball-knowledge (100). Below `PRIOR_BLEND_THRESHOLD` (200) answers, the share is
+See PLAN.md §1 and `lib/scoring.ts`. There are five tiers with fixed points (10/40/65/85/100), assigned by **rank**: answers are sorted most common first, and the midpoint of each answer's cumulative share picks the tier: ≤50% tap-in, ≤75% header, ≤88% worldie ("Screamer"), ≤97% hidden-gem ("Top Bin"), otherwise ball-knowledge (`RANK_BANDS`). `share` in responses is still the answer's own blended share. Below `PRIOR_BLEND_THRESHOLD` (200) answers, the share is
 blended with a popularity prior: `share = a * count/total + (1 - a) * priorShare` with
 `a = min(1, total / 200)` and `priorShare = (popularity * priorWeight)^1.5 / sum over the answer set`.

@@ -3,9 +3,9 @@ import {
   blendedShare,
   pointsForShare,
   priorMasses,
+  tierForRank,
   PRIOR_SHARPNESS,
   PromptScorer,
-  scoreForShare,
   tierForShare,
 } from "@/lib/scoring";
 import { PRIOR_BLEND_THRESHOLD } from "@/lib/types";
@@ -144,6 +144,31 @@ describe("priorMasses", () => {
   });
 });
 
+describe("tierForRank", () => {
+  it.each([
+    [0, "tap-in"],
+    [0.5, "tap-in"],
+    [0.6, "header"],
+    [0.8, "worldie"],
+    [0.9, "hidden-gem"],
+    [0.98, "ball-knowledge"],
+  ] as const)("rank %f -> %s", (rank, tier) => {
+    expect(tierForRank(rank)).toBe(tier);
+  });
+});
+
+describe("rank-based tiers keep famous answers cheap in big answer sets", () => {
+  it("scores the most famous of 88 answers as Tap-in even with a small share", () => {
+    // 88 answers with steeply falling popularity (like 'played at a World Cup').
+    const answers = Array.from({ length: 88 }, (_, i) => ({ entityId: `c${i}`, priorWeight: 1 }));
+    const prior = priorMasses(answers, (id) => 10000 / Math.sqrt(Number(id.slice(1)) + 1));
+    const s = new PromptScorer([], prior);
+    expect(s.score("c0").share).toBeLessThan(0.2); // would NOT be a Tap-in by raw share
+    expect(s.score("c0").tier).toBe("tap-in");
+    expect(s.score("c87").tier).toBe("ball-knowledge");
+  });
+});
+
 describe("PromptScorer", () => {
   const prior = priorMasses(
     [
@@ -162,7 +187,10 @@ describe("PromptScorer", () => {
       prior,
     );
     expect(s.total).toBe(1000);
-    expect(s.score("bojan")).toEqual(scoreForShare(0.1));
+    // Rank-based: Messi covers the first 90% of answers, Bojan sits in the last 10%.
+    expect(s.score("messi").tier).toBe("tap-in");
+    expect(s.score("bojan")).toMatchObject({ tier: "hidden-gem", points: 85 });
+    expect(s.score("bojan").share).toBeCloseTo(0.1);
     expect(s.score("bojan", 1).share).toBeCloseTo(101 / 1001);
     expect(s.score("nobody").tier).toBe("ball-knowledge");
   });
