@@ -1,0 +1,36 @@
+{
+  "id": "world-cup-winning-managers",
+  "text": "Name a manager who has won the men's World Cup (up to and including 2026)",
+  "category": "managers",
+  "difficulty": 5,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_winning_managers"
+  ],
+  "notes": "2026: Luis de la Fuente (Spain). Zagallo is stored as a manager entity; Beckenbauer reuses the player entity.",
+  "answers": [
+    ["manager:alberto-suppici", 1],
+    ["manager:vittorio-pozzo", 1],
+    ["manager:sepp-herberger", 1],
+    ["manager:vicente-feola", 1],
+    ["manager:aymore-moreira", 1],
+    ["manager:alf-ramsey", 1.5],
+    ["manager:mario-zagallo", 1],
+    ["manager:helmut-schon", 1],
+    ["manager:cesar-luis-menotti", 1],
+    ["manager:enzo-bearzot", 1],
+    ["manager:carlos-bilardo", 1],
+    ["manager:carlos-alberto-parreira", 1],
+    ["manager:aime-jacquet", 1],
+    ["manager:luiz-felipe-scolari", 1],
+    ["manager:marcello-lippi", 1],
+    ["manager:vicente-del-bosque", 1],
+    ["manager:joachim-low", 1],
+    ["manager:didier-deschamps", 1.5],
+    ["manager:lionel-scaloni", 1.5],
+    ["manager:luis-de-la-fuente", 1],
+    ["player:franz-beckenbauer", 0.6]
+  ]
+}

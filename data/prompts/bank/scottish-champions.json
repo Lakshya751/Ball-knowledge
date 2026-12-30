@@ -1,0 +1,26 @@
+{
+  "id": "scottish-champions",
+  "text": "Name a club that has won the Scottish top-flight league title (up to and including 2025/26)",
+  "category": "scotland",
+  "difficulty": 4,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions"
+  ],
+  "notes": "Dumbarton shared 1890/91 with Rangers. 2025/26: Celtic.",
+  "answers": [
+    ["club:celtic", 1.5],
+    ["club:rangers", 1.5],
+    ["club:aberdeen", 1.5],
+    ["club:heart-of-midlothian", 1],
+    ["club:hibernian", 1],
+    ["club:dundee", 1],
+    ["club:dundee-united", 1],
+    ["club:kilmarnock", 1],
+    ["club:motherwell", 1],
+    ["club:third-lanark", 1],
+    ["club:dumbarton", 1]
+  ]
+}

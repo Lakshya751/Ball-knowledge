@@ -1,0 +1,39 @@
+{
+  "id": "champions-league-winners",
+  "text": "Name a club that has won the European Cup / Champions League",
+  "category": "champions-league",
+  "difficulty": 1,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+  ],
+  "notes": "24 different winners; complete through 2026 (PSG beat Arsenal). Juventus weighted down: popular but only 2 titles.",
+  "answers": [
+    ["club:real-madrid", 1.2],
+    ["club:ac-milan", 1],
+    ["club:bayern-munich", 1],
+    ["club:liverpool", 1],
+    ["club:fc-barcelona", 1],
+    ["club:ajax", 1],
+    ["club:inter-milan", 1],
+    ["club:manchester-united", 1],
+    ["club:juventus", 0.4],
+    ["club:benfica", 1],
+    ["club:chelsea", 1],
+    ["club:nottingham-forest", 1],
+    ["club:porto", 1],
+    ["club:celtic", 1],
+    ["club:hamburger-sv", 1],
+    ["club:steaua-bucuresti", 1],
+    ["club:marseille", 1],
+    ["club:borussia-dortmund", 1],
+    ["club:feyenoord", 1],
+    ["club:aston-villa", 1],
+    ["club:psv-eindhoven", 1],
+    ["club:red-star-belgrade", 1],
+    ["club:manchester-city", 1],
+    ["club:paris-saint-germain", 1]
+  ]
+}

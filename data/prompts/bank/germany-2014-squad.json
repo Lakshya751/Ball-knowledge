@@ -1,0 +1,38 @@
+{
+  "id": "germany-2014-squad",
+  "text": "Name a player in Germany's 2014 World Cup-winning squad",
+  "category": "world-cup-squad",
+  "difficulty": 3,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads#Germany"
+  ],
+  "notes": "23-man squad (Mustafi injured during the tournament but remained in the squad).",
+  "answers": [
+    ["player:manuel-neuer", 1],
+    ["player:roman-weidenfeller", 1],
+    ["player:ron-robert-zieler", 1],
+    ["player:philipp-lahm", 1],
+    ["player:mats-hummels", 1],
+    ["player:jerome-boateng", 1],
+    ["player:per-mertesacker", 1],
+    ["player:benedikt-howedes", 1],
+    ["player:erik-durm", 1],
+    ["player:kevin-grosskreutz", 1],
+    ["player:matthias-ginter", 1],
+    ["player:shkodran-mustafi", 1],
+    ["player:bastian-schweinsteiger", 1],
+    ["player:toni-kroos", 1],
+    ["player:sami-khedira", 1],
+    ["player:mesut-ozil", 1],
+    ["player:mario-gotze", 1.5],
+    ["player:christoph-kramer", 1],
+    ["player:julian-draxler", 1],
+    ["player:thomas-muller", 1],
+    ["player:andre-schurrle", 1],
+    ["player:lukas-podolski", 1],
+    ["player:miroslav-klose", 1]
+  ]
+}

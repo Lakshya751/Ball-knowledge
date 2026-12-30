@@ -1,0 +1,28 @@
+{
+  "id": "premier-league-winning-managers",
+  "text": "Name a manager who has won the Premier League (up to and including 2025/26)",
+  "category": "managers",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Premier_League_managers"
+  ],
+  "notes": "2025/26: Arsenal (Arteta). Dalglish won 1994/95 with Blackburn.",
+  "answers": [
+    ["manager:alex-ferguson", 1.5],
+    ["manager:arsene-wenger", 1],
+    ["manager:jose-mourinho", 1],
+    ["manager:carlo-ancelotti", 1],
+    ["manager:roberto-mancini", 1],
+    ["manager:manuel-pellegrini", 1],
+    ["manager:antonio-conte", 1],
+    ["manager:claudio-ranieri", 2],
+    ["manager:pep-guardiola", 1],
+    ["manager:jurgen-klopp", 1],
+    ["manager:arne-slot", 1],
+    ["manager:mikel-arteta", 1],
+    ["player:kenny-dalglish", 1.5]
+  ]
+}

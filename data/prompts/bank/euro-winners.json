@@ -1,0 +1,25 @@
+{
+  "id": "euro-winners",
+  "text": "Name a country that has won the men's European Championship (the Euros)",
+  "category": "euros",
+  "difficulty": 2,
+  "createdAt": "2026-12-30T00:00:00Z",
+  "asOf": "2026-12-30",
+  "method": "manual",
+  "sources": [
+    "https://en.wikipedia.org/wiki/UEFA_European_Championship"
+  ],
+  "notes": "Complete through Euro 2024 (next: 2028).",
+  "answers": [
+    ["country:soviet-union", 1],
+    ["country:spain", 1.3],
+    ["country:italy", 1],
+    ["country:germany", 1],
+    ["country:czechoslovakia", 1],
+    ["country:france", 1],
+    ["country:netherlands", 1],
+    ["country:denmark", 2],
+    ["country:greece", 2],
+    ["country:portugal", 1.3]
+  ]
+}
