@@ -4,12 +4,12 @@ import { PlayGame } from "@/components/PlayGame";
 import { Shell } from "@/components/Shell";
 
 export const metadata: Metadata = {
-  title: "Play today's 7 · Ball Knowledge",
+  title: "Kick off · Ball Knowledge",
 };
 
 export default function PlayPage() {
   return (
-    <Shell compact>
+    <Shell backdrop={false}>
       <PlayGame />
     </Shell>
   );

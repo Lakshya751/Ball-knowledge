@@ -1,19 +1,20 @@
 import type { Tier } from "@/lib/types";
 
-/** Share-card square per tier (most common -> rarest), plus a miss. */
+/** Pitch emoji per tier, used on badges and in the match-report share line. */
 export const TIER_EMOJI: Record<Tier, string> = {
-  "tap-in": "🟩",
-  worldie: "🟦",
-  "hidden-gem": "🟪",
-  "ball-knowledge": "🟨",
+  "tap-in": "👟",
+  worldie: "🚀",
+  "hidden-gem": "💎",
+  "ball-knowledge": "🥅",
 };
 
-export const MISS_EMOJI = "⬛";
+/** A kick that didn't score. */
+export const MISS_EMOJI = "❌";
 
-/** Short explanation used in How to Play and results. */
+/** Short explanation used in How to Play. */
 export const TIER_BLURB: Record<Tier, string> = {
-  "tap-in": "Over 20% gave it",
-  worldie: "5–20% gave it",
-  "hidden-gem": "1–5% gave it",
-  "ball-knowledge": "Under 1% — elite",
+  "tap-in": "Lots of people said it. Lands just outside your box.",
+  worldie: "Fewer than 1 in 5. Flies past halfway.",
+  "hidden-gem": "Fewer than 1 in 20. Edge of their box.",
+  "ball-knowledge": "Fewer than 1 in 100. Top corner!",
 };
