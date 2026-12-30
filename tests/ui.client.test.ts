@@ -58,7 +58,7 @@ describe("mock API flow", () => {
     expect(hit.correct).toBe(true);
     expect(hit.canonicalName).toBe("Luís Figo");
     expect(hit.tier).toBe("tap-in");
-    expect(hit.points).toBe(Math.round(100 * (1 - 0.31) ** 2));
+    expect(hit.points).toBe(5); // 31% share -> floor of 5 on the log scale
 
     const again = await api.answer({ playId, promptId, input: "Prosinecki" });
     expect(again).toMatchObject({ correct: false, alreadyUsed: true, points: 0 });
@@ -126,6 +126,21 @@ describe("mock API flow", () => {
     const d2 = await api.daily();
     expect(d2.date).toBe("2027-01-02");
     expect(d2.playId).not.toBe(d1.playId);
+  });
+
+  it("explains rejections with a reason", async () => {
+    const { api } = newMock();
+    const d = await api.daily();
+    const italian = d.prompts[6].id;
+    const amb = await api.answer({ playId: d.playId, promptId: italian, input: "Milan" });
+    expect(amb).toMatchObject({ correct: false, reason: "ambiguous" });
+    const known = await api.answer({ playId: d.playId, promptId: italian, input: "Brazil" });
+    expect(known).toMatchObject({ correct: false, reason: "not-in-answer-set" });
+    const junk = await api.answer({ playId: d.playId, promptId: italian, input: "zzz" });
+    expect(junk).toMatchObject({ correct: false, reason: "unrecognized" });
+    const ok = await api.answer({ playId: d.playId, promptId: italian, input: "AC Milan" });
+    expect(ok).toMatchObject({ correct: true, tier: "worldie" });
+    expect(ok.points).toBe(Math.round((100 * (-Math.log10(0.18) - 0.5)) / 2));
   });
 
   it("normalizes input like the server intends", () => {

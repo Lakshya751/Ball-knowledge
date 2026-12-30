@@ -7,11 +7,12 @@
  * with a dynamic import, so it is only downloaded when the mock is actually used.
  *
  * Shares and points are invented but follow the v1 formula so the UI looks
- * realistic: points = round(100 * (1 - share)^2), tiers by share.
+ * realistic: points = clamp(round(100 * (-log10(share) - 0.5) / 2), 5, 100), tiers by share.
  */
 import {
   PROMPT_TIME_LIMIT_SECONDS,
   TIMER_GRACE_MS,
+  type AnswerRejectReason,
   type AnswerResponse,
   type DailyPrompt,
   type DailyResponse,
@@ -181,7 +182,7 @@ export const MOCK_PROMPTS: readonly MockPrompt[] = [
     answers: [
       a("Juventus", 0.3, "juve"),
       a("Inter Milan", 0.2, "inter", "internazionale"),
-      a("AC Milan", 0.18, "milan"),
+      a("AC Milan", 0.18, "ac milan"), // "Milan" alone is ambiguous here (AC or Inter)
       a("Napoli", 0.1),
       a("Roma", 0.06, "as roma"),
       a("Lazio", 0.05),
@@ -218,18 +219,28 @@ function tierForShare(share: number): Tier {
   return "ball-knowledge";
 }
 
-const pointsForShare = (share: number) => Math.round(100 * (1 - share) ** 2);
+/** Mirrors lib/scoring.ts (log scale, 5..100); copied, never imported, by the client. */
+const pointsForShare = (share: number) =>
+  share <= 0 ? 100 : Math.round(Math.min(100, Math.max(5, (100 * (-Math.log10(share) - 0.5)) / 2)));
 
-function matchAnswer(prompt: MockPrompt, input: string): MockAnswer | null {
-  const n = mockNormalize(input);
-  if (!n) return null;
-  const exact = prompt.answers.find(
+type MatchResult = { hit: MockAnswer } | { hit: null; reason: AnswerRejectReason };
+
+function exactMatch(prompt: MockPrompt, n: string): MockAnswer | undefined {
+  return prompt.answers.find(
     (ans) => mockNormalize(ans.name) === n || ans.aliases?.some((al) => mockNormalize(al) === n),
   );
-  if (exact) return exact;
-  // Unique surname match ("figo" style) as a small fuzzy fallback.
+}
+
+function matchAnswer(prompts: readonly MockPrompt[], prompt: MockPrompt, input: string): MatchResult {
+  const n = mockNormalize(input);
+  const exact = n ? exactMatch(prompt, n) : undefined;
+  if (exact) return { hit: exact };
+  // Surname match ("figo" style) as a small fuzzy fallback; several = ambiguous.
   const bySurname = prompt.answers.filter((ans) => mockNormalize(ans.name).split(" ").at(-1) === n);
-  return bySurname.length === 1 ? bySurname[0] : null;
+  if (bySurname.length === 1) return { hit: bySurname[0] };
+  if (bySurname.length > 1) return { hit: null, reason: "ambiguous" };
+  const known = prompts.some((p) => p !== prompt && exactMatch(p, n));
+  return { hit: null, reason: known ? "not-in-answer-set" : "unrecognized" };
 }
 
 interface Scored {
@@ -392,7 +403,8 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       if (s.scored[promptId]) {
         return { correct: false, alreadyUsed: true, points: 0, tier: null, msRemaining: remaining };
       }
-      const hit = matchAnswer(prompt!, input);
+      const match = matchAnswer(prompts, prompt!, input);
+      const hit = match.hit;
       if (hit) {
         s.scored[promptId] = { name: hit.name, share: hit.share };
         persist();
@@ -411,7 +423,7 @@ export function createMockApi(opts: MockOptions = {}): GameApi {
       persist();
       return {
         correct: false,
-        ...(repeated ? { alreadyUsed: true } : {}),
+        ...(repeated ? { alreadyUsed: true } : { reason: "reason" in match ? match.reason : "unrecognized" }),
         points: 0,
         tier: null,
         msRemaining: remaining,
