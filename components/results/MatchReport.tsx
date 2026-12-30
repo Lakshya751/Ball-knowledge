@@ -50,7 +50,7 @@ export function MatchReport({ result }: { result: PlayResult }) {
         <p className="bk-display text-sm leading-tight text-white/85">The Daily XI</p>
       </div>
       <p className="mt-1 px-3 text-center text-[0.68rem] font-bold tracking-wide text-white/75">
-        Rare goals: Hidden Gems + Ball Knowledge answers
+        Rare goals: Top Bin + Ball Knowledge answers
       </p>
 
       <div className="mt-3 flex flex-col items-center gap-1 border-t-2 border-white/10 px-4 py-3">

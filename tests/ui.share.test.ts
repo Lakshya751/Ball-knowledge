@@ -42,10 +42,10 @@ const result: PlayResult = {
 
 describe("match report share text", () => {
   it("codes each kick by tier in position order", () => {
-    expect(kickLine(result.results)).toBe("👟🚀💎🥅❌👟🥅");
+    expect(kickLine(result.results)).toBe("👟🚀🎯🥅❌👟🥅");
   });
 
-  it("counts Hidden Gem + Ball Knowledge as rare goals", () => {
+  it("counts Top Bin + Ball Knowledge as rare goals", () => {
     expect(rareGoals(result.results)).toBe(3);
     expect(rareGoals([row(1, "tap-in", 5), row(2, null)])).toBe(0);
   });
@@ -60,7 +60,7 @@ describe("match report share text", () => {
     const lines = text.split("\n");
     expect(lines[0]).toBe("Ball Knowledge FC 3–0 2027-01-01");
     expect(lines[1]).toBe("🏟️ 312 pts · 6/7 on target");
-    expect(lines[2]).toBe("👟🚀💎🥅❌👟🥅");
+    expect(lines[2]).toBe("👟🚀🎯🥅❌👟🥅");
     expect(lines[3]).toBe(`🎙️ "${reportCommentary(result)}"`);
     expect(COMMENTARY["ball-knowledge"]).toContain(reportCommentary(result));
     expect(lines[4]).toBe("https://ballknowledge.example");

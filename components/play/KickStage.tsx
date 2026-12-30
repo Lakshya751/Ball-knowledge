@@ -504,7 +504,7 @@ export function KickStage({
       ) : null}
       {celebrate ? (
         <div className="bk-celebrate" aria-hidden="true">
-          <p className="bk-display bk-outline text-5xl">TOP BINS!</p>
+          <p className="bk-display bk-outline text-5xl">GOOOAL!</p>
           <p className="bk-display bk-outline mt-1 text-2xl">Ball Knowledge 🧠</p>
         </div>
       ) : null}

@@ -113,8 +113,8 @@ export const TIERS: readonly Tier[] = ["tap-in", "worldie", "hidden-gem", "ball-
 
 export const TIER_LABELS: Record<Tier, string> = {
   "tap-in": "Tap-in",
-  worldie: "Worldie",
-  "hidden-gem": "Hidden Gem",
+  worldie: "Screamer",
+  "hidden-gem": "Top Bin",
   "ball-knowledge": "Ball Knowledge",
 };
 

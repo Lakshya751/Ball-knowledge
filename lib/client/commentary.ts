@@ -47,7 +47,7 @@ export const COMMENTARY: Record<CommentaryOutcome, readonly string[]> = {
   ],
   "ball-knowledge": [
     "Oh, that's been hit from the car park!",
-    "TOP BINS! The net is still shaking!",
+    "GOOOAL! The net is still shaking!",
     "That's not a guess, that's a doctorate in football.",
     "Somebody check those boots, they're on fire!",
     "Frame it. Hang it in the museum. Name a stand after it.",

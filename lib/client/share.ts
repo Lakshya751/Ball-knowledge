@@ -14,7 +14,7 @@ export function kickLine(results: readonly PromptResult[]): string {
     .join("");
 }
 
-/** "Rare goals" = Hidden Gem + Ball Knowledge answers. */
+/** "Rare goals" = Top Bin + Ball Knowledge answers. */
 export function rareGoals(results: readonly PromptResult[]): number {
   return results.filter((r) => r.correct && (r.tier === "hidden-gem" || r.tier === "ball-knowledge")).length;
 }
@@ -43,8 +43,8 @@ export function reportCommentary(result: PlayResult): string {
  *
  *   Ball Knowledge FC 2–0 2027-01-01
  *   🏟️ 312 pts · 6/7 on target
- *   👟🚀💎🥅❌👟🚀
- *   🎙️ "TOP BINS! The net is still shaking!"
+ *   👟🚀🎯🥅❌👟🚀
+ *   🎙️ "GOOOAL! The net is still shaking!"
  *   https://example.com
  */
 export function buildShareText(result: PlayResult, url: string): string {
