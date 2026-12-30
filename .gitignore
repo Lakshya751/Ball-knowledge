@@ -27,3 +27,6 @@ npm-debug.log*
 __pycache__/
 .venv/
 data/raw/
+
+# Agent worktrees
+.claude/
