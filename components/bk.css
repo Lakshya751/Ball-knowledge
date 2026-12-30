@@ -432,6 +432,167 @@
   animation: bk-wave 500ms ease-out 3 both;
 }
 
+/* ---------- Answer reveal: matchday team sheet ---------- */
+.bk {
+  --sheet-paper: #fffaf0;
+  --sheet-rule: rgb(16 32 43 / 0.1);
+  --sheet-gold: #a86a00;
+}
+@media (prefers-color-scheme: dark) {
+  .bk {
+    --sheet-paper: #141d17;
+    --sheet-rule: rgb(255 255 255 / 0.08);
+    --sheet-gold: #ffd166;
+  }
+}
+.bk-sheet {
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--sheet-paper);
+  border: 3px solid var(--card-line);
+  border-radius: 18px;
+}
+.bk-sheet-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--kit-1);
+  color: var(--kit-ink);
+  border-bottom: 3px solid var(--card-line);
+  background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgb(255 255 255 / 0.08) 22px 44px);
+}
+.bk-sheet-mine {
+  padding: 0.7rem 0.8rem;
+  border-radius: 14px;
+  border: 2.5px dashed var(--card-line);
+  background: var(--card);
+}
+.bk-sheet-mine:not([data-tier="miss"]) {
+  border-style: solid;
+  box-shadow: inset 6px 0 0 var(--tier-color, var(--sun));
+}
+.bk-sheet-mine[data-tier="tap-in"], .bk-sheet-row[data-tier="tap-in"] { --tier-color: var(--tier-tap-in); }
+.bk-sheet-mine[data-tier="header"] { --tier-color: var(--tier-header); }
+.bk-sheet-mine[data-tier="worldie"] { --tier-color: var(--tier-worldie); }
+.bk-sheet-mine[data-tier="hidden-gem"] { --tier-color: var(--tier-hidden-gem); }
+.bk-sheet-mine[data-tier="ball-knowledge"] { --tier-color: var(--tier-ball-knowledge); }
+
+.bk-filter {
+  --chip: var(--card-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 2.5px solid var(--card-line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  box-shadow: inset 0 -4px 0 var(--chip);
+  cursor: pointer;
+  transition: transform 90ms ease;
+}
+.bk-filter:active:not(:disabled) { transform: translateY(2px); }
+.bk-filter:disabled { opacity: 0.4; cursor: not-allowed; }
+.bk-filter[data-tier="tap-in"] { --chip: var(--tier-tap-in); }
+.bk-filter[data-tier="header"] { --chip: var(--tier-header); }
+.bk-filter[data-tier="worldie"] { --chip: var(--tier-worldie); }
+.bk-filter[data-tier="hidden-gem"] { --chip: var(--tier-hidden-gem); }
+.bk-filter[data-tier="ball-knowledge"] { --chip: var(--tier-ball-knowledge); }
+.bk-filter[data-tier="all"] { --chip: var(--sun); }
+.bk-filter[aria-pressed="true"] {
+  background: var(--chip);
+  color: #10202b;
+  box-shadow: 0 3px 0 var(--card-line);
+}
+.bk-filter[data-tier="worldie"][aria-pressed="true"] { color: #fff; }
+
+.bk-sheet-list {
+  display: flex;
+  flex-direction: column;
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 2px solid var(--card-line);
+  border-bottom: 2px solid var(--card-line);
+}
+.bk-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--sheet-rule);
+}
+.bk-sheet-row:last-child { border-bottom: 0; }
+.bk-sheet-row[data-mine] {
+  background: color-mix(in srgb, var(--sun) 28%, transparent);
+  border-radius: 10px;
+}
+.bk-sheet-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 8px;
+  background: var(--kit-1);
+  color: var(--kit-ink);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 0.8rem;
+}
+.bk-sheet-you {
+  flex: none;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--sun);
+  color: #10202b;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bk-sheet-bar {
+  position: relative;
+  flex: 1;
+  max-width: 7rem;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sheet-rule);
+  overflow: hidden;
+}
+.bk-sheet-bar > span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  border-radius: inherit;
+  background: var(--sun);
+}
+.bk-sheet-bar > span[data-tier="tap-in"] { background: var(--tier-tap-in); }
+.bk-sheet-bar > span[data-tier="header"] { background: var(--tier-header); }
+.bk-sheet-bar > span[data-tier="worldie"] { background: var(--tier-worldie); }
+.bk-sheet-bar > span[data-tier="hidden-gem"] { background: var(--tier-hidden-gem); }
+.bk-sheet-bar > span[data-tier="ball-knowledge"] { background: var(--tier-ball-knowledge); }
+.bk-sheet-tier {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--card-line);
+  background: var(--card-2);
+  font-size: 0.95rem;
+}
+.bk-sheet-tier[data-tier="tap-in"] { background: var(--tier-tap-in); }
+.bk-sheet-tier[data-tier="header"] { background: var(--tier-header); }
+.bk-sheet-tier[data-tier="worldie"] { background: var(--tier-worldie); }
+.bk-sheet-tier[data-tier="hidden-gem"] { background: var(--tier-hidden-gem); }
+.bk-sheet-tier[data-tier="ball-knowledge"] { background: var(--tier-ball-knowledge); }
+
 /* ---------- Kit picker ---------- */
 .bk-dialog {
   width: min(92vw, 440px);

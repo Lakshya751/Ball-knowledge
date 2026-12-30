@@ -203,6 +203,9 @@ describe("HTTP client + mock switch", () => {
       },
       answer: async () => ({ correct: false, points: 0, tier: null, msRemaining: 0 }),
       finish: async () => ({ playId: "real", date: "2027-01-01", totalScore: 0, results: [], final: false }),
+      reveal: async () => {
+        throw new ApiRequestError(403, "not_revealed", "locked");
+      },
       results: async (date) => ({ date, final: false, play: null, prompts: [] }),
     };
     const loadMock = vi.fn(async () => createMockApi({ storage: null }));
