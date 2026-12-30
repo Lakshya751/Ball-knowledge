@@ -10,7 +10,8 @@ page's Wikidata item and short description. Prints a review table and flags:
 With --write, fills wikidataId for entities that have none (never overwrites; MISSING/DISAMBIG
 entries are left null).
 
-Usage: python3 data/prompts/tools/resolve_qids.py [--write]
+Usage: python3 data/prompts/tools/resolve_qids.py [--write] [--missing-only] [--petscan]
+  --petscan  resolve via PetScan (Toolforge) instead of the Wikipedia API (use when rate-limited)
 Generic User-Agent, no personal information.
 """
 import json
@@ -53,12 +54,62 @@ def query(titles):
     raise RuntimeError("unreachable")
 
 
+PETSCAN = "https://petscan.toolforge.org/"
+# Pages carrying one of these infoboxes count as "looks like the right kind of thing" in --petscan mode.
+INFOBOXES = {
+    "player": ["Infobox football biography", "Infobox football biography 2"],
+    "manager": ["Infobox football biography", "Infobox football biography 2"],
+    "club": ["Infobox football club", "Infobox sports club", "Infobox football club season"],
+    "country": ["Infobox country", "Infobox former country", "Infobox national football team"],
+}
+
+
+def petscan(titles, templates=None):
+    params = {"language": "en", "project": "wikipedia", "manual_list": "\n".join(titles),
+              "manual_list_wiki": "enwiki", "format": "json", "doit": "1"}
+    if templates:
+        params["templates_any"] = "\n".join(templates)
+    url = PETSCAN + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        rows = json.load(r)["*"][0]["a"]["*"]
+    return {row["title"].replace("_", " "): row for row in rows}
+
+
+def resolve_petscan(todo):
+    """Fallback when the Wikimedia APIs are rate-limiting: PetScan (Toolforge) manual-list lookup.
+    No redirects are followed and no short description is available, so it emulates the API
+    result shape: missing pages -> MISSING, pages under 3 kB (disambiguation/redirect stubs) ->
+    DISAMBIG, pages without a football/country infobox -> description 'no matching infobox'."""
+    resolved = {}
+    titles = [e["enwiki"] for e in todo]
+    found = {}
+    for i in range(0, len(titles), 200):
+        found.update(petscan(titles[i:i + 200]))
+    ok = set()
+    for kind, boxes in INFOBOXES.items():
+        kt = [e["enwiki"] for e in todo if e["kind"] == kind]
+        for i in range(0, len(kt), 200):
+            ok.update(petscan(kt[i:i + 200], boxes))
+    for e in todo:
+        row = found.get(e["enwiki"])
+        if not row:
+            resolved[e["enwiki"]] = None
+            continue
+        page = {"pageprops": {"wikibase_item": row.get("q")}}
+        if row.get("len", 0) < 3000:
+            page["pageprops"]["disambiguation"] = ""
+        page["description"] = f"{KIND_HINTS[e['kind']][0]} (infobox ok)" if e["enwiki"] in ok else "no matching infobox"
+        resolved[e["enwiki"]] = page
+    return resolved
+
+
 def main():
     write = "--write" in sys.argv
     ents = json.load(open(PATH, encoding="utf-8"))
-    todo = [e for e in ents if e.get("enwiki")]
-    resolved = {}
-    for i in range(0, len(todo), 40):
+    todo = [e for e in ents if e.get("enwiki") and not ("--missing-only" in sys.argv and e.get("wikidataId"))]
+    resolved = resolve_petscan(todo) if "--petscan" in sys.argv else {}
+    for i in range(0, 0 if "--petscan" in sys.argv else len(todo), 40):
         batch = [e["enwiki"] for e in todo[i:i + 40]]
         q = query(batch)
         mapping = {t: t for t in batch}
