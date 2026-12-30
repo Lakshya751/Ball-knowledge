@@ -12,15 +12,15 @@
   "notes": "2030/2034 hosts are excluded (not yet hosted).",
   "answers": [
     ["country:uruguay", 1],
-    ["country:italy", 1],
+    ["country:italy", 1.3],
     ["country:france", 1],
     ["country:brazil", 1.2],
     ["country:switzerland", 1],
     ["country:sweden", 1],
     ["country:chile", 1],
-    ["country:england", 1],
+    ["country:england", 1.6],
     ["country:mexico", 1.3],
-    ["country:germany", 1],
+    ["country:germany", 1.4],
     ["country:argentina", 1],
     ["country:spain", 1],
     ["country:united-states", 1.5],
@@ -28,7 +28,7 @@
     ["country:japan", 1],
     ["country:south-africa", 2],
     ["country:russia", 1.5],
-    ["country:qatar", 2],
+    ["country:qatar", 2.0],
     ["country:canada", 1.5]
   ]
 }
