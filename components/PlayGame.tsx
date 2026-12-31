@@ -8,10 +8,12 @@ import { ApiRequestError, getGameApi } from "@/lib/client/api";
 import { commentaryFor, type CommentaryOutcome } from "@/lib/client/commentary";
 import { landingFor, markerFor } from "@/lib/client/pitch";
 import { SKIP_CONFIRM_MS, inputAfterAnswer, resumeFrom, skipTap, type Outcome } from "@/lib/client/play";
+import * as sfx from "@/lib/client/sfx";
 import { clearProgress, loadProgress, readJson, saveProgress, saveResult, writeJson } from "@/lib/client/storage";
 import { CommentaryBanner } from "./play/CommentaryBanner";
 import { KickStage, type KickHandle, type KickMarker } from "./play/KickStage";
 import { Whistle } from "./play/Whistle";
+import { ScoreTicker } from "./ScoreTicker";
 import { TierBadge } from "./TierBadge";
 import { TimerBar } from "./TimerBar";
 import { useCountdown } from "./useCountdown";
@@ -98,6 +100,7 @@ export function PlayGame() {
       setLocked(true);
       setDeadline(null);
       setWhistle("Full time!");
+      sfx.whistle(3, true);
       setAnnounce("Full time! Tallying your score.");
       try {
         const result = await api.finish({ playId: daily.playId });
@@ -214,6 +217,7 @@ export function PlayGame() {
         setFrozenMs(null);
         setLocked(false);
         setDeadline(performance.now() + res.msRemaining);
+        if (index === 0) sfx.whistle(1);
         setAnnounce(`Prompt ${prompt.position} of ${daily.prompts.length}: ${prompt.text}`);
         requestAnimationFrame(() => inputRef.current?.focus());
       })
@@ -247,6 +251,7 @@ export function PlayGame() {
     const caption = commentaryFor("time-up", seedFor());
     setFeedback({ kind: "timeup", caption });
     setWhistle("Time's up!");
+    sfx.whistle(2);
     setAnnounce(`Time's up! ${caption}`);
     markOutcome(index, "miss");
     advance(ADVANCE_AFTER_TIMEUP_MS);
@@ -258,6 +263,17 @@ export function PlayGame() {
 
   const countdown = useCountdown(deadline, onExpire);
   const msLeft = frozenMs ?? countdown;
+
+  // Clock ticks for the last five seconds.
+  const secsLeft = msLeft === null ? null : Math.ceil(msLeft / 1000);
+  const lastTick = useRef("");
+  useEffect(() => {
+    if (locked || deadline === null || secsLeft === null || secsLeft < 1 || secsLeft > 5) return;
+    const key = `${index}:${secsLeft}`;
+    if (lastTick.current === key) return; // e.g. the clock re-synced after a wrong answer
+    lastTick.current = key;
+    sfx.tick(secsLeft === 1);
+  }, [secsLeft, locked, deadline, index]);
 
   function shake() {
     const el = shakeRef.current;
@@ -310,7 +326,8 @@ export function PlayGame() {
         setAnnounce(
           `Correct! ${name}. ${TIER_LABELS[tier]}, ${res.points} points, ${landing.distance} metres. ${caption}`,
         );
-        await stageRef.current?.kick({ points: res.points, tier, seed: prompt.id });
+        sfx.kick(tier === "ball-knowledge" ? 1.2 : 1);
+        await stageRef.current?.kick({ points: res.points, tier, seed: prompt.id, onLand: () => sfx.crowd(tier) });
         setMarkers((m) => {
           const rest = m.filter((x) => x.n !== prompt.position);
           const spot = markerFor(landing, rest.filter((x) => x.tier === "ball-knowledge").length);
@@ -329,6 +346,11 @@ export function PlayGame() {
         setFeedback({ kind: "wrong", input: text, caption, message: r.message, candidates });
         setAnnounce(`${r.message}${candidates?.length ? ` ${candidates.join(", ")}?` : ""} ${caption}`);
         shake();
+        if (r.kick === "hop") sfx.pop();
+        else {
+          sfx.kick(0.5);
+          sfx.groan();
+        }
         void stageRef.current?.miss(r.kick, `${prompt.id}|${tries.current}`);
       }
     } catch (err) {
@@ -426,14 +448,17 @@ export function PlayGame() {
               </li>
             ))}
           </ol>
-          <p className="bk-board flex items-center gap-2 px-3 py-1">
-            <span className="text-xs font-black tracking-widest uppercase bk-kit-accent">Pts</span>
-            <span className="bk-digit text-xl">{String(total).padStart(3, "0")}</span>
-          </p>
+          <ScoreTicker value={total} />
         </div>
 
         {prompt ? (
-          <section key={prompt.id} className="bk-card bk-rise pointer-events-auto p-4" aria-labelledby="prompt-text">
+          <section
+            key={prompt.id}
+            className="bk-card bk-next pointer-events-auto p-4"
+            data-urgent={!locked && secsLeft !== null && secsLeft <= 5 ? true : undefined}
+            data-result={feedback?.kind === "correct" ? feedback.tier : feedback?.kind === "timeup" ? "timeup" : undefined}
+            aria-labelledby="prompt-text"
+          >
             <p className="bk-display text-sm tracking-wide uppercase" style={{ color: "var(--ink-soft)" }}>
               Prompt {prompt.position} <span aria-hidden="true">/</span>
               <span className="bk-sr-only"> of </span> {n}

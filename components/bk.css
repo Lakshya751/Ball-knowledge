@@ -686,6 +686,59 @@
   75% { transform: rotate(6deg); }
 }
 
+/* ---------- Game feel (feat/juice) ---------- */
+@keyframes bk-next {
+  0% { transform: translateX(60px) rotate(2deg) scale(0.96); opacity: 0; }
+  60% { transform: translateX(-6px) rotate(-0.5deg) scale(1.01); opacity: 1; }
+  100% { transform: translateX(0) rotate(0) scale(1); }
+}
+@keyframes bk-urgent {
+  0%, 100% { box-shadow: 0 6px 0 var(--card-line), 0 0 0 0 rgb(255 59 92 / 0); }
+  50% { box-shadow: 0 6px 0 var(--card-line), 0 0 0 6px rgb(255 59 92 / 0.55); }
+}
+@keyframes bk-glow {
+  0% { box-shadow: 0 6px 0 var(--card-line), 0 0 0 0 var(--glow); }
+  35% { box-shadow: 0 6px 0 var(--card-line), 0 0 0 8px var(--glow), 0 0 40px 8px var(--glow); }
+  100% { box-shadow: 0 6px 0 var(--card-line), 0 0 0 3px var(--glow); }
+}
+@keyframes bk-gain {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  20% { transform: translate(-50%, 6px) scale(1.25); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(-50%, 46px) scale(1); opacity: 0; }
+}
+@keyframes bk-bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35); color: #fff; text-shadow: 0 0 14px var(--led); }
+  100% { transform: scale(1); }
+}
+.bk-next { animation: bk-next 420ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+.bk-card[data-urgent] { animation: bk-urgent 1s ease-in-out infinite; border-color: var(--danger); }
+.bk-card[data-result] { animation: bk-glow 900ms ease-out both; }
+.bk-card[data-result="tap-in"] { --glow: var(--tier-tap-in); }
+.bk-card[data-result="header"] { --glow: var(--tier-header); }
+.bk-card[data-result="worldie"] { --glow: var(--tier-worldie); }
+.bk-card[data-result="hidden-gem"] { --glow: var(--tier-hidden-gem); }
+.bk-card[data-result="ball-knowledge"] { --glow: var(--tier-ball-knowledge); }
+.bk-card[data-result="timeup"] { --glow: rgb(255 59 92 / 0.7); }
+.bk-bump { display: inline-block; animation: bk-bump 700ms ease-out; }
+.bk-gain {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 3px solid #000;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 30;
+  animation: bk-gain 1300ms ease-out both;
+}
+
 .bk-pop { animation: bk-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 .bk-rise { animation: bk-rise 360ms ease-out both; }
 .bk-bob { animation: bk-bob 1.6s ease-in-out infinite; }

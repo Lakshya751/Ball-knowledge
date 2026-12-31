@@ -7,7 +7,7 @@ import { useState } from "react";
  * unless built with NEXT_PUBLIC_ENABLE_TEST_MODE=1 (`npm run preview`). Next.js
  * inlines both values, so it is compiled away on the live site.
  * Resets the server-side device id, clears saved progress/results in this
- * browser (the kit choice is kept) and starts the next practice round.
+ * browser (the kit and sound choices are kept) and starts the next practice round.
  */
 export function DevReplayButton() {
   const [busy, setBusy] = useState(false);
@@ -24,7 +24,7 @@ export function DevReplayButton() {
       const keys: string[] = [];
       for (let i = 0; i < window.localStorage.length; i++) {
         const k = window.localStorage.key(i);
-        if (k && k.startsWith("bk:") && k !== "bk:kit") keys.push(k);
+        if (k && k.startsWith("bk:") && k !== "bk:kit" && k !== "bk:sound") keys.push(k);
       }
       keys.forEach((k) => window.localStorage.removeItem(k));
     } catch {

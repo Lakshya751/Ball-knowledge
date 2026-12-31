@@ -42,7 +42,7 @@ export interface KickMarker {
 
 export interface KickHandle {
   /** Kick a correct answer; resolves when the ball has landed. */
-  kick(opts: { points: number; tier: Tier | null; seed: string }): Promise<Landing>;
+  kick(opts: { points: number; tier: Tier | null; seed: string; onLand?: (landing: Landing) => void }): Promise<Landing>;
   /** A wrong answer: scuff, corner-flag shank, or a nervous hop on the spot. */
   miss(kind: "scuff" | "flag" | "hop", seed: string): Promise<void>;
   /** Ball back on the spot and camera back to your end. */
@@ -328,7 +328,7 @@ export function KickStage({
   }, [size]);
 
   useImperativeHandle(handleRef, () => ({
-    async kick({ points, tier, seed }) {
+    async kick({ points, tier, seed, onLand }) {
       const gg = geom.current;
       const landing = landingFor(points, tier, seed);
       if (!gg) return landing;
@@ -338,6 +338,7 @@ export function KickStage({
       if (reducedMotion()) {
         placeAll(gg, landing, landing.endHeight, Math.max(-6, landing.y));
         setReadout(`${landing.distance}m`);
+        onLand?.(landing);
         if (big) {
           setCelebrate(true);
           later(2400, () => setCelebrate(false));
@@ -354,6 +355,7 @@ export function KickStage({
       countUp(duration, landing.distance, big, (n) => `${Math.round(n)}m`);
       await fly(gg, landing, { endHeight: landing.endHeight, slowMo: big, spin: landing.distance * 14, duration, follow: true });
       setReadout(`${landing.distance}m`);
+      onLand?.(landing);
       if (big) {
         celebrateBig();
         await bounce(gg, 0.25);

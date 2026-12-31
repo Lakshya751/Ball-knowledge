@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { KitPicker } from "./KitPicker";
 import { Ball } from "./pitch/Ball";
 import { PitchBackdrop } from "./pitch/PitchBackdrop";
+import { SoundToggle } from "./SoundToggle";
 import "./bk.css";
 
 /**
@@ -24,7 +25,10 @@ export function Shell({
           <Ball size={22} />
           <span className="bk-display text-lg">Ball Knowledge</span>
         </Link>
-        <KitPicker />
+        <div className="flex items-center gap-2">
+          <SoundToggle />
+          <KitPicker />
+        </div>
       </header>
       <main className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col px-4 pt-3 pb-8">{children}</main>
     </div>
