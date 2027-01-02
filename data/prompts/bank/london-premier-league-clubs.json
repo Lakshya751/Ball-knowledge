@@ -1,0 +1,23 @@
+{
+  "id": "london-premier-league-clubs",
+  "text": "Name a London club that has played in the Premier League",
+  "category": "premier-league",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_Premier_League_clubs", "https://en.wikipedia.org/wiki/List_of_football_clubs_in_London"],
+  "notes": "Clubs based in Greater London with at least one Premier League season (1992/93–2026/27). Watford (Hertfordshire) is outside London and not included; Wimbledon FC (now MK Dons' predecessor) is. The set cannot change before the end of 2026/27.",
+  "answers": [
+    ["club:arsenal", 0.71],
+    ["club:chelsea", 0.75],
+    ["club:tottenham-hotspur", 0.71],
+    ["club:west-ham-united", 1.0],
+    ["club:fulham", 1.2],
+    ["club:crystal-palace", 1.07],
+    ["club:brentford", 1.04],
+    ["club:charlton-athletic", 1.8],
+    ["club:queens-park-rangers", 1.5],
+    ["club:wimbledon-fc", 1.88]
+  ]
+}

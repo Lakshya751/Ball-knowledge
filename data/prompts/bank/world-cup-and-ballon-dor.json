@@ -1,0 +1,26 @@
+{
+  "id": "world-cup-and-ballon-dor",
+  "text": "Name a player who has won both the men's World Cup and the Ballon d'Or",
+  "category": "awards",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/Ballon_d%27Or", "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_winning_players"],
+  "notes": "World Cup winner = member of a winning squad (1930–2026); Ballon d'Or won at any time (1956–2026, men's award). Charlton, Beckenbauer, Gerd Müller, Rossi, Matthäus, Zidane, Rivaldo, Ronaldo, Ronaldinho, Kaká, Cannavaro, Messi, Rodri (Ballon d'Or 2024, World Cup 2026). 2026 Ballon d'Or winner Harry Kane has not won the World Cup.",
+  "answers": [
+    ["player:bobby-charlton", 1.2],
+    ["player:franz-beckenbauer", 1.14],
+    ["player:gerd-muller", 1.2],
+    ["player:paolo-rossi", 2.0],
+    ["player:lothar-matthaus", 1.5],
+    ["player:zinedine-zidane", 0.93],
+    ["player:rivaldo", 1.4],
+    ["player:ronaldo-nazario", 0.71],
+    ["player:ronaldinho", 1.0],
+    ["player:kaka", 1.25],
+    ["player:fabio-cannavaro", 2.67],
+    ["player:lionel-messi", 0.9],
+    ["player:rodri", 1.29]
+  ]
+}

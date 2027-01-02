@@ -6070,5 +6070,393 @@
  {
   "entityId": "player:john-cunningham",
   "alias": "Cunningham"
+ },
+ {
+  "entityId": "player:aggelos-charisteas",
+  "alias": "Angelos Charisteas"
+ },
+ {
+  "entityId": "player:giourkas-seitaridis",
+  "alias": "Giourkas Seitaridis"
+ },
+ {
+  "entityId": "player:yassine-bounou",
+  "alias": "Bono"
+ },
+ {
+  "entityId": "player:lindsey-heaps",
+  "alias": "Lindsey Horan"
+ },
+ {
+  "entityId": "player:mallory-swanson",
+  "alias": "Mallory Pugh"
+ },
+ {
+  "entityId": "player:julie-ertz",
+  "alias": "Julie Johnston"
+ },
+ {
+  "entityId": "player:morgan-gautrat",
+  "alias": "Morgan Brian"
+ },
+ {
+  "entityId": "player:mikel-john-obi",
+  "alias": "John Obi Mikel"
+ },
+ {
+  "entityId": "player:mikel-john-obi",
+  "alias": "Obi Mikel"
+ },
+ {
+  "entityId": "player:mikel-john-obi",
+  "alias": "Mikel"
+ },
+ {
+  "entityId": "player:khadija-shaw",
+  "alias": "Bunny Shaw"
+ },
+ {
+  "entityId": "club:fc-vado",
+  "alias": "Vado"
+ },
+ {
+  "entityId": "club:lr-vicenza",
+  "alias": "Vicenza"
+ },
+ {
+  "entityId": "club:airdrieonians-f-c",
+  "alias": "Airdrie"
+ },
+ {
+  "entityId": "club:greenock-morton-f-c",
+  "alias": "Morton"
+ },
+ {
+  "entityId": "club:inverness-caledonian-thistle-fc",
+  "alias": "Inverness"
+ },
+ {
+  "entityId": "club:inverness-caledonian-thistle-fc",
+  "alias": "Caley Thistle"
+ },
+ {
+  "entityId": "club:inverness-caledonian-thistle-fc",
+  "alias": "Inverness CT"
+ },
+ {
+  "entityId": "club:queen-s-park-f-c",
+  "alias": "Queens Park"
+ },
+ {
+  "entityId": "club:dunfermline-athletic-fc",
+  "alias": "Dunfermline"
+ },
+ {
+  "entityId": "club:partick-thistle-fc",
+  "alias": "Partick"
+ },
+ {
+  "entityId": "club:st-mirren-fc",
+  "alias": "St Mirren"
+ },
+ {
+  "entityId": "club:st-johnstone-fc",
+  "alias": "St Johnstone"
+ },
+ {
+  "entityId": "club:falkirk-fc",
+  "alias": "Falkirk"
+ },
+ {
+  "entityId": "club:queen-s-park-f-c",
+  "alias": "Queen's Park F.C."
+ },
+ {
+  "entityId": "club:vale-of-leven-f-c",
+  "alias": "Vale of Leven F.C."
+ },
+ {
+  "entityId": "club:clyde-f-c",
+  "alias": "Clyde F.C."
+ },
+ {
+  "entityId": "club:renton-f-c",
+  "alias": "Renton F.C."
+ },
+ {
+  "entityId": "club:airdrieonians-f-c",
+  "alias": "Airdrieonians F.C."
+ },
+ {
+  "entityId": "club:east-fife-f-c",
+  "alias": "East Fife F.C."
+ },
+ {
+  "entityId": "club:greenock-morton-f-c",
+  "alias": "Greenock Morton F.C."
+ },
+ {
+  "entityId": "club:st-bernard-s-f-c",
+  "alias": "St Bernard's F.C."
+ },
+ {
+  "entityId": "club:hafia-fc",
+  "alias": "Hafia FC"
+ },
+ {
+  "entityId": "club:enyimba-f-c",
+  "alias": "Enyimba F.C."
+ },
+ {
+  "entityId": "club:pyramids-fc",
+  "alias": "Pyramids FC"
+ },
+ {
+  "entityId": "club:al-ahly-sc",
+  "alias": "Al Ahly"
+ },
+ {
+  "entityId": "club:al-ahly-sc",
+  "alias": "Ahly"
+ },
+ {
+  "entityId": "club:zamalek-sc",
+  "alias": "Zamalek"
+ },
+ {
+  "entityId": "club:tp-mazembe",
+  "alias": "Mazembe"
+ },
+ {
+  "entityId": "club:tp-mazembe",
+  "alias": "Englebert"
+ },
+ {
+  "entityId": "club:esperance-sportive-de-tunis",
+  "alias": "Esperance"
+ },
+ {
+  "entityId": "club:esperance-sportive-de-tunis",
+  "alias": "ES Tunis"
+ },
+ {
+  "entityId": "club:wydad-athletic-club",
+  "alias": "Wydad"
+ },
+ {
+  "entityId": "club:wydad-athletic-club",
+  "alias": "Wydad Casablanca"
+ },
+ {
+  "entityId": "club:raja-club-athletic",
+  "alias": "Raja Casablanca"
+ },
+ {
+  "entityId": "club:raja-club-athletic",
+  "alias": "Raja"
+ },
+ {
+  "entityId": "club:asante-kotoko-s-c",
+  "alias": "Asante Kotoko"
+ },
+ {
+  "entityId": "club:asante-kotoko-s-c",
+  "alias": "Kotoko"
+ },
+ {
+  "entityId": "club:mamelodi-sundowns-fc",
+  "alias": "Mamelodi Sundowns"
+ },
+ {
+  "entityId": "club:mamelodi-sundowns-fc",
+  "alias": "Sundowns"
+ },
+ {
+  "entityId": "club:enyimba-f-c",
+  "alias": "Enyimba"
+ },
+ {
+  "entityId": "club:as-vita-club",
+  "alias": "Vita Club"
+ },
+ {
+  "entityId": "club:accra-hearts-of-oak-s-c",
+  "alias": "Hearts of Oak"
+ },
+ {
+  "entityId": "club:etoile-sportive-du-sahel",
+  "alias": "Etoile du Sahel"
+ },
+ {
+  "entityId": "club:etoile-sportive-du-sahel",
+  "alias": "ES Sahel"
+ },
+ {
+  "entityId": "club:ismaily-sc",
+  "alias": "Ismaily"
+ },
+ {
+  "entityId": "club:far-rabat",
+  "alias": "AS FAR"
+ },
+ {
+  "entityId": "club:orlando-pirates-fc",
+  "alias": "Orlando Pirates"
+ },
+ {
+  "entityId": "club:asec-mimosas",
+  "alias": "ASEC"
+ },
+ {
+  "entityId": "club:cara-brazzaville",
+  "alias": "CARA"
+ },
+ {
+  "entityId": "club:pyramids-fc",
+  "alias": "Pyramids"
+ },
+ {
+  "entityId": "club:mc-alger",
+  "alias": "Mouloudia Alger"
+ },
+ {
+  "entityId": "club:canon-yaounde",
+  "alias": "Canon"
+ },
+ {
+  "entityId": "club:hafia-fc",
+  "alias": "Hafia Conakry"
+ },
+ {
+  "entityId": "club:sporting-kansas-city",
+  "alias": "Kansas City Wizards"
+ },
+ {
+  "entityId": "club:san-jose-earthquakes",
+  "alias": "San Jose Clash"
+ },
+ {
+  "entityId": "club:arsenal-w-f-c",
+  "alias": "Arsenal"
+ },
+ {
+  "entityId": "club:aston-villa-w-f-c",
+  "alias": "Aston Villa"
+ },
+ {
+  "entityId": "club:aston-villa-w-f-c",
+  "alias": "Villa"
+ },
+ {
+  "entityId": "club:birmingham-city-w-f-c",
+  "alias": "Birmingham"
+ },
+ {
+  "entityId": "club:birmingham-city-w-f-c",
+  "alias": "Birmingham City"
+ },
+ {
+  "entityId": "club:brighton-hove-albion-w-f-c",
+  "alias": "Brighton"
+ },
+ {
+  "entityId": "club:charlton-athletic-w-f-c",
+  "alias": "Charlton"
+ },
+ {
+  "entityId": "club:chelsea-f-c-women",
+  "alias": "Chelsea"
+ },
+ {
+  "entityId": "club:crystal-palace-f-c-women",
+  "alias": "Crystal Palace"
+ },
+ {
+  "entityId": "club:crystal-palace-f-c-women",
+  "alias": "Palace"
+ },
+ {
+  "entityId": "club:everton-f-c-women",
+  "alias": "Everton"
+ },
+ {
+  "entityId": "club:liverpool-f-c-women",
+  "alias": "Liverpool"
+ },
+ {
+  "entityId": "club:london-city-lionesses",
+  "alias": "London City"
+ },
+ {
+  "entityId": "club:manchester-city-w-f-c",
+  "alias": "Manchester City"
+ },
+ {
+  "entityId": "club:manchester-city-w-f-c",
+  "alias": "Man City"
+ },
+ {
+  "entityId": "club:manchester-united-w-f-c",
+  "alias": "Manchester United"
+ },
+ {
+  "entityId": "club:manchester-united-w-f-c",
+  "alias": "Man Utd"
+ },
+ {
+  "entityId": "club:manchester-united-w-f-c",
+  "alias": "Man United"
+ },
+ {
+  "entityId": "club:tottenham-hotspur-f-c-women",
+  "alias": "Tottenham"
+ },
+ {
+  "entityId": "club:tottenham-hotspur-f-c-women",
+  "alias": "Spurs"
+ },
+ {
+  "entityId": "club:west-ham-united-f-c-women",
+  "alias": "West Ham"
+ },
+ {
+  "entityId": "club:red-star-fc",
+  "alias": "Red Star"
+ },
+ {
+  "entityId": "club:cs-sedan-ardennes",
+  "alias": "Sedan"
+ },
+ {
+  "entityId": "club:en-avant-de-guingamp",
+  "alias": "Guingamp"
+ },
+ {
+  "entityId": "club:sc-bastia",
+  "alias": "Bastia"
+ },
+ {
+  "entityId": "club:as-cannes",
+  "alias": "Cannes"
+ },
+ {
+  "entityId": "club:excelsior-ac-roubaix",
+  "alias": "Roubaix"
+ },
+ {
+  "entityId": "club:as-nancy-lorraine",
+  "alias": "Nancy"
+ },
+ {
+  "entityId": "club:ca-paris-charenton",
+  "alias": "CA Paris"
+ },
+ {
+  "entityId": "club:fc-metz",
+  "alias": "Metz"
+ },
+ {
+  "entityId": "club:stade-rennais-fc",
+  "alias": "Rennes"
  }
 ]

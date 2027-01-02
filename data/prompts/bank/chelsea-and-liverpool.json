@@ -1,0 +1,32 @@
+{
+  "id": "chelsea-and-liverpool",
+  "text": "Name a player who played for both Chelsea and Liverpool",
+  "category": "club-overlap",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Category:Chelsea_F.C._players", "https://en.wikipedia.org/wiki/Category:Liverpool_F.C._players"],
+  "notes": "Senior first-team players only. Built with generate.py overlap: candidates from the intersection of the two Wikipedia player categories plus Wikidata (ETL) stints, kept only if the player's infobox lists a senior spell (clubsN, loans included) at both clubs with at least one league appearance. Youth-only, reserve/B-team, wartime-guest and zero-appearance spells are excluded. Added by hand: Dominic Solanke (his only Chelsea appearance was in the Champions League, so the infobox shows 0 league caps).",
+  "answers": [
+    ["player:boudewijn-zenden", 0.92],
+    ["player:daniel-sturridge", 1.19],
+    ["player:fabio-borini", 1.02],
+    ["player:fernando-torres", 1.67],
+    ["player:glen-johnson", 1.19],
+    ["player:joe-cole", 1.41],
+    ["player:joey-jones", 1],
+    ["player:jordan-henderson", 1.03],
+    ["player:mohamed-salah", 1.0],
+    ["player:nicolas-anelka", 2.5],
+    ["player:nigel-spackman", 1],
+    ["player:raheem-sterling", 1.8],
+    ["player:raul-meireles", 0.9],
+    ["player:tony-hateley", 1],
+    ["player:victor-moses", 0.91],
+    ["player:yossi-benayoun", 1.21],
+    ["player:alf-hanson", 1],
+    ["player:david-speedie", 1],
+    ["player:dominic-solanke", 1.07]
+  ]
+}

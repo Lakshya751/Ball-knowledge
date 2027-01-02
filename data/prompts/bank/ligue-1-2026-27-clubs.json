@@ -1,0 +1,31 @@
+{
+  "id": "ligue-1-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Ligue 1",
+  "category": "current-league",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1#Stadiums_and_locations"],
+  "notes": "The 18 clubs of 2026/27 from the season's stadiums-and-locations table (Le Mans and Troyes promoted; Nantes and Metz not in the league).",
+  "answers": [
+    ["club:angers-sco", 0.59],
+    ["club:auxerre", 2.67],
+    ["club:stade-brestois-29", 0.63],
+    ["club:le-havre-ac", 0.57],
+    ["club:le-mans-fc", 0.5],
+    ["club:lens", 1.73],
+    ["club:lille", 1.32],
+    ["club:fc-lorient", 0.46],
+    ["club:lyon", 1.68],
+    ["club:marseille", 1.12],
+    ["club:monaco", 1.9],
+    ["club:nice", 2.8],
+    ["club:paris-fc", 0.82],
+    ["club:paris-saint-germain", 0.93],
+    ["club:stade-rennais-fc", 0.83],
+    ["club:strasbourg", 2.2],
+    ["club:toulouse-fc", 0.68],
+    ["club:es-troyes-ac", 0.53]
+  ]
+}

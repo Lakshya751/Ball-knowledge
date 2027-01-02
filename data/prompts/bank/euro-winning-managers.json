@@ -1,0 +1,30 @@
+{
+  "id": "euro-winning-managers",
+  "text": "Name a manager who has won the men's Euros",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_European_Championship#Winning_managers", "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_winning_managers"],
+  "notes": "Head coaches of the 17 winners, 1960–2024 (next edition 2028). Each won it once.",
+  "answers": [
+    ["player:gavriil-kachalin", 0.9],
+    ["manager:jose-villalonga", 8.0],
+    ["player:ferruccio-valcareggi", 0.75],
+    ["manager:helmut-schon", 6.67],
+    ["manager:vaclav-jezek", 1.01],
+    ["manager:jupp-derwall", 0.88],
+    ["player:michel-hidalgo", 0.92],
+    ["manager:rinus-michels", 4.0],
+    ["player:richard-moller-nielsen", 1.12],
+    ["manager:berti-vogts", 1.08],
+    ["player:roger-lemerre", 0.99],
+    ["manager:otto-rehhagel", 1.38],
+    ["manager:luis-aragones", 0.9],
+    ["manager:vicente-del-bosque", 3.5],
+    ["manager:fernando-santos", 1.23],
+    ["manager:roberto-mancini", 2.33],
+    ["manager:luis-de-la-fuente", 2.67]
+  ]
+}

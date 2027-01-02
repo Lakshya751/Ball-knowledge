@@ -1,0 +1,27 @@
+{
+  "id": "liverpool-2005-final",
+  "text": "Name a Liverpool player who played in the 2005 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2005_UEFA_Champions_League_final"],
+  "notes": "The 14 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Hamann, Šmicer, Cissé.",
+  "answers": [
+    ["player:jerzy-dudek", 1.71],
+    ["player:steve-finnan", 0.78],
+    ["player:jamie-carragher", 1.44],
+    ["player:sami-hyypia", 1.28],
+    ["player:djimi-traore", 1.43],
+    ["player:luis-garcia", 1.29],
+    ["player:xabi-alonso", 1.4],
+    ["player:steven-gerrard", 1.5],
+    ["player:john-arne-riise", 1.09],
+    ["player:harry-kewell", 1.16],
+    ["player:milan-baros", 1.06],
+    ["player:dietmar-hamann", 1.76],
+    ["player:vladimir-smicer", 1.21],
+    ["player:djibril-cisse", 0.97]
+  ]
+}

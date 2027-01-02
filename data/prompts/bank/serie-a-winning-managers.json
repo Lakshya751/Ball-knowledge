@@ -1,0 +1,28 @@
+{
+  "id": "serie-a-winning-managers",
+  "text": "Name a manager who won Serie A between 1990/91 and 2025/26",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_Italian_football_champions", "https://en.wikipedia.org/wiki/2025%E2%80%9326_Inter_Milan_season"],
+  "notes": "Head coach of each champion, 1990/91–2025/26 (2025/26: Inter, Cristian Chivu). Titles stripped in the Calciopoli case (2004/05, 2005/06) don't add anyone new: Capello has other titles and the 2005/06 title was awarded to Mancini's Inter.",
+  "answers": [
+    ["manager:vujadin-boskov", 0.59],
+    ["manager:fabio-capello", 3.17],
+    ["manager:marcello-lippi", 3.8],
+    ["manager:alberto-zaccheroni", 0.69],
+    ["manager:sven-goran-eriksson", 1.33],
+    ["manager:carlo-ancelotti", 1.25],
+    ["manager:roberto-mancini", 2.2],
+    ["manager:jose-mourinho", 1.11],
+    ["manager:massimiliano-allegri", 1.51],
+    ["manager:antonio-conte", 1.8],
+    ["manager:maurizio-sarri", 1.13],
+    ["manager:stefano-pioli", 1.4],
+    ["manager:luciano-spalletti", 1.13],
+    ["player:simone-inzaghi", 1.34],
+    ["player:cristian-chivu", 1.0]
+  ]
+}

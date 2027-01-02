@@ -1,0 +1,29 @@
+{
+  "id": "copa-america-2024-nations",
+  "text": "Name a country that played at the 2024 Copa América in the USA",
+  "category": "copa-america",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/2024_Copa_Am%C3%A9rica#Teams"],
+  "notes": "The 16 teams: all 10 CONMEBOL members plus six CONCACAF teams (USA, Mexico, Canada, Jamaica, Panama, Costa Rica). Argentina won.",
+  "answers": [
+    ["country:argentina", 0.77],
+    ["country:brazil", 0.75],
+    ["country:uruguay", 4.22],
+    ["country:colombia", 0.82],
+    ["country:chile", 0.93],
+    ["country:peru", 1.1],
+    ["country:ecuador", 1.1],
+    ["country:paraguay", 1.0],
+    ["country:bolivia", 1.8],
+    ["country:venezuela", 0.68],
+    ["country:united-states", 0.75],
+    ["country:mexico", 0.69],
+    ["country:canada", 0.74],
+    ["country:jamaica", 1.7],
+    ["country:panama", 1.6],
+    ["country:costa-rica", 0.8]
+  ]
+}

@@ -64,3 +64,33 @@ Each set was compared against the Wikipedia page cited in its bank file's `sourc
 | euro-hosts | 20 | Euro 1960–2024 hosts incl. all 11 Euro 2020 host countries |
 | concacaf / "S" nations / City clubs / one-word clubs | 12 / 13 / 10 / 17 | Derived from the checked World Cup and PL club lists |
 | liverpool-and-everton / manchester-united-and-city / manchester-united-and-real-madrid / celtic-and-rangers | 57 / 82 / 12 / 35 | PetScan category intersections (WDQS was rate-limited). These include youth and wartime-guest players. **Lowest confidence** |
+
+# Prompts-3, batch 1 (2027-01-11 → 2027-01-20), checked 2027-01-01/02
+
+Built with `data/prompts/generate.py` (see `docs/QUESTIONS.md`) and checked against the live Wikipedia tables
+(fetched 1–2 Jan 2027). Rows below are the facts that depend on 2025/26 or 2026 results.
+
+| Fact | Verified result | Affected prompts | Source |
+|---|---|---|---|
+| 2025/26 Premier League relegation | Wolves, Burnley, West Ham (all relegated before) → Brentford and Brighton still never relegated | premier-league-relegated-clubs, premier-league-2026-27-clubs, championship-2026-27-clubs | 2025–26 Premier League (infobox + "Relegation") |
+| 2026/27 league members | PL 20, La Liga 20 (Deportivo, Málaga, Racing promoted), Ligue 1 18 (Le Mans, Troyes up; Nantes, Metz down), Championship 24 (incl. Wrexham, Lincoln, Bolton), Eredivisie 18 (ADO, Cambuur, Willem II), WSL 14 | *-2026-27-clubs | Each season's "Stadiums and locations" / "Teams" table |
+| 2025/26 title-winning managers | La Liga: Barcelona (Flick); Serie A: Inter (Cristian Chivu); Bundesliga: Bayern (Kompany) | la-liga-, serie-a-, bundesliga-winning-managers | 2025–26 season pages; 2025–26 Inter Milan season |
+| Germany head coach | Nagelsmann left after the 2026 World Cup (round of 32); Jürgen Klopp in charge from 24 Sep 2026 | germany-managers | Germany national football team manager |
+| 2025/26 English awards | PFA Players' Player and FWA: Bruno Fernandes; PFA Young Player: Nico O'Reilly (2025 Morgan Rogers); PL Manager of the Season: Mikel Arteta; WSL Golden Boot: Khadija Shaw | pfa-*, fwa-footballer-of-the-year, pl-manager-of-the-season, wsl-golden-boot | Award pages' winners tables |
+| 2025/26 European Golden Shoe | Harry Kane (also 2024) | european-golden-shoe | European Golden Shoe |
+| 2026 World Cup Golden Glove | Unai Simón | world-cup-golden-glove | FIFA World Cup awards |
+| Champions League 50-goal club | 12 players as of 29 Dec 2026 (Salah and Henry exactly 50; Di Stéfano 49). No active player near 50 | champions-league-50-goals | List of UEFA Champions League top scorers |
+| 2026 cup winners | Coppa Italia: Inter; Scottish Cup: Celtic; Coupe de France: Lens (first title); UEFA Super Cup: PSG 2026 (beat Aston Villa); CAF Champions League: Mamelodi Sundowns (beat AS FAR); MLS Cup 2026: Vancouver Whitecaps (beat New England) | coppa-italia-, scottish-cup-, coupe-de-france-, uefa-super-cup-, caf-champions-league-, mls-cup-winners | Performance-by-club tables |
+| 2025 Club World Cup | Chelsea (the FIFA Intercontinental Cup is a separate competition) | club-world-cup-winners | 2025 FIFA Club World Cup |
+| Champions League finalists | 42 clubs 1956–2026 (PSG–Arsenal 2026); Steaua accepted as CSA Steaua or FCSB | champions-league-finalists | List of European Cup and UEFA Champions League finals |
+
+Historical sets were checked the same way. Squads are the official 20–26-player lists from the "… squads"
+pages. Final line-ups (Liverpool 2005, Man Utd 1999, Chelsea 2012, Man City 2023, Argentina 2022) are
+starting XI + substitutes used, confirmed from the substitution markers on each final's page (this check
+caught a missing İlkay Gündoğan in the Man City draft).
+
+**Club overlaps are senior-first-team only** (infobox senior spells with league appearances). Known judgement
+calls, all written in each bank file's `notes`: Dominic Solanke is added to chelsea-and-liverpool (his only
+Chelsea game was in the Champions League, so the infobox shows 0), while Clive Allen (Arsenal) and Steve Sidwell
+(Arsenal) are excluded for having no first-team games. Five players without an infobox club list (Adam Carson,
+Henry Race, Pat Finnerhan, Jackie Sheldon, Ted Savage) were checked in the article text.

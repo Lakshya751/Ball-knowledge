@@ -1,0 +1,33 @@
+{
+  "id": "la-liga-2026-27-clubs",
+  "text": "Name a club in the 2026/27 La Liga",
+  "category": "current-league",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga#Stadiums_and_locations"],
+  "notes": "The 20 clubs of 2026/27, from the season's stadiums-and-locations table (Deportivo La Coruña, Málaga and Racing Santander are back up).",
+  "answers": [
+    ["club:deportivo-alaves", 0.53],
+    ["club:athletic-bilbao", 1.6],
+    ["club:atletico-madrid", 0.91],
+    ["club:fc-barcelona", 0.68],
+    ["club:rc-celta-de-vigo", 0.61],
+    ["club:deportivo-la-coruna", 1.67],
+    ["club:elche-cf", 0.49],
+    ["club:espanyol", 1.47],
+    ["club:getafe-cf", 0.59],
+    ["club:levante-ud", 0.49],
+    ["club:malaga-cf", 0.6],
+    ["club:club-atletico-osasuna", 0.64],
+    ["club:racing-de-santander", 0.48],
+    ["club:rayo-vallecano", 0.57],
+    ["club:real-betis", 2.0],
+    ["club:real-madrid", 0.68],
+    ["club:real-sociedad", 1.67],
+    ["club:sevilla", 1.17],
+    ["club:valencia", 1.4],
+    ["club:villarreal", 1.67]
+  ]
+}

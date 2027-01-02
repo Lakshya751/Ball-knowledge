@@ -1,0 +1,26 @@
+{
+  "id": "womens-world-cup-semi-finalists",
+  "text": "Name a country that has reached the semi-finals of the Women's World Cup (up to 2023)",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_Women%27s_World_Cup", "https://en.wikipedia.org/wiki/2023_FIFA_Women%27s_World_Cup"],
+  "notes": "Semi-finalists 1991–2023 (next edition 2027, June–July).",
+  "answers": [
+    ["country:united-states", 0.83],
+    ["country:germany", 0.54],
+    ["country:norway", 0.88],
+    ["country:sweden", 0.75],
+    ["country:japan", 0.62],
+    ["country:england", 0.88],
+    ["country:brazil", 0.35],
+    ["country:china", 1.13],
+    ["country:spain", 0.71],
+    ["country:france", 0.37],
+    ["country:netherlands", 0.37],
+    ["country:canada", 0.51],
+    ["country:australia", 0.63]
+  ]
+}

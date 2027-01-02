@@ -1,0 +1,25 @@
+{
+  "id": "champions-league-50-goals",
+  "text": "Name a player with 50 or more goals in the European Cup/Champions League",
+  "category": "records",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_top_scorers"],
+  "notes": "12 players on 50+ as of 29 Dec 2026 (qualifying rounds excluded, as on the list): Ronaldo 140, Messi 129, Lewandowski 109, Benzema 90, Mbappé 78, Raúl 71, Haaland 63, Kane 58, Thomas Müller 57, Van Nistelrooy 56, Salah 50, Henry 50. Di Stéfano (49) and Shevchenko/Ibrahimović (48) are not in. No active player is close enough to reach 50 before February 2027.",
+  "answers": [
+    ["player:cristiano-ronaldo", 0.8],
+    ["player:lionel-messi", 0.8],
+    ["player:robert-lewandowski", 1.12],
+    ["player:karim-benzema", 1.0],
+    ["player:kylian-mbappe", 0.71],
+    ["player:raul", 0.96],
+    ["player:erling-haaland", 0.75],
+    ["player:harry-kane", 0.58],
+    ["player:thomas-muller", 0.86],
+    ["player:ruud-van-nistelrooy", 1.3],
+    ["player:mohamed-salah", 0.55],
+    ["player:thierry-henry", 0.67]
+  ]
+}

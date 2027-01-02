@@ -1,0 +1,27 @@
+{
+  "id": "pl-manager-of-the-season",
+  "text": "Name a winner of the Premier League Manager of the Season award",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Premier_League_Manager_of_the_Season"],
+  "notes": "All 14 winners 1993/94–2025/26 from the page's winners table (2025/26: Mikel Arteta). Not the LMA Manager of the Year.",
+  "answers": [
+    ["manager:mikel-arteta", 1.33],
+    ["manager:alex-ferguson", 1.5],
+    ["manager:arsene-wenger", 1.67],
+    ["manager:jose-mourinho", 1.11],
+    ["manager:pep-guardiola", 1.0],
+    ["player:george-burley", 1.66],
+    ["manager:harry-redknapp", 1.11],
+    ["player:alan-pardew", 1.4],
+    ["player:tony-pulis", 1.45],
+    ["manager:jurgen-klopp", 1.11],
+    ["player:kenny-dalglish", 1.6],
+    ["manager:claudio-ranieri", 3.17],
+    ["manager:antonio-conte", 1.32],
+    ["manager:arne-slot", 1.65]
+  ]
+}

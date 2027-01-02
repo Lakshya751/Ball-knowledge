@@ -1,0 +1,23 @@
+{
+  "id": "uefa-mens-player-of-the-year",
+  "text": "Name a winner of UEFA's Men's Player of the Year award",
+  "category": "awards",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Men%27s_Player_of_the_Year_Award"],
+  "notes": "UEFA Best Player in Europe / Men's Player of the Year, 2011–2023: Messi, Iniesta, Ribéry, Ronaldo, Modrić, Van Dijk, Lewandowski, Jorginho, Benzema, Haaland. Not the Ballon d'Or or the Champions League Player of the Season.",
+  "answers": [
+    ["player:lionel-messi", 0.7],
+    ["player:andres-iniesta", 0.84],
+    ["player:franck-ribery", 0.78],
+    ["player:cristiano-ronaldo", 0.7],
+    ["player:luka-modric", 0.9],
+    ["player:virgil-van-dijk", 1.33],
+    ["player:robert-lewandowski", 1.01],
+    ["player:jorginho-1991", 0.99],
+    ["player:karim-benzema", 1.0],
+    ["player:erling-haaland", 0.83]
+  ]
+}

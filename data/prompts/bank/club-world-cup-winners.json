@@ -1,0 +1,25 @@
+{
+  "id": "club-world-cup-winners",
+  "text": "Name a club that has won the FIFA Club World Cup (2000–2025)",
+  "category": "club-world-cup",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_Club_World_Cup#Results", "https://en.wikipedia.org/wiki/2025_FIFA_Club_World_Cup"],
+  "notes": "Winners of the FIFA Club World Cup, 2000–2025 (2025: Chelsea). The old Intercontinental Cup (1960–2004) and the FIFA Intercontinental Cup (2024–) are different competitions and don't count.",
+  "answers": [
+    ["club:corinthians", 2.0],
+    ["club:sao-paulo", 1.33],
+    ["club:internacional", 2.25],
+    ["club:ac-milan", 0.5],
+    ["club:manchester-united", 0.44],
+    ["club:fc-barcelona", 0.53],
+    ["club:inter-milan", 0.47],
+    ["club:bayern-munich", 0.56],
+    ["club:real-madrid", 0.68],
+    ["club:liverpool", 0.53],
+    ["club:chelsea", 0.62],
+    ["club:manchester-city", 0.53]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "denmark-euro-1992-squad",
+  "text": "Name a player in Denmark's Euro 1992-winning squad",
+  "category": "euros-squad",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Euro_1992_squads#Denmark"],
+  "notes": "Official 20-player tournament squad from the Wikipedia squads page (cross-checked against the team's '<tournament> squad' listing). Head coach not included. Michael Laudrup was NOT in the squad.",
+  "answers": [
+    ["player:peter-schmeichel", 3.75],
+    ["player:john-sivebaek", 1],
+    ["player:kent-nielsen", 1],
+    ["player:lars-olsen", 1],
+    ["player:henrik-andersen", 1],
+    ["player:kim-christofte", 1],
+    ["player:john-jensen", 2.08],
+    ["player:johnny-molby", 1],
+    ["player:flemming-povlsen", 1.47],
+    ["player:lars-elstrup", 1],
+    ["player:brian-laudrup", 1.49],
+    ["player:torben-piechnik", 1],
+    ["player:henrik-larsen", 1],
+    ["player:torben-frank", 1],
+    ["player:bent-christensen-arensoe", 1],
+    ["player:mogens-krogh", 1],
+    ["player:claus-christiansen", 1],
+    ["player:kim-vilfort", 1.82],
+    ["player:peter-nielsen", 1],
+    ["player:morten-bruun", 1]
+  ]
+}

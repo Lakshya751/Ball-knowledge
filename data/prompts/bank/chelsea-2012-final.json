@@ -1,0 +1,26 @@
+{
+  "id": "chelsea-2012-final",
+  "text": "Name a Chelsea player who played in the 2012 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2012_UEFA_Champions_League_final"],
+  "notes": "The 13 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Malouda, Torres. Terry, Ivanović, Ramires and Meireles were suspended.",
+  "answers": [
+    ["player:petr-cech", 3.0],
+    ["player:jose-bosingwa", 0.73],
+    ["player:gary-cahill", 1.04],
+    ["player:david-luiz", 1.02],
+    ["player:ashley-cole", 2.53],
+    ["player:mikel-john-obi", 0.88],
+    ["player:frank-lampard", 1.67],
+    ["player:salomon-kalou", 0.86],
+    ["player:juan-mata", 2.92],
+    ["player:ryan-bertrand", 0.87],
+    ["player:didier-drogba", 1.57],
+    ["player:florent-malouda", 0.83],
+    ["player:fernando-torres", 1.17]
+  ]
+}
