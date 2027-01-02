@@ -59,3 +59,17 @@ describe("repository factory", () => {
     expect(() => createRepository({ DATA_BACKEND: "postgres" } as unknown as NodeJS.ProcessEnv)).toThrow(/SUPABASE_URL/);
   });
 });
+
+describe("practice rotation (local test replays)", () => {
+  it("serves the next seeded day even when today is a real scheduled day", async () => {
+    const repo = newRepo();
+    const ids = async (d: string) => (await repo.getSchedule(d)).map((s) => s.promptId);
+    const day1 = await ids("2027-01-01");
+    const day2 = (await newRepo().getSchedule("2027-01-02")).map((s) => s.promptId);
+    expect(day1).toHaveLength(7);
+    repo.advancePracticeRound();
+    const replay = await repo.getSchedule("2027-01-01");
+    expect(replay.map((s) => s.promptId)).toEqual(day2);
+    expect(replay.every((s) => s.date === "2027-01-01")).toBe(true);
+  });
+});

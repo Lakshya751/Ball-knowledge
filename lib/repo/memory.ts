@@ -143,9 +143,13 @@ export class MemoryRepository implements GameRepository {
   }
   async getSchedule(date: IsoDate) {
     const exact = this.schedule.filter((s) => s.date === date);
-    if (exact.length > 0 || !this.scheduleFallback || this.schedule.length === 0) return exact;
+    if (!this.scheduleFallback || this.schedule.length === 0) return exact;
+    // A real scheduled day is served as is, unless a local test replay has
+    // advanced the practice round (the dev reset is disabled in production).
+    if (exact.length > 0 && this.practiceRound === 0) return exact;
     const dates = [...new Set(this.schedule.map((s) => s.date))].sort();
-    const source = dates[this.practiceRound % dates.length];
+    const start = Math.max(0, dates.indexOf(date));
+    const source = dates[(start + this.practiceRound) % dates.length];
     return this.schedule.filter((s) => s.date === source).map((s) => ({ ...s, date }));
   }
 
