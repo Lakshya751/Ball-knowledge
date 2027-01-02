@@ -1,0 +1,24 @@
+{
+  "id": "crouch-clubs",
+  "text": "Name a club that Peter Crouch played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Peter_Crouch"],
+  "notes": "Senior clubs from Peter Crouch's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. QPR, Portsmouth (twice), Aston Villa, Norwich (loan), Southampton, Liverpool, Tottenham, Stoke, Burnley, plus early loans at Dulwich Hamlet and IFK Hässleholm.",
+  "answers": [
+    ["club:tottenham-hotspur", 0.64],
+    ["club:queens-park-rangers", 2.17],
+    ["club:portsmouth", 3.33],
+    ["club:aston-villa", 0.73],
+    ["club:norwich-city", 1.83],
+    ["club:southampton", 1.65],
+    ["club:liverpool", 0.59],
+    ["club:stoke-city", 3.75],
+    ["club:burnley", 1.47],
+    ["club:dulwich-hamlet", 1.41],
+    ["club:ifk-hassleholm", 3.66]
+  ]
+}

@@ -118,5 +118,45 @@
   {
     "date": "2027-01-30",
     "prompts": ["ancelotti-teams", "etoo-clubs", "france-world-cup-scorers", "bayern-2020-final", "australia-women-2023-squad", "porto-and-benfica", "usa-world-cup-scorers"]
+  },
+  {
+    "date": "2027-01-31",
+    "prompts": ["ballon-dor-since-2000", "italy-euro-2020-squad", "real-madrid-and-juventus", "forlan-clubs", "womens-major-winners", "milutinovic-teams", "ligue-1-top-scorers-since-1990"]
+  },
+  {
+    "date": "2027-02-01",
+    "prompts": ["champions-league-winners-since-2000", "conte-teams", "chelsea-and-real-madrid", "adebayor-clubs", "germany-world-cup-scorers", "nwsl-2026-clubs", "senegal-2002-squad"]
+  },
+  {
+    "date": "2027-02-02",
+    "prompts": ["european-world-cup-hosts", "france-euro-2000-squad", "arsenal-and-barcelona", "falcao-clubs", "arsenal-2003-04-invincibles", "pichichi-since-1990", "scolari-teams"]
+  },
+  {
+    "date": "2027-02-03",
+    "prompts": ["fifa-world-player-winners", "england-euro-96-squad", "leicester-2015-16-champions", "balotelli-clubs", "liverpool-and-real-madrid", "england-women-100-caps", "lippi-teams"]
+  },
+  {
+    "date": "2027-02-04",
+    "prompts": ["fa-cup-winners-since-2000", "chelsea-managers", "crouch-clubs", "manchester-city-and-chelsea", "italy-world-cup-scorers", "brazil-1994-squad", "bielsa-teams"]
+  },
+  {
+    "date": "2027-02-05",
+    "prompts": ["argentina-2026-final", "womens-euro-nations", "arsenal-and-liverpool", "hasselbaink-clubs", "capocannoniere-since-1990", "hiddink-teams", "netherlands-1974-squad"]
+  },
+  {
+    "date": "2027-02-06",
+    "prompts": ["real-madrid-2024-final", "europa-league-winners-since-2000", "emery-teams", "leeds-and-manchester-united", "west-germany-1990-squad", "world-cup-hat-tricks", "netherlands-world-cup-scorers"]
+  },
+  {
+    "date": "2027-02-07",
+    "prompts": ["arsenal-2026-final", "liverpool-managers", "robinho-clubs", "italy-1982-squad", "world-cup-winning-captains", "eriksson-teams", "boca-and-river"]
+  },
+  {
+    "date": "2027-02-08",
+    "prompts": ["england-2022-squad", "man-utd-2008-final", "kp-boateng-clubs", "bundesliga-top-scorers-since-1990", "portugal-world-cup-scorers", "hodgson-teams", "ajax-and-psv"]
+  },
+  {
+    "date": "2027-02-09",
+    "prompts": ["psg-2025-final", "mancini-teams", "bellamy-clubs", "copa-del-rey-winners-since-2000", "afcon-winners-since-2000", "usa-women-1999-squad", "libertadores-winners-since-2000"]
   }
 ]

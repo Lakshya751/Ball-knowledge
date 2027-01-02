@@ -1,0 +1,25 @@
+{
+  "id": "copa-del-rey-winners-since-2000",
+  "text": "Name a club that has won the Copa del Rey since 2000",
+  "category": "cup-winners",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_Copa_del_Rey_finals"],
+  "notes": "Winners 1999/2000–2025/26 (12 clubs): Espanyol, Zaragoza, Deportivo, Mallorca, Real Betis, Sevilla, Valencia, Barcelona, Real Madrid, Atlético Madrid, Real Sociedad (2020, played 2021; and 2026), Athletic Bilbao (2024). Next final April 2027.",
+  "answers": [
+    ["club:espanyol", 1.6],
+    ["club:real-zaragoza", 3.0],
+    ["club:deportivo-la-coruna", 2.0],
+    ["club:mallorca", 2.0],
+    ["club:real-betis", 2.33],
+    ["club:sevilla", 1.33],
+    ["club:valencia", 1.52],
+    ["club:fc-barcelona", 0.58],
+    ["club:real-madrid", 0.53],
+    ["club:atletico-madrid", 0.73],
+    ["club:real-sociedad", 1.83],
+    ["club:athletic-bilbao", 1.75]
+  ]
+}

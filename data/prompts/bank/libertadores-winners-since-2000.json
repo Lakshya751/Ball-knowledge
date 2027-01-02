@@ -1,0 +1,31 @@
+{
+  "id": "libertadores-winners-since-2000",
+  "text": "Name a club that has won the Copa Libertadores since 2000",
+  "category": "south-america",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_Copa_Libertadores_finals"],
+  "notes": "Winners 2000–2026 (18 clubs): Boca Juniors, Olimpia, Once Caldas, São Paulo, Internacional, LDU Quito, Estudiantes, Santos, Corinthians, Atlético Mineiro, San Lorenzo, River Plate, Atlético Nacional, Grêmio, Flamengo (2025), Palmeiras (2026), Fluminense, Botafogo (2024).",
+  "answers": [
+    ["club:boca-juniors", 1.11],
+    ["club:olimpia", 3.6],
+    ["club:once-caldas", 6.0],
+    ["club:sao-paulo", 2.33],
+    ["club:internacional", 3.75],
+    ["club:ldu-quito", 6.0],
+    ["club:estudiantes", 3.25],
+    ["club:santos", 1.9],
+    ["club:corinthians", 2.53],
+    ["club:atletico-mineiro", 3.75],
+    ["club:san-lorenzo", 4.0],
+    ["club:river-plate", 1.29],
+    ["club:atletico-nacional", 4.0],
+    ["club:gremio", 3.3],
+    ["club:flamengo", 1.8],
+    ["club:palmeiras", 2.25],
+    ["club:fluminense", 3.3],
+    ["club:botafogo", 3.3]
+  ]
+}

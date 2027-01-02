@@ -1,0 +1,27 @@
+{
+  "id": "kp-boateng-clubs",
+  "text": "Name a club that Kevin-Prince Boateng played for",
+  "category": "careers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Kevin-Prince_Boateng"],
+  "notes": "Senior clubs from Kevin-Prince Boateng's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Hertha BSC (twice), Tottenham, Dortmund (loan), Portsmouth, Genoa (signed, then loaned straight to Milan; accepted), Milan (twice), Schalke, Las Palmas, Eintracht Frankfurt, Sassuolo, Barcelona (loan), Fiorentina, Beşiktaş (loan), Monza. Hertha II is a reserve team.",
+  "answers": [
+    ["club:hertha-bsc", 0.82],
+    ["club:tottenham-hotspur", 0.5],
+    ["club:borussia-dortmund", 0.43],
+    ["club:portsmouth", 2.92],
+    ["club:genoa", 1.5],
+    ["club:ac-milan", 0.71],
+    ["club:schalke-04", 1.5],
+    ["club:ud-las-palmas", 0.77],
+    ["club:eintracht-frankfurt", 1.32],
+    ["club:sassuolo", 2.83],
+    ["club:fc-barcelona", 0.42],
+    ["club:fiorentina", 1.1],
+    ["club:besiktas-jk", 0.55],
+    ["club:monza", 3.4]
+  ]
+}

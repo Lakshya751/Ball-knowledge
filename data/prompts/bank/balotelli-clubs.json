@@ -1,0 +1,26 @@
+{
+  "id": "balotelli-clubs",
+  "text": "Name a club that Mario Balotelli has played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Mario_Balotelli"],
+  "notes": "Senior clubs from Mario Balotelli's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Lumezzane, Inter, Manchester City, Milan (twice), Liverpool, Nice, Marseille, Brescia, Monza, Adana Demirspor (twice), Sion, Genoa, Al-Ittifaq (UAE).",
+  "answers": [
+    ["club:inter-milan", 0.64],
+    ["club:manchester-city", 0.65],
+    ["club:ac-milan", 0.64],
+    ["club:liverpool", 0.53],
+    ["club:nice", 3.3],
+    ["club:marseille", 0.82],
+    ["club:brescia-calcio", 0.93],
+    ["club:monza", 4.0],
+    ["club:adana-demirspor", 1.27],
+    ["club:fc-sion", 0.69],
+    ["club:genoa", 2.0],
+    ["club:fc-lumezzane", 1.97],
+    ["club:al-ittifaq", 9.52]
+  ]
+}

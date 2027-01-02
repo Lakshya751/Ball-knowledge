@@ -1,0 +1,22 @@
+{
+  "id": "bellamy-clubs",
+  "text": "Name a club that Craig Bellamy played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Craig_Bellamy"],
+  "notes": "Senior clubs from Craig Bellamy's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Norwich, Coventry, Newcastle, Celtic (loan), Blackburn, Liverpool (twice), West Ham, Manchester City, Cardiff City.",
+  "answers": [
+    ["club:norwich-city", 2.0],
+    ["club:coventry-city", 1.83],
+    ["club:newcastle-united", 1.0],
+    ["club:celtic", 0.65],
+    ["club:blackburn-rovers", 1.67],
+    ["club:liverpool", 0.59],
+    ["club:west-ham-united", 0.82],
+    ["club:manchester-city", 0.49],
+    ["club:cardiff-city", 3.3]
+  ]
+}

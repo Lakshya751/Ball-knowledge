@@ -1,0 +1,22 @@
+{
+  "id": "afcon-winners-since-2000",
+  "text": "Name a country that has won the Africa Cup of Nations since 2000",
+  "category": "afcon",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/Africa_Cup_of_Nations#Results", "https://en.wikipedia.org/wiki/2025_Africa_Cup_of_Nations"],
+  "notes": "Winners 2000–2025: Cameroon (2000, 2002, 2017), Egypt (2006, 2008, 2010), Tunisia (2004), Zambia (2012), Nigeria (2013), Ivory Coast (2015, 2023), Algeria (2019), Senegal (2021), Morocco (2025, awarded by CAF; Senegal appealed). Both Morocco and Senegal are answers either way.",
+  "answers": [
+    ["country:cameroon", 1.33],
+    ["country:egypt", 1.29],
+    ["country:tunisia", 1.2],
+    ["country:zambia", 3.25],
+    ["country:nigeria", 1.09],
+    ["country:ivory-coast", 1.33],
+    ["country:algeria", 1.65],
+    ["country:senegal", 1.33],
+    ["country:morocco", 0.84]
+  ]
+}

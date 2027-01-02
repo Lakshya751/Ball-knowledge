@@ -1,0 +1,22 @@
+{
+  "id": "mancini-teams",
+  "text": "Name a club or national team Roberto Mancini has managed",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Roberto_Mancini"],
+  "notes": "Every club and national team Roberto Mancini has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Fiorentina, Lazio, Inter (twice), Manchester City, Galatasaray, Zenit, Italy, Saudi Arabia, Al Sadd.",
+  "answers": [
+    ["club:fiorentina", 1.2],
+    ["club:lazio", 1.32],
+    ["club:inter-milan", 0.64],
+    ["club:manchester-city", 0.65],
+    ["club:galatasaray", 1.0],
+    ["club:zenit-saint-petersburg", 2.17],
+    ["club:al-sadd-sports-club", 0.67],
+    ["country:italy", 0.96],
+    ["country:saudi-arabia", 1.1]
+  ]
+}

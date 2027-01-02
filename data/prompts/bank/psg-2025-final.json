@@ -1,0 +1,29 @@
+{
+  "id": "psg-2025-final",
+  "text": "Name a PSG player who played in the 2025 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2025_UEFA_Champions_League_final"],
+  "notes": "The 16 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. PSG beat Inter 5–0. Built with generate.py lineup.",
+  "answers": [
+    ["player:gianluigi-donnarumma", 1.52],
+    ["player:achraf-hakimi", 0.99],
+    ["player:marquinhos", 1.39],
+    ["player:willian-pacho", 1.51],
+    ["player:nuno-mendes", 1.36],
+    ["player:joao-neves", 1.56],
+    ["player:vitinha", 1.71],
+    ["player:fabian-ruiz", 1.21],
+    ["player:desire-doue", 3.0],
+    ["player:ousmane-dembele", 1.38],
+    ["player:khvicha-kvaratskhelia", 1.5],
+    ["player:lucas-hernandez", 1.83],
+    ["player:senny-mayulu", 1.24],
+    ["player:warren-zaire-emery", 1.17],
+    ["player:goncalo-ramos", 1.23],
+    ["player:bradley-barcola", 0.72]
+  ]
+}

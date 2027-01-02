@@ -36,6 +36,7 @@ Don't run several generators in parallel.
 | `wc-scorers` | A nation's men's (or `--women`) World Cup goalscorers, from every tournament's goalscorer list | `wc-scorers --codes GER,FRG --id germany-world-cup-scorers` |
 | `final-scorers` | Scorers in a list of finals (Football box `goals1/goals2`, replays included, own goals and shoot-outs excluded) | `final-scorers --pages-file finals.txt --id euro-final-scorers` |
 | `career` | Clubs a player played for (senior `clubsN`) or teams a manager managed (`manager_clubsN`, national teams mapped to countries); youth/reserve/assistant spells skipped, loans and caretaker spells kept | `career --person "Claudio Ranieri" --role manager --id ranieri-teams` |
+| `lineup` | Players who appeared for one side in a match: starting XI + substitutes with `{{subon}}`, from the line-up tables of a final's article | `lineup --page "2026 UEFA Champions League final" --team 2 --id arsenal-2026-final` |
 | `links` | Any Wikipedia list page: all links in a section (or one table column) that look like the wanted kind | `links --page "FIFA Puskás Award" --section Winners --kind player --id puskas-award` |
 | `winners` / `nations` | Competition winners / tournament participants straight from Wikidata (P1346 / P1923 on season items) | `winners --competition Q18756 --id coppa-italia-winners` |
 | `titles` | A hand-made list of Wikipedia titles (awards, hosts, records you typed from a list page) | `titles --file list.txt --kind player --id …` |

@@ -1,0 +1,28 @@
+{
+  "id": "real-madrid-2024-final",
+  "text": "Name a Real Madrid player who played in the 2024 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2024_UEFA_Champions_League_final"],
+  "notes": "The 15 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Real beat Dortmund 2–0. Substitutes used: Militão, Lucas Vázquez, Modrić, Joselu.",
+  "answers": [
+    ["player:thibaut-courtois", 2.25],
+    ["player:dani-carvajal", 1.14],
+    ["player:antonio-rudiger", 0.89],
+    ["player:nacho", 1.05],
+    ["player:ferland-mendy", 1.03],
+    ["player:eduardo-camavinga", 1.26],
+    ["player:federico-valverde", 1.27],
+    ["player:toni-kroos", 1.43],
+    ["player:jude-bellingham", 1.22],
+    ["player:rodrygo", 1.44],
+    ["player:vinicius-junior", 1.51],
+    ["player:eder-militao", 0.97],
+    ["player:lucas-vazquez", 0.86],
+    ["player:luka-modric", 0.9],
+    ["player:joselu", 1.21]
+  ]
+}

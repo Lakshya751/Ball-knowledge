@@ -1,0 +1,28 @@
+{
+  "id": "milutinovic-teams",
+  "text": "Name a club or national team Bora Milutinović has managed",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Bora_Milutinovi%C4%87"],
+  "notes": "Every club and national team Bora Milutinović has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. National teams Mexico, Costa Rica, USA, Nigeria, China, Honduras, Jamaica, Iraq; clubs Pumas UNAM, San Lorenzo, Udinese, Veracruz, MetroStars (New York Red Bulls), Tecos, Al Sadd.",
+  "answers": [
+    ["club:pumas-unam", 0.93],
+    ["club:san-lorenzo", 2.5],
+    ["club:udinese", 2.25],
+    ["club:new-york-red-bulls", 2.25],
+    ["club:al-sadd-sports-club", 0.6],
+    ["club:c-d-veracruz", 0.91],
+    ["club:tecos", 0.79],
+    ["country:mexico", 0.82],
+    ["country:costa-rica", 1.65],
+    ["country:united-states", 0.75],
+    ["country:nigeria", 1.09],
+    ["country:china", 2.2],
+    ["country:honduras", 2.2],
+    ["country:jamaica", 2.4],
+    ["country:iraq", 2.2]
+  ]
+}

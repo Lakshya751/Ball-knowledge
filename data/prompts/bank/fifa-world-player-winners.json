@@ -1,0 +1,31 @@
+{
+  "id": "fifa-world-player-winners",
+  "text": "Name a winner of FIFA's men's player of the year award (World Player, FIFA Ballon d'Or or The Best)",
+  "category": "awards",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Player_of_the_Year", "https://en.wikipedia.org/wiki/The_Best_FIFA_Men%27s_Player"],
+  "notes": "FIFA World Player of the Year 1991–2009, FIFA Ballon d'Or 2010–15, The Best 2016–2025 (2025: Dembélé; the 2026 award had not been presented when checked). 18 players.",
+  "answers": [
+    ["player:lothar-matthaus", 1.4],
+    ["player:marco-van-basten", 1.12],
+    ["player:roberto-baggio", 1.2],
+    ["player:romario", 1.5],
+    ["player:george-weah", 1.2],
+    ["player:ronaldo-nazario", 0.55],
+    ["player:zinedine-zidane", 0.71],
+    ["player:rivaldo", 1.2],
+    ["player:luis-figo", 1.09],
+    ["player:ronaldinho", 0.91],
+    ["player:fabio-cannavaro", 2.2],
+    ["player:kaka", 1.12],
+    ["player:cristiano-ronaldo", 0.8],
+    ["player:lionel-messi", 0.8],
+    ["player:luka-modric", 0.9],
+    ["player:robert-lewandowski", 1.01],
+    ["player:vinicius-junior", 1.24],
+    ["player:ousmane-dembele", 1.0]
+  ]
+}

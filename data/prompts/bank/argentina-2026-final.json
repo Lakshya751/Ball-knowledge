@@ -1,0 +1,30 @@
+{
+  "id": "argentina-2026-final",
+  "text": "Name an Argentina player who played in the 2026 World Cup final",
+  "category": "final-lineup",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final"],
+  "notes": "The 17 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Spain won 1–0 after extra time. Built with generate.py lineup.",
+  "answers": [
+    ["player:emiliano-martinez", 1.67],
+    ["player:gonzalo-montiel", 4.0],
+    ["player:cristian-romero", 2.67],
+    ["player:lisandro-martinez", 2.53],
+    ["player:nicolas-tagliafico", 4.33],
+    ["player:rodrigo-de-paul", 3.17],
+    ["player:enzo-fernandez", 1.5],
+    ["player:alexis-mac-allister", 1.8],
+    ["player:nicolas-gonzalez", 1.22],
+    ["player:lionel-messi", 0.8],
+    ["player:julian-alvarez", 1.43],
+    ["player:nicolas-otamendi", 2.75],
+    ["player:leandro-paredes", 3.25],
+    ["player:nahuel-molina", 3.0],
+    ["player:facundo-medina", 1.15],
+    ["player:giuliano-simeone", 1.65],
+    ["player:marcos-senesi", 1.08]
+  ]
+}

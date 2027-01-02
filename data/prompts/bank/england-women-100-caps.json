@@ -1,0 +1,28 @@
+{
+  "id": "england-women-100-caps",
+  "text": "Name an England women's player with 100 or more caps (as of 1 January 2027)",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_England_women%27s_international_footballers"],
+  "notes": "15 players with 100+ caps per the England women's internationals list: Fara Williams 172, Jill Scott 161, Lucy Bronze 150, Karen Carney 144, Alex Scott 140, Casey Stoney 130, Rachel Yankey 129, Gillian Coultard 125, Steph Houghton 121, Kelly Smith 117, Ellen White 113, Alex Greenwood 113, Keira Walsh 107, Eniola Aluko 105, Rachel Unitt 102. Georgia Stanway (97) is not in; the text is pinned to 1 Jan 2027.",
+  "answers": [
+    ["player:kelly-smith", 2.87],
+    ["player:rachel-yankey", 2.84],
+    ["player:casey-stoney", 2.55],
+    ["player:rachel-unitt", 2.97],
+    ["player:fara-williams", 3.0],
+    ["player:eniola-aluko", 1.91],
+    ["player:karen-carney", 3.51],
+    ["player:lucy-bronze", 3.0],
+    ["player:alex-greenwood", 6.0],
+    ["player:keira-walsh", 4.12],
+    ["player:gillian-coultard", 6.5],
+    ["player:steph-houghton", 2.69],
+    ["player:alex-scott", 3.35],
+    ["player:jill-scott", 6.67],
+    ["player:ellen-white", 5.0]
+  ]
+}

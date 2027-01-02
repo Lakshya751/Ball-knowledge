@@ -12062,5 +12062,693 @@
   "wikidataId": "Q1483030",
   "popularity": 572,
   "enwiki": "IK Oddevold"
+ },
+ {
+  "id": "club:dulwich-hamlet",
+  "kind": "club",
+  "canonicalName": "Dulwich Hamlet",
+  "wikidataId": "Q5313546",
+  "popularity": 638,
+  "enwiki": "Dulwich Hamlet F.C."
+ },
+ {
+  "id": "club:ifk-hassleholm",
+  "kind": "club",
+  "canonicalName": "IFK Hässleholm",
+  "wikidataId": "Q1512147",
+  "popularity": 191,
+  "enwiki": "IFK Hässleholm"
+ },
+ {
+  "id": "club:us-citta-di-pontedera",
+  "kind": "club",
+  "canonicalName": "US Città di Pontedera",
+  "wikidataId": "Q1056821",
+  "popularity": 638,
+  "enwiki": "US Città di Pontedera"
+ },
+ {
+  "id": "club:esporte-clube-pelotas",
+  "kind": "club",
+  "canonicalName": "Esporte Clube Pelotas",
+  "wikidataId": "Q2506413",
+  "popularity": 442,
+  "enwiki": "Esporte Clube Pelotas"
+ },
+ {
+  "id": "club:qadsia-sc",
+  "kind": "club",
+  "canonicalName": "Qadsia SC",
+  "wikidataId": "Q812732",
+  "popularity": 1502,
+  "enwiki": "Qadsia SC"
+ },
+ {
+  "id": "club:c-d-veracruz",
+  "kind": "club",
+  "canonicalName": "C.D. Veracruz",
+  "wikidataId": "Q1023235",
+  "popularity": 1206,
+  "enwiki": "C.D. Veracruz"
+ },
+ {
+  "id": "club:tecos",
+  "kind": "club",
+  "canonicalName": "Tecos",
+  "wikidataId": "Q1023185",
+  "popularity": 1267,
+  "enwiki": "Tecos F.C."
+ },
+ {
+  "id": "club:limerick",
+  "kind": "club",
+  "canonicalName": "Limerick",
+  "wikidataId": "Q1552212",
+  "popularity": 1386,
+  "enwiki": "Limerick F.C. (1937–2020)"
+ },
+ {
+  "id": "player:briana-scurry",
+  "kind": "player",
+  "canonicalName": "Briana Scurry",
+  "wikidataId": "Q444820",
+  "popularity": 885,
+  "enwiki": "Briana Scurry"
+ },
+ {
+  "id": "player:lorrie-fair",
+  "kind": "player",
+  "canonicalName": "Lorrie Fair",
+  "wikidataId": "Q3291669",
+  "popularity": 452,
+  "enwiki": "Lorrie Fair"
+ },
+ {
+  "id": "player:christie-pearce",
+  "kind": "player",
+  "canonicalName": "Christie Pearce",
+  "wikidataId": "Q181302",
+  "popularity": 1258,
+  "enwiki": "Christie Pearce"
+ },
+ {
+  "id": "player:carla-overbeck",
+  "kind": "player",
+  "canonicalName": "Carla Overbeck",
+  "wikidataId": "Q452257",
+  "popularity": 722,
+  "enwiki": "Carla Overbeck"
+ },
+ {
+  "id": "player:tiffany-roberts",
+  "kind": "player",
+  "canonicalName": "Tiffany Roberts",
+  "wikidataId": "Q4975073",
+  "popularity": 348,
+  "enwiki": "Tiffany Roberts"
+ },
+ {
+  "id": "player:brandi-chastain",
+  "kind": "player",
+  "canonicalName": "Brandi Chastain",
+  "wikidataId": "Q256207",
+  "popularity": 1046,
+  "enwiki": "Brandi Chastain"
+ },
+ {
+  "id": "player:sara-whalen",
+  "kind": "player",
+  "canonicalName": "Sara Whalen",
+  "wikidataId": "Q4990407",
+  "popularity": 297,
+  "enwiki": "Sara Whalen"
+ },
+ {
+  "id": "player:shannon-macmillan",
+  "kind": "player",
+  "canonicalName": "Shannon MacMillan",
+  "wikidataId": "Q451360",
+  "popularity": 776,
+  "enwiki": "Shannon MacMillan"
+ },
+ {
+  "id": "player:julie-foudy",
+  "kind": "player",
+  "canonicalName": "Julie Foudy",
+  "wikidataId": "Q437398",
+  "popularity": 1363,
+  "enwiki": "Julie Foudy"
+ },
+ {
+  "id": "player:cindy-parlow-cone",
+  "kind": "player",
+  "canonicalName": "Cindy Parlow Cone",
+  "wikidataId": "Q459132",
+  "popularity": 993,
+  "enwiki": "Cindy Parlow Cone"
+ },
+ {
+  "id": "player:kristine-lilly",
+  "kind": "player",
+  "canonicalName": "Kristine Lilly",
+  "wikidataId": "Q166207",
+  "popularity": 1568,
+  "enwiki": "Kristine Lilly"
+ },
+ {
+  "id": "player:joy-fawcett",
+  "kind": "player",
+  "canonicalName": "Joy Fawcett",
+  "wikidataId": "Q437447",
+  "popularity": 939,
+  "enwiki": "Joy Fawcett"
+ },
+ {
+  "id": "player:tisha-venturini",
+  "kind": "player",
+  "canonicalName": "Tisha Venturini",
+  "wikidataId": "Q4984418",
+  "popularity": 559,
+  "enwiki": "Tisha Venturini"
+ },
+ {
+  "id": "player:tiffeny-milbrett",
+  "kind": "player",
+  "canonicalName": "Tiffeny Milbrett",
+  "wikidataId": "Q434536",
+  "popularity": 993,
+  "enwiki": "Tiffeny Milbrett"
+ },
+ {
+  "id": "player:danielle-fotopoulos",
+  "kind": "player",
+  "canonicalName": "Danielle Fotopoulos",
+  "wikidataId": "Q5219371",
+  "popularity": 50,
+  "enwiki": "Danielle Fotopoulos"
+ },
+ {
+  "id": "player:saskia-webber",
+  "kind": "player",
+  "canonicalName": "Saskia Webber",
+  "wikidataId": "Q2253565",
+  "popularity": 247,
+  "enwiki": "Saskia Webber"
+ },
+ {
+  "id": "player:tracy-ducar",
+  "kind": "player",
+  "canonicalName": "Tracy Ducar",
+  "wikidataId": "Q10548964",
+  "popularity": 50,
+  "enwiki": "Tracy Ducar"
+ },
+ {
+  "id": "club:kitchee-sc",
+  "kind": "club",
+  "canonicalName": "Kitchee SC",
+  "wikidataId": "Q141045",
+  "popularity": 1838,
+  "enwiki": "Kitchee SC"
+ },
+ {
+  "id": "club:ac-semassi",
+  "kind": "club",
+  "canonicalName": "AC Semassi",
+  "wikidataId": "Q2819082",
+  "popularity": 377,
+  "enwiki": "AC Semassi FC"
+ },
+ {
+  "id": "club:fc-lumezzane",
+  "kind": "club",
+  "canonicalName": "FC Lumezzane",
+  "wikidataId": "Q63994855",
+  "popularity": 507,
+  "enwiki": "FC Lumezzane"
+ },
+ {
+  "id": "club:al-ittifaq",
+  "kind": "club",
+  "canonicalName": "Al-Ittifaq (UAE)",
+  "wikidataId": "Q107337028",
+  "popularity": 84,
+  "enwiki": "Al-Ittifaq FC (UAE)"
+ },
+ {
+  "id": "club:s-c-campomaiorense",
+  "kind": "club",
+  "canonicalName": "S.C. Campomaiorense",
+  "wikidataId": "Q630227",
+  "popularity": 703,
+  "enwiki": "S.C. Campomaiorense"
+ },
+ {
+  "id": "player:gillian-coultard",
+  "kind": "player",
+  "canonicalName": "Gillian Coultard",
+  "wikidataId": "Q3106610",
+  "popularity": 200,
+  "enwiki": "Gillian Coultard"
+ },
+ {
+  "id": "player:steph-houghton",
+  "kind": "player",
+  "canonicalName": "Steph Houghton",
+  "wikidataId": "Q10871",
+  "popularity": 1415,
+  "enwiki": "Steph Houghton"
+ },
+ {
+  "id": "club:lorca-deportiva-cf",
+  "kind": "club",
+  "canonicalName": "Lorca Deportiva CF",
+  "wikidataId": "Q239049",
+  "popularity": 767,
+  "enwiki": "Lorca Deportiva CF"
+ },
+ {
+  "id": "club:angel-city",
+  "kind": "club",
+  "canonicalName": "Angel City",
+  "wikidataId": "Q97609993",
+  "popularity": 767,
+  "enwiki": "Angel City FC"
+ },
+ {
+  "id": "club:bay",
+  "kind": "club",
+  "canonicalName": "Bay",
+  "wikidataId": "Q119010920",
+  "popularity": 442,
+  "enwiki": "Bay FC"
+ },
+ {
+  "id": "club:boston-legacy",
+  "kind": "club",
+  "canonicalName": "Boston Legacy",
+  "wikidataId": "Q124322952",
+  "popularity": 251,
+  "enwiki": "Boston Legacy FC"
+ },
+ {
+  "id": "club:denver-summit",
+  "kind": "club",
+  "canonicalName": "Denver Summit",
+  "wikidataId": "Q132067920",
+  "popularity": 84,
+  "enwiki": "Denver Summit FC"
+ },
+ {
+  "id": "club:gotham",
+  "kind": "club",
+  "canonicalName": "Gotham",
+  "wikidataId": "Q1447181",
+  "popularity": 1267,
+  "enwiki": "Gotham FC"
+ },
+ {
+  "id": "club:houston-dash",
+  "kind": "club",
+  "canonicalName": "Houston Dash",
+  "wikidataId": "Q15303416",
+  "popularity": 767,
+  "enwiki": "Houston Dash"
+ },
+ {
+  "id": "club:kansas-city-current",
+  "kind": "club",
+  "canonicalName": "Kansas City Current",
+  "wikidataId": "Q104804155",
+  "popularity": 832,
+  "enwiki": "Kansas City Current"
+ },
+ {
+  "id": "club:north-carolina-courage",
+  "kind": "club",
+  "canonicalName": "North Carolina Courage",
+  "wikidataId": "Q28169542",
+  "popularity": 832,
+  "enwiki": "North Carolina Courage"
+ },
+ {
+  "id": "club:orlando-pride-sc",
+  "kind": "club",
+  "canonicalName": "Orlando Pride",
+  "wikidataId": "Q21066986",
+  "popularity": 1267,
+  "enwiki": "Orlando Pride SC"
+ },
+ {
+  "id": "club:portland-thorns",
+  "kind": "club",
+  "canonicalName": "Portland Thorns",
+  "wikidataId": "Q1446672",
+  "popularity": 1206,
+  "enwiki": "Portland Thorns FC"
+ },
+ {
+  "id": "club:racing-louisville",
+  "kind": "club",
+  "canonicalName": "Racing Louisville",
+  "wikidataId": "Q97079547",
+  "popularity": 442,
+  "enwiki": "Racing Louisville FC"
+ },
+ {
+  "id": "club:san-diego-wave",
+  "kind": "club",
+  "canonicalName": "San Diego Wave",
+  "wikidataId": "Q107324446",
+  "popularity": 895,
+  "enwiki": "San Diego Wave FC"
+ },
+ {
+  "id": "club:seattle-reign",
+  "kind": "club",
+  "canonicalName": "Seattle Reign",
+  "wikidataId": "Q1357111",
+  "popularity": 1084,
+  "enwiki": "Seattle Reign FC"
+ },
+ {
+  "id": "club:utah-royals",
+  "kind": "club",
+  "canonicalName": "Utah Royals",
+  "wikidataId": "Q47005781",
+  "popularity": 507,
+  "enwiki": "Utah Royals"
+ },
+ {
+  "id": "club:washington-spirit",
+  "kind": "club",
+  "canonicalName": "Washington Spirit",
+  "wikidataId": "Q1446108",
+  "popularity": 959,
+  "enwiki": "Washington Spirit"
+ },
+ {
+  "id": "player:esteban-lepaul",
+  "kind": "player",
+  "canonicalName": "Esteban Lepaul",
+  "wikidataId": "Q124357777",
+  "popularity": 348,
+  "enwiki": "Esteban Lepaul"
+ },
+ {
+  "id": "player:colin-viljoen",
+  "kind": "player",
+  "canonicalName": "Colin Viljoen",
+  "wikidataId": "Q2982663",
+  "popularity": 76,
+  "enwiki": "Colin Viljoen"
+ },
+ {
+  "id": "player:frank-pearson",
+  "kind": "player",
+  "canonicalName": "Frank Pearson",
+  "wikidataId": "Q16198170",
+  "popularity": 50,
+  "enwiki": "Frank Pearson (footballer)"
+ },
+ {
+  "id": "player:gordon-davies",
+  "kind": "player",
+  "canonicalName": "Gordon Davies",
+  "wikidataId": "Q5585060",
+  "popularity": 114,
+  "enwiki": "Gordon Davies (footballer, born 1955)"
+ },
+ {
+  "id": "player:joe-spottiswood",
+  "kind": "player",
+  "canonicalName": "Joe Spottiswood",
+  "wikidataId": "Q6212466",
+  "popularity": 50,
+  "enwiki": "Joe Spottiswood"
+ },
+ {
+  "id": "player:laurent-charvet",
+  "kind": "player",
+  "canonicalName": "Laurent Charvet",
+  "wikidataId": "Q768148",
+  "popularity": 114,
+  "enwiki": "Laurent Charvet"
+ },
+ {
+  "id": "player:andrew-mccowie",
+  "kind": "player",
+  "canonicalName": "Andrew McCowie",
+  "wikidataId": "Q4757928",
+  "popularity": 50,
+  "enwiki": "Andrew McCowie"
+ },
+ {
+  "id": "player:bill-white",
+  "kind": "player",
+  "canonicalName": "Bill White",
+  "wikidataId": "Q4911352",
+  "popularity": 50,
+  "enwiki": "Bill White (footballer, born 1877)"
+ },
+ {
+  "id": "player:charlie-satterthwaite",
+  "kind": "player",
+  "canonicalName": "Charlie Satterthwaite",
+  "wikidataId": "Q5085492",
+  "popularity": 50,
+  "enwiki": "Charlie Satterthwaite"
+ },
+ {
+  "id": "player:david-hannah",
+  "kind": "player",
+  "canonicalName": "David Hannah",
+  "wikidataId": "Q5234703",
+  "popularity": 50,
+  "enwiki": "David Hannah (footballer, born 1867)"
+ },
+ {
+  "id": "player:harry-storer-sr",
+  "kind": "player",
+  "canonicalName": "Harry Storer Sr.",
+  "wikidataId": "Q5672651",
+  "popularity": 76,
+  "enwiki": "Harry Storer Sr."
+ },
+ {
+  "id": "player:jimmy-carter",
+  "kind": "player",
+  "canonicalName": "Jimmy Carter",
+  "wikidataId": "Q6199776",
+  "popularity": 50,
+  "enwiki": "Jimmy Carter (footballer)"
+ },
+ {
+  "id": "player:arthur-graham",
+  "kind": "player",
+  "canonicalName": "Arthur Graham",
+  "wikidataId": "Q4798872",
+  "popularity": 50,
+  "enwiki": "Arthur Graham"
+ },
+ {
+  "id": "player:ernie-goldthorpe",
+  "kind": "player",
+  "canonicalName": "Ernie Goldthorpe",
+  "wikidataId": "Q10402233",
+  "popularity": 50,
+  "enwiki": "Ernie Goldthorpe"
+ },
+ {
+  "id": "player:jan-hassink",
+  "kind": "player",
+  "canonicalName": "Jan Hassink",
+  "wikidataId": "Q2786174",
+  "popularity": 50,
+  "enwiki": "Jan Hassink"
+ },
+ {
+  "id": "player:adam-bareiro",
+  "kind": "player",
+  "canonicalName": "Adam Bareiro",
+  "wikidataId": "Q60286902",
+  "popularity": 247,
+  "enwiki": "Adam Bareiro"
+ },
+ {
+  "id": "player:agustin-lanata",
+  "kind": "player",
+  "canonicalName": "Agustín Lanata",
+  "wikidataId": "Q23932718",
+  "popularity": 50,
+  "enwiki": "Agustín Lanata"
+ },
+ {
+  "id": "player:anibal-cibeyra",
+  "kind": "player",
+  "canonicalName": "Aníbal Cibeyra",
+  "wikidataId": "Q5484720",
+  "popularity": 50,
+  "enwiki": "Aníbal Cibeyra"
+ },
+ {
+  "id": "player:bruno-urribarri",
+  "kind": "player",
+  "canonicalName": "Bruno Urribarri",
+  "wikidataId": "Q4979424",
+  "popularity": 114,
+  "enwiki": "Bruno Urribarri"
+ },
+ {
+  "id": "player:carlos-barisio",
+  "kind": "player",
+  "canonicalName": "Carlos Barisio",
+  "wikidataId": "Q3660023",
+  "popularity": 200,
+  "enwiki": "Carlos Barisio"
+ },
+ {
+  "id": "player:carlos-horacio-salinas",
+  "kind": "player",
+  "canonicalName": "Carlos Horacio Salinas",
+  "wikidataId": "Q3660076",
+  "popularity": 50,
+  "enwiki": "Carlos Horacio Salinas"
+ },
+ {
+  "id": "player:carlos-angel-lopez",
+  "kind": "player",
+  "canonicalName": "Carlos Ángel López",
+  "wikidataId": "Q17623854",
+  "popularity": 114,
+  "enwiki": "Carlos Ángel López"
+ },
+ {
+  "id": "player:cataldo-spitale",
+  "kind": "player",
+  "canonicalName": "Cataldo Spitale",
+  "wikidataId": "Q386445",
+  "popularity": 114,
+  "enwiki": "Cataldo Spitale"
+ },
+ {
+  "id": "player:claudio-cabrera",
+  "kind": "player",
+  "canonicalName": "Claudio Cabrera",
+  "wikidataId": "Q17992403",
+  "popularity": 76,
+  "enwiki": "Claudio Cabrera"
+ },
+ {
+  "id": "player:ernesto-mastrangelo",
+  "kind": "player",
+  "canonicalName": "Ernesto Mastrángelo",
+  "wikidataId": "Q3057275",
+  "popularity": 200,
+  "enwiki": "Ernesto Mastrángelo"
+ },
+ {
+  "id": "player:fabio-talarico",
+  "kind": "player",
+  "canonicalName": "Fabio Talarico",
+  "wikidataId": "Q98454799",
+  "popularity": 50,
+  "enwiki": "Fabio Talarico"
+ },
+ {
+  "id": "player:gabriel-cedres",
+  "kind": "player",
+  "canonicalName": "Gabriel Cedrés",
+  "wikidataId": "Q2692389",
+  "popularity": 200,
+  "enwiki": "Gabriel Cedrés"
+ },
+ {
+  "id": "player:gerardo-reinoso",
+  "kind": "player",
+  "canonicalName": "Gerardo Reinoso",
+  "wikidataId": "Q5550295",
+  "popularity": 76,
+  "enwiki": "Gerardo Reinoso"
+ },
+ {
+  "id": "player:hugo-coscia",
+  "kind": "player",
+  "canonicalName": "Hugo Coscia",
+  "wikidataId": "Q390465",
+  "popularity": 155,
+  "enwiki": "Hugo Coscia"
+ },
+ {
+  "id": "player:hugo-zarich",
+  "kind": "player",
+  "canonicalName": "Hugo Zarich",
+  "wikidataId": "Q959545",
+  "popularity": 76,
+  "enwiki": "Hugo Zarich"
+ },
+ {
+  "id": "player:juan-amador-sanchez",
+  "kind": "player",
+  "canonicalName": "Juan Amador Sánchez",
+  "wikidataId": "Q5947149",
+  "popularity": 50,
+  "enwiki": "Juan Amador Sánchez"
+ },
+ {
+  "id": "player:juan-jose-negri",
+  "kind": "player",
+  "canonicalName": "Juan José Negri",
+  "wikidataId": "Q16584822",
+  "popularity": 50,
+  "enwiki": "Juan José Negri"
+ },
+ {
+  "id": "player:nestor-isella",
+  "kind": "player",
+  "canonicalName": "Néstor Isella",
+  "wikidataId": "Q9051267",
+  "popularity": 50,
+  "enwiki": "Néstor Isella"
+ },
+ {
+  "id": "player:pablo-erbin",
+  "kind": "player",
+  "canonicalName": "Pablo Erbín",
+  "wikidataId": "Q28535079",
+  "popularity": 50,
+  "enwiki": "Pablo Erbín"
+ },
+ {
+  "id": "player:roque-ditro",
+  "kind": "player",
+  "canonicalName": "Roque Ditro",
+  "wikidataId": "Q3941210",
+  "popularity": 50,
+  "enwiki": "Roque Ditro"
+ },
+ {
+  "id": "player:ruben-galletti",
+  "kind": "player",
+  "canonicalName": "Rubén Galletti",
+  "wikidataId": "Q6113269",
+  "popularity": 76,
+  "enwiki": "Rubén Galletti"
+ },
+ {
+  "id": "player:tomas-pochettino",
+  "kind": "player",
+  "canonicalName": "Tomás Pochettino",
+  "wikidataId": "Q19277762",
+  "popularity": 247,
+  "enwiki": "Tomás Pochettino"
+ },
+ {
+  "id": "player:zoilo-canavery",
+  "kind": "player",
+  "canonicalName": "Zoilo Canavery",
+  "wikidataId": "Q4024640",
+  "popularity": 114,
+  "enwiki": "Zoilo Canavery"
  }
 ]

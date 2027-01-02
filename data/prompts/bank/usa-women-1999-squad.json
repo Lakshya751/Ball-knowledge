@@ -1,0 +1,33 @@
+{
+  "id": "usa-women-1999-squad",
+  "text": "Name a player in the USA's 1999 Women's World Cup-winning squad",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/1999_FIFA_Women%27s_World_Cup_squads#United_States"],
+  "notes": "Official 20-player tournament squad from the Wikipedia squads page (cross-checked against the team's '<tournament> squad' listing). Head coach not included.",
+  "answers": [
+    ["player:mia-hamm", 2.5],
+    ["player:michelle-akers", 8.25],
+    ["player:kate-markgraf", 2.45],
+    ["player:briana-scurry", 3.39],
+    ["player:lorrie-fair", 1.99],
+    ["player:christie-pearce", 1.59],
+    ["player:carla-overbeck", 3.05],
+    ["player:tiffany-roberts", 2.3],
+    ["player:brandi-chastain", 3.82],
+    ["player:sara-whalen", 2.69],
+    ["player:shannon-macmillan", 2.19],
+    ["player:julie-foudy", 2.2],
+    ["player:cindy-parlow-cone", 1.81],
+    ["player:kristine-lilly", 1.91],
+    ["player:joy-fawcett", 2.34],
+    ["player:tisha-venturini", 1.61],
+    ["player:tiffeny-milbrett", 2.01],
+    ["player:danielle-fotopoulos", 13.33],
+    ["player:saskia-webber", 2.43],
+    ["player:tracy-ducar", 13.33]
+  ]
+}

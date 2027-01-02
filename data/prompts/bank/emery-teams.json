@@ -1,0 +1,22 @@
+{
+  "id": "emery-teams",
+  "text": "Name a club Unai Emery has managed",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Unai_Emery"],
+  "notes": "Every club and national team Unai Emery has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Lorca Deportiva, Almería, Valencia, Spartak Moscow, Sevilla, PSG, Arsenal, Villarreal, Aston Villa.",
+  "answers": [
+    ["club:union-deportiva-almeria", 0.71],
+    ["club:valencia", 1.4],
+    ["club:spartak-moscow", 0.73],
+    ["club:sevilla", 1.5],
+    ["club:paris-saint-germain", 0.64],
+    ["club:arsenal", 0.59],
+    ["club:villarreal", 2.22],
+    ["club:aston-villa", 1.11],
+    ["club:lorca-deportiva-cf", 1.3]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "fa-cup-winners-since-2000",
+  "text": "Name a club that has won the FA Cup since 2000",
+  "category": "cup-winners",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"],
+  "notes": "Winners 1999/2000–2025/26: Chelsea, Liverpool, Arsenal, Manchester United, Portsmouth (2008), Manchester City, Wigan (2013), Leicester (2021), Crystal Palace (2025). 2026: Manchester City. Next final May 2027.",
+  "answers": [
+    ["club:chelsea", 0.62],
+    ["club:liverpool", 0.53],
+    ["club:arsenal", 0.59],
+    ["club:manchester-united", 0.56],
+    ["club:portsmouth", 2.17],
+    ["club:manchester-city", 0.53],
+    ["club:wigan-athletic", 3.25],
+    ["club:leicester-city", 1.0],
+    ["club:crystal-palace", 1.18]
+  ]
+}

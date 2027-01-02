@@ -1,0 +1,21 @@
+{
+  "id": "european-world-cup-hosts",
+  "text": "Name a European country that has hosted the men's World Cup",
+  "category": "world-cup",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_hosts"],
+  "notes": "Italy (1934, 1990), France (1938, 1998), Switzerland (1954), Sweden (1958), England (1966), West Germany/Germany (1974, 2006), Spain (1982), Russia (2018). Spain and Portugal co-host in 2030, which doesn't count yet.",
+  "answers": [
+    ["country:italy", 0.96],
+    ["country:france", 0.83],
+    ["country:switzerland", 0.55],
+    ["country:sweden", 0.6],
+    ["country:england", 1.25],
+    ["country:germany", 0.77],
+    ["country:spain", 1.0],
+    ["country:russia", 1.0]
+  ]
+}

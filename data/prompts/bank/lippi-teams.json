@@ -1,0 +1,26 @@
+{
+  "id": "lippi-teams",
+  "text": "Name a club or national team Marcello Lippi managed",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Marcello_Lippi"],
+  "notes": "Every club and national team Marcello Lippi has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Pontedera, Siena, Pistoiese, Carrarese, Cesena, Lucchese, Atalanta, Napoli, Juventus (twice), Inter, Italy (twice), Guangzhou Evergrande, China.",
+  "answers": [
+    ["club:siena-fc", 0.47],
+    ["club:pistoiese-fc", 0.75],
+    ["club:carrarese-calcio", 0.83],
+    ["club:ac-cesena", 0.73],
+    ["club:lucchese-1905", 0.73],
+    ["club:atalanta", 1.3],
+    ["club:napoli", 0.73],
+    ["club:juventus", 0.85],
+    ["club:inter-milan", 0.57],
+    ["club:guangzhou-fc", 1.15],
+    ["club:us-citta-di-pontedera", 1.41],
+    ["country:italy", 1.06],
+    ["country:china", 2.0]
+  ]
+}

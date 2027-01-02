@@ -35,6 +35,8 @@ Templates (run `generate.py <template> -h` for options):
                  from the person's infobox; several --person give the union.
                    generate.py career --person "Zlatan Ibrahimović" --id zlatan-clubs
                    generate.py career --person "Carlo Ancelotti" --role manager --id ancelotti-clubs
+  lineup         Players who appeared for one side in a match (starting XI + {{subon}} substitutes)
+                   generate.py lineup --page "2005 UEFA Champions League final" --team 2 --id liverpool-2005-final
   titles         Any hand-made list of English Wikipedia titles (one per line, "#" comments) ->
                  resolved to entities. The catch-all for award lists, hosts, records...
                    generate.py titles --file my_list.txt --kind player --id pfa-player-of-the-year
@@ -893,6 +895,44 @@ def t_career(args, idx):
                 f"(youth/reserve spells skipped; loans and caretaker spells kept). Check the current club.", "wikipedia")
 
 
+def t_lineup(args, idx):
+    """Players who appeared for one team in a match: starting XI + substitutes with {{subon}}, from the line-up tables."""
+    _, text = wikitext(args.page)
+    row_re = re.compile(r"^\|\s*([A-Z]{2,3})\s*\|\|\s*'''\d+'''\s*\|\|(.*)$")
+    blocks, cur = [], []
+    for ln in text.split("\n"):
+        m = row_re.match(ln.strip())
+        if m:
+            cur.append((m.group(1), m.group(2)))
+        elif cur and ln.strip() and not ln.strip().startswith("|-"):
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    blocks = [b for b in blocks if b]
+    review = [f"{len(blocks)} line-up blocks found (expected 4: XI, subs, XI, subs)"]
+    if len(blocks) < 4:
+        review.append("CHECK BY HAND: unexpected line-up layout")
+    i = (args.team - 1) * 2
+    starters, subs = (blocks[i], blocks[i + 1]) if len(blocks) > i + 1 else (blocks[i] if len(blocks) > i else [], [])
+    titles = []
+    for pos, rest in starters:
+        lm = LINK_RE.search(re.sub(r"\{\{flagicon[^}]*\}\}", "", rest))
+        if lm:
+            titles.append(lm.group(1).strip())
+    used = 0
+    for pos, rest in subs:
+        if re.search(r"\{\{\s*subon", rest, re.I):
+            lm = LINK_RE.search(re.sub(r"\{\{flagicon[^}]*\}\}", "", rest))
+            if lm:
+                titles.append(lm.group(1).strip())
+                used += 1
+    review.append(f"{len(starters)} starters + {used} substitutes used")
+    answers, new = map_titles(titles, "player", idx, review)
+    write_draft(args, answers, new, review, ["https://en.wikipedia.org/wiki/" + urllib.parse.quote(args.page.replace(" ", "_"))],
+                f"Starting XI + substitutes used (team {args.team}) from the line-up tables of '{args.page}'.", "wikipedia")
+
+
 def t_titles(args, idx):
     titles = [ln.split("#")[0].strip() for ln in open(args.file, encoding="utf-8")]
     titles = [t for t in titles if t]
@@ -996,6 +1036,9 @@ def main():
     s.add_argument("--column", type=int, help="only links in this 0-based table column")
     s.add_argument("--kind", required=True, choices=["player", "club", "country", "manager"])
     s.add_argument("--loose", action="store_true", help="country: also map plain country-article links")
+    s = common(sub.add_parser("lineup"))
+    s.add_argument("--page", required=True)
+    s.add_argument("--team", type=int, default=1, choices=[1, 2], help="1 = first team in the line-up section, 2 = second")
     s = common(sub.add_parser("career"))
     s.add_argument("--person", action="append", required=True, help="Wikipedia title (repeatable: union of several careers)")
     s.add_argument("--role", default="player", choices=["player", "manager"])
@@ -1011,7 +1054,7 @@ def main():
     args = ap.parse_args()
     idx = Index()
     {"squad": t_squad, "overlap": t_overlap, "managers": t_managers, "wc-scorers": t_wc_scorers,
-     "final-scorers": t_final_scorers, "winners": t_winners, "nations": t_nations, "titles": t_titles, "links": t_links, "career": t_career,
+     "final-scorers": t_final_scorers, "winners": t_winners, "nations": t_nations, "titles": t_titles, "links": t_links, "career": t_career, "lineup": t_lineup,
      "promote": t_promote, "check-aliases": t_check_aliases}[args.template](args, idx)
 
 

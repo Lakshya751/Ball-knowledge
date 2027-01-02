@@ -199,8 +199,11 @@ Sevilla in the Europa League). Lower it for global stars who are only incidental
 
 ## Current bank
 
-Prompts-3 (Jan 2027) added a draft generator (`generate.py`, documented in `docs/QUESTIONS.md`) and new
-prompts scheduled from 2027-01-11; see the "Prompts-3" sections of VERIFICATION.md.
+Prompts-3 (Jan 2027) added a draft generator (`generate.py`, documented in `docs/QUESTIONS.md`) and 210
+new prompts scheduled 2027-01-11 → 2027-02-09 (30 days × 7), plus 7 reviewed spares in `bank/` that are
+not scheduled yet (allardyce-teams, germany-euro-96-squad, netherlands-euro-1988-squad,
+netherlands-women-euro-2017-squad, south-korea-2002-squad, spain-2026-squad, uruguay-2010-squad). See the
+"Prompts-3" sections of VERIFICATION.md for every 2025/26- and 2026-dependent fact.
 
 The original 70 prompts are scheduled 2027-01-01 → 2027-01-10 (7 per day). Batch 1 (M2) covers 01-01 to 01-05, and
 batch 2 covers 01-06 to 01-10 (see VERIFICATION.md for the facts checked for batch 2). Batch 1 sets were verified on 2026-12-30

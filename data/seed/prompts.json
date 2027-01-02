@@ -7,6 +7,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "adebayor-clubs",
+    "text": "Name a club that Emmanuel Adebayor played for",
+    "category": "careers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "afc-champions-league-winners",
     "text": "Name a club that has won the AFC Champions League (or Asian Club Championship)",
     "category": "asia",
@@ -42,6 +49,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "afcon-winners-since-2000",
+    "text": "Name a country that has won the Africa Cup of Nations since 2000",
+    "category": "afcon",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "afcon-winners",
     "text": "Name a country that has won the Africa Cup of Nations (up to and including AFCON 2025)",
     "category": "afcon",
@@ -54,6 +68,20 @@
     "category": "world-cup",
     "difficulty": 3,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "ajax-and-psv",
+    "text": "Name a player who played for both Ajax and PSV",
+    "category": "club-overlap",
+    "difficulty": 5,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "allardyce-teams",
+    "text": "Name a club or national team Sam Allardyce has managed",
+    "category": "managers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "ancelotti-teams",
@@ -91,6 +119,13 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "argentina-2026-final",
+    "text": "Name an Argentina player who played in the 2026 World Cup final",
+    "category": "final-lineup",
+    "difficulty": 2,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "argentina-world-cup-scorers",
     "text": "Name a player who has scored for Argentina at a men's World Cup",
     "category": "world-cup-scorers",
@@ -105,10 +140,38 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "arsenal-2003-04-invincibles",
+    "text": "Name an Arsenal player who made a Premier League appearance in the 2003/04 'Invincibles' season",
+    "category": "season-squad",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "arsenal-2026-final",
+    "text": "Name an Arsenal player who played in the 2026 Champions League final",
+    "category": "final-lineup",
+    "difficulty": 2,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "arsenal-and-barcelona",
+    "text": "Name a player who played for both Arsenal and Barcelona",
+    "category": "club-overlap",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "arsenal-and-chelsea",
     "text": "Name a player who played for both Arsenal and Chelsea",
     "category": "club-overlap",
     "difficulty": 2,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "arsenal-and-liverpool",
+    "text": "Name a player who played for both Arsenal and Liverpool",
+    "category": "club-overlap",
+    "difficulty": 3,
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
@@ -161,11 +224,25 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "ballon-dor-since-2000",
+    "text": "Name a player who has won the Ballon d'Or since 2000",
+    "category": "awards",
+    "difficulty": 1,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "ballon-dor-winners",
     "text": "Name a player who has won the men's Ballon d'Or (up to and including 2026)",
     "category": "awards",
     "difficulty": 2,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "balotelli-clubs",
+    "text": "Name a club that Mario Balotelli has played for",
+    "category": "careers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "barcelona-2015-final",
@@ -210,6 +287,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "bellamy-clubs",
+    "text": "Name a club that Craig Bellamy played for",
+    "category": "careers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "benitez-teams",
     "text": "Name a club Rafael Benítez has managed (as of January 2027)",
     "category": "managers",
@@ -220,6 +304,13 @@
     "id": "bielsa-teams",
     "text": "Name a club or national team Marcelo Bielsa has managed",
     "category": "managers",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "boca-and-river",
+    "text": "Name a player who played for both Boca Juniors and River Plate",
+    "category": "club-overlap",
     "difficulty": 4,
     "createdAt": "2027-01-01T00:00:00Z"
   },
@@ -280,6 +371,13 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "bundesliga-top-scorers-since-1990",
+    "text": "Name a player who finished as the Bundesliga's top scorer between 1990/91 and 2025/26",
+    "category": "top-scorers",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "bundesliga-winning-managers",
     "text": "Name a manager who won the Bundesliga between 1990/91 and 2025/26",
     "category": "managers",
@@ -298,6 +396,13 @@
     "text": "Name a player in Cameroon's 1990 World Cup squad",
     "category": "world-cup-squad",
     "difficulty": 5,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "capocannoniere-since-1990",
+    "text": "Name a player who finished as Serie A's top scorer (capocannoniere) between 1990/91 and 2025/26",
+    "category": "top-scorers",
+    "difficulty": 4,
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
@@ -331,6 +436,13 @@
   {
     "id": "champions-league-finalists",
     "text": "Name a club that has played in a European Cup or Champions League final",
+    "category": "champions-league",
+    "difficulty": 1,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "champions-league-winners-since-2000",
+    "text": "Name a club that has won the Champions League since 2000",
     "category": "champions-league",
     "difficulty": 1,
     "createdAt": "2027-01-01T00:00:00Z"
@@ -371,9 +483,23 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "chelsea-and-real-madrid",
+    "text": "Name a player who played for both Chelsea and Real Madrid",
+    "category": "club-overlap",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "chelsea-and-tottenham",
     "text": "Name a player who played for both Chelsea and Tottenham",
     "category": "club-overlap",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "chelsea-managers",
+    "text": "Name a Chelsea manager, permanent or caretaker (as of January 2027)",
+    "category": "managers",
     "difficulty": 3,
     "createdAt": "2027-01-01T00:00:00Z"
   },
@@ -406,6 +532,13 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "conte-teams",
+    "text": "Name a club or national team Antonio Conte has managed",
+    "category": "managers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "copa-america-2024-nations",
     "text": "Name a country that played at the 2024 Copa América in the USA",
     "category": "copa-america",
@@ -432,6 +565,13 @@
     "category": "copa-america",
     "difficulty": 2,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "copa-del-rey-winners-since-2000",
+    "text": "Name a club that has won the Copa del Rey since 2000",
+    "category": "cup-winners",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "copa-del-rey-winners",
@@ -476,6 +616,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "crouch-clubs",
+    "text": "Name a club that Peter Crouch played for",
+    "category": "careers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "cup-winners-cup-winners",
     "text": "Name a club that won the European Cup Winners' Cup (1961–1999)",
     "category": "cup-winners-cup",
@@ -497,6 +644,13 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "emery-teams",
+    "text": "Name a club Unai Emery has managed",
+    "category": "managers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "england-1966-squad",
     "text": "Name a player in England's 1966 World Cup-winning squad",
     "category": "world-cup-squad",
@@ -513,6 +667,13 @@
   {
     "id": "england-2018-squad",
     "text": "Name a player in England's 2018 World Cup squad",
+    "category": "world-cup-squad",
+    "difficulty": 2,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "england-2022-squad",
+    "text": "Name a player in England's 2022 World Cup squad",
     "category": "world-cup-squad",
     "difficulty": 2,
     "createdAt": "2027-01-01T00:00:00Z"
@@ -537,6 +698,13 @@
     "category": "managers",
     "difficulty": 3,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "england-women-100-caps",
+    "text": "Name an England women's player with 100 or more caps (as of 1 January 2027)",
+    "category": "womens",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "england-women-euro-2022-squad",
@@ -644,6 +812,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "europa-league-winners-since-2000",
+    "text": "Name a club that has won the UEFA Cup / Europa League since 2000",
+    "category": "uefa",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "european-cup-final-losers",
     "text": "Name a club that has lost a European Cup / Champions League final but never won one",
     "category": "champions-league",
@@ -665,6 +840,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "european-world-cup-hosts",
+    "text": "Name a European country that has hosted the men's World Cup",
+    "category": "world-cup",
+    "difficulty": 1,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "european-world-cup-nations",
     "text": "Name a European (UEFA) country that has played at a men's World Cup (up to 2026)",
     "category": "world-cup",
@@ -676,6 +858,13 @@
     "text": "Name a player who scored in an FA Cup final (1993–2026)",
     "category": "cup-final-scorers",
     "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "fa-cup-winners-since-2000",
+    "text": "Name a club that has won the FA Cup since 2000",
+    "category": "cup-winners",
+    "difficulty": 2,
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
@@ -693,6 +882,20 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "fifa-world-player-winners",
+    "text": "Name a winner of FIFA's men's player of the year award (World Player, FIFA Ballon d'Or or The Best)",
+    "category": "awards",
+    "difficulty": 2,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "forlan-clubs",
+    "text": "Name a club that Diego Forlán played for",
+    "category": "careers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "france-1998-squad",
     "text": "Name a player in France's 1998 World Cup-winning squad",
     "category": "world-cup-squad",
@@ -705,6 +908,13 @@
     "category": "world-cup-squad",
     "difficulty": 3,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "france-euro-2000-squad",
+    "text": "Name a player in France's Euro 2000-winning squad",
+    "category": "euros-squad",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "france-world-cup-scorers",
@@ -726,6 +936,13 @@
     "category": "world-cup-squad",
     "difficulty": 3,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "germany-euro-96-squad",
+    "text": "Name a player in Germany's Euro 96-winning squad",
+    "category": "euros-squad",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "germany-managers",
@@ -763,6 +980,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "hasselbaink-clubs",
+    "text": "Name a club that Jimmy Floyd Hasselbaink played for",
+    "category": "careers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "hiddink-teams",
     "text": "Name a club or national team Guus Hiddink has managed",
     "category": "managers",
@@ -773,6 +997,13 @@
     "id": "hodgson-teams",
     "text": "Name a club or national team Roy Hodgson has managed",
     "category": "managers",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "italy-1982-squad",
+    "text": "Name a player in Italy's 1982 World Cup-winning squad",
+    "category": "world-cup-squad",
     "difficulty": 4,
     "createdAt": "2027-01-01T00:00:00Z"
   },
@@ -826,6 +1057,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "kp-boateng-clubs",
+    "text": "Name a club that Kevin-Prince Boateng played for",
+    "category": "careers",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "la-liga-2026-27-clubs",
     "text": "Name a club in the 2026/27 La Liga",
     "category": "current-league",
@@ -854,6 +1092,27 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "leeds-and-manchester-united",
+    "text": "Name a player who played for both Leeds United and Manchester United",
+    "category": "club-overlap",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "leicester-2015-16-champions",
+    "text": "Name a Leicester player who made a Premier League appearance in their 2015/16 title season",
+    "category": "season-squad",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "libertadores-winners-since-2000",
+    "text": "Name a club that has won the Copa Libertadores since 2000",
+    "category": "south-america",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "liga-mx-2026-27-clubs",
     "text": "Name a club in the 2026/27 Liga MX (Mexico)",
     "category": "north-america",
@@ -873,6 +1132,20 @@
     "category": "ligue-1",
     "difficulty": 4,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "ligue-1-top-scorers-since-1990",
+    "text": "Name a player who finished as Ligue 1's top scorer between 1990/91 and 2025/26",
+    "category": "top-scorers",
+    "difficulty": 5,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "lippi-teams",
+    "text": "Name a club or national team Marcello Lippi managed",
+    "category": "managers",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "liverpool-2005-final",
@@ -903,6 +1176,20 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "liverpool-and-real-madrid",
+    "text": "Name a player who played for both Liverpool and Real Madrid",
+    "category": "club-overlap",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "liverpool-managers",
+    "text": "Name a Liverpool manager, permanent or caretaker (as of January 2027)",
+    "category": "managers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "london-premier-league-clubs",
     "text": "Name a London club that has played in the Premier League",
     "category": "premier-league",
@@ -920,6 +1207,20 @@
     "id": "man-utd-1999-final",
     "text": "Name a Manchester United player who played in the 1999 Champions League final",
     "category": "final-lineup",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "man-utd-2008-final",
+    "text": "Name a Manchester United player who played in the 2008 Champions League final",
+    "category": "final-lineup",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "manchester-city-and-chelsea",
+    "text": "Name a player who played for both Manchester City and Chelsea",
+    "category": "club-overlap",
     "difficulty": 3,
     "createdAt": "2027-01-01T00:00:00Z"
   },
@@ -950,6 +1251,20 @@
     "category": "managers",
     "difficulty": 3,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "mancini-teams",
+    "text": "Name a club or national team Roberto Mancini has managed",
+    "category": "managers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "milutinovic-teams",
+    "text": "Name a club or national team Bora Milutinović has managed",
+    "category": "managers",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "mls-2026-clubs",
@@ -1001,6 +1316,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "netherlands-euro-1988-squad",
+    "text": "Name a player in the Netherlands' Euro 1988-winning squad",
+    "category": "euros-squad",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "netherlands-women-euro-2017-squad",
     "text": "Name a player in the Netherlands' Women's Euro 2017-winning squad",
     "category": "womens",
@@ -1022,6 +1344,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "nwsl-2026-clubs",
+    "text": "Name a club that played in the 2026 NWSL (US women's league)",
+    "category": "womens",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "olympic-football-gold",
     "text": "Name a country that has won men's Olympic football gold (up to and including 2024)",
     "category": "olympics",
@@ -1039,6 +1368,13 @@
     "id": "pfa-young-player-of-the-year",
     "text": "Name a winner of the PFA Young Player of the Year award",
     "category": "awards",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "pichichi-since-1990",
+    "text": "Name a player who finished as La Liga's top scorer (Pichichi) between 1990/91 and 2025/26",
+    "category": "top-scorers",
     "difficulty": 4,
     "createdAt": "2027-01-01T00:00:00Z"
   },
@@ -1155,6 +1491,13 @@
     "createdAt": "2026-12-30T00:00:00Z"
   },
   {
+    "id": "psg-2025-final",
+    "text": "Name a PSG player who played in the 2025 Champions League final",
+    "category": "final-lineup",
+    "difficulty": 2,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "psg-and-marseille",
     "text": "Name a player who played for both Paris Saint-Germain and Marseille",
     "category": "club-overlap",
@@ -1183,10 +1526,24 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "real-madrid-2024-final",
+    "text": "Name a Real Madrid player who played in the 2024 Champions League final",
+    "category": "final-lineup",
+    "difficulty": 2,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "real-madrid-and-atletico",
     "text": "Name a player who played for both Real Madrid and Atlético Madrid",
     "category": "club-overlap",
     "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "real-madrid-and-juventus",
+    "text": "Name a player who played for both Real Madrid and Juventus",
+    "category": "club-overlap",
+    "difficulty": 3,
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
@@ -1199,6 +1556,13 @@
   {
     "id": "robbie-keane-clubs",
     "text": "Name a club that Robbie Keane played for",
+    "category": "careers",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "robinho-clubs",
+    "text": "Name a club that Robinho played for",
     "category": "careers",
     "difficulty": 3,
     "createdAt": "2027-01-01T00:00:00Z"
@@ -1222,6 +1586,13 @@
     "text": "Name a club in the 2026/27 Saudi Pro League",
     "category": "asia",
     "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "scolari-teams",
+    "text": "Name a club or national team Luiz Felipe Scolari has managed",
+    "category": "managers",
+    "difficulty": 5,
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
@@ -1372,6 +1743,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "usa-women-1999-squad",
+    "text": "Name a player in the USA's 1999 Women's World Cup-winning squad",
+    "category": "womens",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "usa-women-2019-squad",
     "text": "Name a player in the USA's 2019 Women's World Cup-winning squad",
     "category": "womens",
@@ -1411,6 +1789,20 @@
     "text": "Name a country that has hosted or co-hosted the Women's Euros",
     "category": "womens",
     "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "womens-euro-nations",
+    "text": "Name a country that has played at a Women's Euros finals tournament",
+    "category": "womens",
+    "difficulty": 3,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "womens-major-winners",
+    "text": "Name a country that has won the Women's World Cup or the Women's Euros",
+    "category": "womens",
+    "difficulty": 3,
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
@@ -1526,6 +1918,13 @@
     "createdAt": "2027-01-01T00:00:00Z"
   },
   {
+    "id": "world-cup-hat-tricks",
+    "text": "Name a player who has scored a hat-trick at a men's World Cup",
+    "category": "world-cup",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
+  },
+  {
     "id": "world-cup-hosts",
     "text": "Name a country that has hosted or co-hosted a men's World Cup (up to and including 2026)",
     "category": "world-cup",
@@ -1573,6 +1972,13 @@
     "category": "world-cup",
     "difficulty": 1,
     "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "world-cup-winning-captains",
+    "text": "Name a player who captained a men's World Cup-winning team",
+    "category": "world-cup",
+    "difficulty": 4,
+    "createdAt": "2027-01-01T00:00:00Z"
   },
   {
     "id": "world-cup-winning-managers",

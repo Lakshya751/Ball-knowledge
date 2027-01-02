@@ -1,0 +1,28 @@
+{
+  "id": "ballon-dor-since-2000",
+  "text": "Name a player who has won the Ballon d'Or since 2000",
+  "category": "awards",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/Ballon_d%27Or"],
+  "notes": "Men's Ballon d'Or (incl. the 2010–15 FIFA Ballon d'Or) 2000–2026: Figo, Owen, Ronaldo, Nedvěd, Shevchenko, Ronaldinho, Cannavaro, Kaká, Cristiano Ronaldo, Messi, Modrić, Benzema, Rodri, Dembélé (2025), Kane (2026). No award in 2020.",
+  "answers": [
+    ["player:luis-figo", 0.94],
+    ["player:michael-owen", 1.0],
+    ["player:ronaldo-nazario", 0.44],
+    ["player:pavel-nedved", 1.87],
+    ["player:andriy-shevchenko", 1.5],
+    ["player:ronaldinho", 0.82],
+    ["player:fabio-cannavaro", 2.2],
+    ["player:kaka", 1.05],
+    ["player:cristiano-ronaldo", 0.8],
+    ["player:lionel-messi", 0.8],
+    ["player:luka-modric", 0.9],
+    ["player:karim-benzema", 1.0],
+    ["player:rodri", 1.2],
+    ["player:ousmane-dembele", 1.0],
+    ["player:harry-kane", 0.75]
+  ]
+}

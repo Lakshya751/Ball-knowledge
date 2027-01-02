@@ -113,3 +113,19 @@ missed penalties (`{{penmiss}}`, e.g. Boateng 2010, Marmoush 2025 FA Cup finals)
 
 Data issue for the Data Engineer: seed entity `player:neymar-mbappe` (Q299693) is Djalma Santos; its Wikidata English
 label was vandalised. An alias "Djalma Santos" was added; the canonicalName should be fixed in the ETL.
+
+# Prompts-3, batch 3 (2027-01-31 → 2027-02-09), checked 2027-01-02
+
+| Fact | Verified result | Affected prompts | Source |
+|---|---|---|---|
+| 2026 Ballon d'Or / 2025 The Best | Harry Kane (Ballon d'Or 2026); Dembélé (The Best 2025, Ballon d'Or 2025); 2026 The Best not yet presented | ballon-dor-since-2000, fifa-world-player-winners | Ballon d'Or; The Best FIFA Men's Player |
+| 2026 finals | CL: PSG beat Arsenal on penalties (line-ups from the final page); World Cup: Spain 1–0 Argentina a.e.t., Rodri captain; Copa del Rey: Real Sociedad; Libertadores: Palmeiras (2025 Flamengo) | arsenal-2026-final, argentina-2026-final, world-cup-winning-captains, copa-del-rey-winners-since-2000, libertadores-winners-since-2000 | Final pages |
+| 2025/26 top scorers | La Liga and Serie A winners were repeat winners (no new names); Bundesliga: Kane (3rd in a row); Ligue 1: Esteban Lepaul (Rennes) | pichichi-, capocannoniere-, bundesliga-top-scorers-, ligue-1-top-scorers-since-1990 | Season winners tables |
+| 2026 World Cup hat-tricks | Messi, Jonathan David, Dembélé, Saka (54 players 1930–2026) | world-cup-hat-tricks | List of FIFA World Cup hat-tricks |
+| Managers in post | Chelsea: Xabi Alonso since 1 Jul 2026 (Maresca left 1 Jan 2026; Rosenior and caretaker McFarlane in between); Liverpool: Andoni Iraola since 4 Jun 2026 | chelsea-managers, liverpool-managers | Club managers tables; texts pinned "as of January 2027" |
+| 2026 NWSL | 16 teams incl. Boston Legacy and Denver Summit | nwsl-2026-clubs | 2026 NWSL season |
+| England women 100 caps | 15 players (Georgia Stanway on 97) | england-women-100-caps | List of England women's international footballers; text pinned to 1 Jan 2027 |
+| Club overlaps (batch 3) | Added by hand for cup/European first-team games hidden by 0 league caps: Marc Guéhi (Chelsea), Tosin Adarabioyo and Roméo Lavia (Man City) | manchester-city-and-chelsea | Player articles |
+
+Season squads (Arsenal 2003/04, Leicester 2015/16) use the Premier League column of each season's squad statistics
+(Leicester's "Total" column includes cups and was not used).
