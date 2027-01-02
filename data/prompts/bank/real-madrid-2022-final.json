@@ -1,0 +1,27 @@
+{
+  "id": "real-madrid-2022-final",
+  "text": "Name a Real Madrid player who played in the 2022 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2022_UEFA_Champions_League_final"],
+  "notes": "The 14 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Camavinga, Rodrygo, Ceballos.",
+  "answers": [
+    ["player:thibaut-courtois", 2.5],
+    ["player:dani-carvajal", 0.76],
+    ["player:eder-militao", 1.05],
+    ["player:david-alaba", 1.09],
+    ["player:ferland-mendy", 0.94],
+    ["player:luka-modric", 1.0],
+    ["player:casemiro", 1.43],
+    ["player:toni-kroos", 1.29],
+    ["player:federico-valverde", 1.17],
+    ["player:karim-benzema", 1.22],
+    ["player:vinicius-junior", 1.51],
+    ["player:eduardo-camavinga", 1.19],
+    ["player:rodrygo", 1.19],
+    ["player:dani-ceballos", 0.59]
+  ]
+}

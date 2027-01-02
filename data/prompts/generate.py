@@ -31,6 +31,10 @@ Templates (run `generate.py <template> -h` for options):
   links          Every link in a section (or one table column) of a Wikipedia list page, kept if it
                  looks like the wanted kind (from the page description); prune by hand.
                    generate.py links --page "PFA Players' Player of the Year" --section Winners --column 1 --kind player --id pfa-poty
+  career         Clubs a player played for (senior clubsN) or teams a manager managed (manager_clubsN),
+                 from the person's infobox; several --person give the union.
+                   generate.py career --person "Zlatan Ibrahimović" --id zlatan-clubs
+                   generate.py career --person "Carlo Ancelotti" --role manager --id ancelotti-clubs
   titles         Any hand-made list of English Wikipedia titles (one per line, "#" comments) ->
                  resolved to entities. The catch-all for award lists, hosts, records...
                    generate.py titles --file my_list.txt --kind player --id pfa-player-of-the-year
@@ -601,12 +605,16 @@ def t_managers(args, idx):
                 "'List of … managers' page and decide on caretakers.", "wikipedia")
 
 
+CODE_NAMES = {"ENG": "England", "BRA": "Brazil", "ARG": "Argentina", "GER": "Germany", "FRG": "West Germany", "FRA": "France",
+              "ITA": "Italy", "ESP": "Spain", "NED": "Netherlands", "POR": "Portugal", "USA": "United States", "URU": "Uruguay",
+              "MEX": "Mexico", "BEL": "Belgium", "CRO": "Croatia", "SCO": "Scotland", "KOR": "South Korea", "JPN": "Japan"}
+
 WC_YEARS = [1930, 1934, 1938, 1950, 1954, 1958, 1962, 1966, 1970, 1974, 1978, 1982, 1986, 1990, 1994, 1998,
             2002, 2006, 2010, 2014, 2018, 2022, 2026]
 
 
 def goalscorer_lines(text):
-    body = section(text, "Goalscorers") or ""
+    body = section(text, "Goalscorers") or section(text, "Goal scorers") or ""
     if not re.search(r"\{\{\s*(fbicon|flagicon)", body, re.I):
         return None
     body = re.split(r";\s*Own goals?", body, flags=re.I)[0]
@@ -633,7 +641,28 @@ def t_wc_scorers(args, idx):
                     src = alt
                     break
         if body is None:
-            review.append(f"{y}: no goalscorer list found - check by hand")
+            # Newer articles use {{Goalscorers}} filled from a data module: read the rendered HTML.
+            names = [CODE_NAMES.get(c, c) for c in codes]
+            html = ""
+            for heading in ("Goalscorers", "Goal scorers"):
+                try:
+                    html = section_html(page, heading)
+                    break
+                except SystemExit:
+                    continue
+            found = 0
+            for li in re.findall(r"<li>(.*?)</li>", html, re.S):
+                if "against" in li:
+                    continue  # own goal
+                links = [urllib.parse.unquote(t).replace("_", " ") for t in re.findall(r'<a href="/wiki/([^"#?]+)"', li)]
+                if len(links) >= 2 and any(normalize(links[0]).startswith(normalize(n) + " ") for n in names):
+                    titles.append(links[1])
+                    found += 1
+            if html:
+                sources.append("https://en.wikipedia.org/wiki/" + urllib.parse.quote(page.replace(" ", "_")) + "#Goalscorers")
+                review.append(f"{y}: read from rendered HTML ({found} scorers for {names})")
+            else:
+                review.append(f"{y}: no goalscorer list found - check by hand")
             continue
         sources.append("https://en.wikipedia.org/wiki/" + urllib.parse.quote(src.replace(" ", "_")) + "#Goalscorers")
         for ln in body.split("\n"):
@@ -654,7 +683,7 @@ def t_final_scorers(args, idx):
     review, titles, sources = [], [], []
     for page in pages:
         _, text = wikitext(page)
-        boxes = re.findall(r"\{\{\s*Football box(.*?)\n\}\}", text, re.S | re.I)
+        boxes = re.findall(r"\{\{\s*(?:#invoke:)?Football ?box(.*?)\n\}\}", text, re.S | re.I)
         if not boxes:
             review.append(f"{page}: no Football box")
             continue
@@ -663,8 +692,11 @@ def t_final_scorers(args, idx):
             review.append(f"{page}: {len(boxes)} football boxes (replay / legs?) - all parsed; check")
         for side, box in [(sd, b + "\n}}") for b in boxes for sd in ("goals1", "goals2")]:
             val = template_param(box, side)
-            for item in re.split(r"\n|<br\s*/?>", val):
+            for item in re.split(r"\n|<br\s*/?>|(?<=\}\})\s*(?=\[\[)", val):
                 if not item.strip():
+                    continue
+                if re.search(r"pen ?miss|missed", item, re.I):
+                    review.append(f"{page}: missed penalty skipped: {item.strip()[:60]}")
                     continue
                 if re.search(r"o\.?g\.?\b|own goal", item, re.I):
                     review.append(f"{page}: own goal skipped: {item.strip()[:60]}")
@@ -817,6 +849,50 @@ def t_links(args, idx):
                 + (f" column {args.column}" if args.column is not None else "") + ". Prune by hand.", "wikipedia")
 
 
+def t_career(args, idx):
+    """Clubs (and national teams) from one or more people's infobox: senior clubsN, or manager_clubsN."""
+    review, club_titles, nt_titles = [], [], []
+    prefix = "clubs" if args.role == "player" else "manager_clubs"
+    for person in args.person:
+        title, text = wikitext(person)
+        params = infobox_params(text)
+        keys = sorted((k for k in params if re.fullmatch(prefix + r"\d+", k)), key=lambda k: int(re.sub(r"\D", "", k)))
+        if not keys:
+            review.append(f"{title}: no {prefix}N in infobox")
+        for k in keys:
+            v = params[k]
+            links = LINK_RE.findall(v)
+            if not links:
+                review.append(f"{title} {k}: unlinked entry {v[:60]!r}")
+                continue
+            t = links[0].strip()
+            low = v.lower()
+            if re.search(r"\b(youth|reserves?|b team|u-?\d\d|under-\d+|olympic|assistant)\b", low) or re.search(r"\b(B|C|II|Castilla|Atlètic|Primavera)\]\]", v):
+                review.append(f"{title} {k}: skipped reserve/youth {v[:60]!r}")
+                continue
+            if "caretaker" in low or "interim" in low:
+                review.append(f"{title} {k}: caretaker/interim spell kept {v[:60]!r}")
+            (nt_titles if re.search(r"national (football|soccer|under)", t, re.I) else club_titles).append(t)
+        if args.role == "player" and args.national:
+            for k in sorted(k for k in params if re.fullmatch(r"nationalteam\d+", k)):
+                lk = LINK_RE.findall(params[k])
+                if lk and not re.search(r"U-?\d\d|under|olympic|B\b", params[k], re.I):
+                    nt_titles.append(lk[0])
+    club_titles = list(dict.fromkeys(club_titles))
+    answers, new = map_titles(club_titles, "club", idx, review)
+    for t in dict.fromkeys(nt_titles):
+        c = country_for(t, idx)
+        if c:
+            answers.append(c)
+        else:
+            review.append(f"UNMAPPED national team: {t}")
+    answers = list(dict.fromkeys(answers))
+    write_draft(args, answers, new, review,
+                ["https://en.wikipedia.org/wiki/" + urllib.parse.quote(p.replace(" ", "_")) for p in args.person],
+                f"{'Senior clubs' if args.role == 'player' else 'Teams managed'} from the infobox of {', '.join(args.person)} "
+                f"(youth/reserve spells skipped; loans and caretaker spells kept). Check the current club.", "wikipedia")
+
+
 def t_titles(args, idx):
     titles = [ln.split("#")[0].strip() for ln in open(args.file, encoding="utf-8")]
     titles = [t for t in titles if t]
@@ -920,6 +996,10 @@ def main():
     s.add_argument("--column", type=int, help="only links in this 0-based table column")
     s.add_argument("--kind", required=True, choices=["player", "club", "country", "manager"])
     s.add_argument("--loose", action="store_true", help="country: also map plain country-article links")
+    s = common(sub.add_parser("career"))
+    s.add_argument("--person", action="append", required=True, help="Wikipedia title (repeatable: union of several careers)")
+    s.add_argument("--role", default="player", choices=["player", "manager"])
+    s.add_argument("--national", action="store_true", help="player: also include senior national teams")
     s = common(sub.add_parser("titles"))
     s.add_argument("--file", required=True)
     s.add_argument("--kind", required=True, choices=["player", "club", "country", "manager", "competition"])
@@ -931,7 +1011,7 @@ def main():
     args = ap.parse_args()
     idx = Index()
     {"squad": t_squad, "overlap": t_overlap, "managers": t_managers, "wc-scorers": t_wc_scorers,
-     "final-scorers": t_final_scorers, "winners": t_winners, "nations": t_nations, "titles": t_titles, "links": t_links,
+     "final-scorers": t_final_scorers, "winners": t_winners, "nations": t_nations, "titles": t_titles, "links": t_links, "career": t_career,
      "promote": t_promote, "check-aliases": t_check_aliases}[args.template](args, idx)
 
 

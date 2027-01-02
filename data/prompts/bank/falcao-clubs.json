@@ -1,0 +1,23 @@
+{
+  "id": "falcao-clubs",
+  "text": "Name a club that Radamel Falcao played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Radamel_Falcao"],
+  "notes": "Senior clubs from Radamel Falcao's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Lanceros Boyacá, River Plate, Porto, Atlético Madrid, Monaco, Manchester United (loan), Chelsea (loan), Galatasaray, Rayo Vallecano, Millonarios.",
+  "answers": [
+    ["club:river-plate", 0.94],
+    ["club:porto", 1.12],
+    ["club:atletico-madrid", 0.91],
+    ["club:monaco", 2.0],
+    ["club:manchester-united", 0.5],
+    ["club:chelsea", 0.47],
+    ["club:galatasaray", 1.0],
+    ["club:rayo-vallecano", 0.68],
+    ["club:millonarios", 0.98],
+    ["club:lanceros-boyaca", 58.33]
+  ]
+}

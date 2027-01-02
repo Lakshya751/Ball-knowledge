@@ -1,0 +1,27 @@
+{
+  "id": "tottenham-2019-final",
+  "text": "Name a Tottenham player who played in the 2019 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2019_UEFA_Champions_League_final"],
+  "notes": "The 14 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Lucas Moura, Dier, Llorente.",
+  "answers": [
+    ["player:hugo-lloris", 2.0],
+    ["player:kieran-trippier", 1.21],
+    ["player:toby-alderweireld", 1.06],
+    ["player:jan-vertonghen", 1.08],
+    ["player:moussa-sissoko", 1.05],
+    ["player:harry-winks", 1.07],
+    ["player:christian-eriksen", 1.28],
+    ["player:dele-alli", 1.31],
+    ["player:son-heung-min", 1.43],
+    ["player:harry-kane", 1.0],
+    ["player:lucas-moura", 1.41],
+    ["player:eric-dier", 0.92],
+    ["player:fernando-llorente", 2.5],
+    ["player:danny-rose", 0.97]
+  ]
+}

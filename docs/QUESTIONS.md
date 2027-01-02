@@ -35,6 +35,7 @@ Don't run several generators in parallel.
 | `managers` | People who managed a club (category "<Club> managers" + infobox check; caretakers flagged) | `managers --club "Tottenham Hotspur F.C." --id tottenham-managers` |
 | `wc-scorers` | A nation's men's (or `--women`) World Cup goalscorers, from every tournament's goalscorer list | `wc-scorers --codes GER,FRG --id germany-world-cup-scorers` |
 | `final-scorers` | Scorers in a list of finals (Football box `goals1/goals2`, replays included, own goals and shoot-outs excluded) | `final-scorers --pages-file finals.txt --id euro-final-scorers` |
+| `career` | Clubs a player played for (senior `clubsN`) or teams a manager managed (`manager_clubsN`, national teams mapped to countries); youth/reserve/assistant spells skipped, loans and caretaker spells kept | `career --person "Claudio Ranieri" --role manager --id ranieri-teams` |
 | `links` | Any Wikipedia list page: all links in a section (or one table column) that look like the wanted kind | `links --page "FIFA Puskás Award" --section Winners --kind player --id puskas-award` |
 | `winners` / `nations` | Competition winners / tournament participants straight from Wikidata (P1346 / P1923 on season items) | `winners --competition Q18756 --id coppa-italia-winners` |
 | `titles` | A hand-made list of Wikipedia titles (awards, hosts, records you typed from a list page) | `titles --file list.txt --kind player --id …` |
@@ -140,3 +141,16 @@ npx vitest run && npx tsc --noEmit
 
 Commit after every ~10 scheduled days so progress is saved. Update the "Current bank" section of
 `data/prompts/README.md` and the verification table.
+
+## Lessons from the first run (Jan 2027)
+
+- Check every table-based set with the rendered table, not just the links: `links` drafts pick up runners-up,
+  footnotes and navboxes. A quick way is to print the page's table rows as text and compare counts.
+- Infobox `capsN` counts **league** games only. A 0 there can hide a cup or European appearance (Solanke for
+  Chelsea, Beardsley for Man Utd): scan the `EXCLUDED … ZERO-CAPS` lines for famous names and add them by hand.
+- Football boxes also list missed penalties (`{{penmiss}}`); `final-scorers` skips them, but read the review notes.
+- Newer World Cup articles fill the goalscorer list from a data module; `wc-scorers` falls back to the rendered HTML.
+- Two redirect titles can resolve to the same item; `map_titles` dedupes by QID, but check `-q…` suffixed ids.
+- Seed labels can be vandalised on Wikidata (Djalma Santos was "Neymar Mbappé"). Skim canonical names of a set.
+- Keep a supply of easy openers (difficulty 1–2): "clubs X played for", recent tournament participants,
+  famous final line-ups and final scorers work well.

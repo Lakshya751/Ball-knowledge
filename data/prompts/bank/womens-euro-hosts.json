@@ -1,0 +1,22 @@
+{
+  "id": "womens-euro-hosts",
+  "text": "Name a country that has hosted or co-hosted the Women's Euros",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship#Results"],
+  "notes": "Hosts of the final tournaments 1987–2025: Norway (1987, 1997 co-host), West Germany/Germany (1989, 2001), Denmark (1991), Italy (1993), Sweden (1997 co-host, 2013), England (2005, 2022), Finland (2009), Netherlands (2017), Switzerland (2025). 1984 and 1995 had no host (two-legged finals). Next: Germany 2029.",
+  "answers": [
+    ["country:norway", 0.96],
+    ["country:germany", 0.54],
+    ["country:denmark", 0.57],
+    ["country:italy", 0.42],
+    ["country:sweden", 0.75],
+    ["country:england", 1.12],
+    ["country:finland", 1.6],
+    ["country:netherlands", 0.55],
+    ["country:switzerland", 0.82]
+  ]
+}

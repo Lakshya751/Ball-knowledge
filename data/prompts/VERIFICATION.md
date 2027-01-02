@@ -94,3 +94,22 @@ calls, all written in each bank file's `notes`: Dominic Solanke is added to chel
 Chelsea game was in the Champions League, so the infobox shows 0), while Clive Allen (Arsenal) and Steve Sidwell
 (Arsenal) are excluded for having no first-team games. Five players without an infobox club list (Adam Carson,
 Henry Race, Pat Finnerhan, Jackie Sheldon, Ted Savage) were checked in the article text.
+
+# Prompts-3, batch 2 (2027-01-21 → 2027-01-30), checked 2027-01-02
+
+| Fact | Verified result | Affected prompts | Source |
+|---|---|---|---|
+| 2026 World Cup knockout stage | 32 teams (12 winners, 12 runners-up, 8 best thirds: Bosnia, Paraguay, Ecuador, Sweden, Senegal, Algeria, DR Congo, Ghana); 16 UEFA qualifiers | world-cup-2026-knockout-teams, world-cup-2026-uefa-teams | 2026 FIFA World Cup knockout stage / qualified teams |
+| 2026 World Cup scorers | Read from the rendered {{Goalscorers}} list of the 2026 article (e.g. England: Kane, Saka, Bellingham, Rice, Konsa, Anthony Gordon…) | *-world-cup-scorers | 2026 FIFA World Cup#Goalscorers |
+| 2026 cup/league winners | Brasileirão 2026: Flamengo; Copa Sudamericana 2026: Boca Juniors; 2025/26 AFC Champions League Elite: Al-Ahli; 2025 FIFA Club World Cup: Chelsea (León removed, LAFC in); FA Cup 2026: Man City 1–0 Chelsea (Semenyo) | brasileirao-champions, copa-sudamericana-winners, afc-champions-league-winners, club-world-cup-2025-clubs, fa-cup-final-scorers | Performance-by-club tables, final pages |
+| 2025/26 Women's Champions League | Barcelona beat OL Lyonnes | womens-champions-league-finalists | UEFA Women's Champions League |
+| 2025 Puskás Award | Santiago Montiel (2026 award not yet presented) | puskas-award | FIFA Puskás Award |
+| 2026/27 leagues | Scottish Premiership 12 (St Johnstone up), Süper Lig 18, Liga MX 18 (Atlante back), Saudi Pro League 18; 2026 calendar-year leagues: Brasileirão 20, Argentine Primera 30, Chinese Super League 16 | *-2026-27-clubs, *-2026-clubs | Season pages' team tables |
+| Current jobs (careers) | Mourinho at Benfica, Ancelotti with Brazil, Benítez at Ipswich Town (2027–), Bielsa with Uruguay; Ronaldo at Al Nassr, Messi at Inter Miami | *-teams, ronaldo-messi-clubs | Infoboxes, 2 Jan 2027. Benítez's text is pinned "as of January 2027" |
+
+Finals line-ups (Liverpool 2019, Tottenham 2019, Real Madrid 2022, Barcelona 2015, Bayern 2020) were checked against the
+substitution markers (Choupo-Moting played for PSG, not Bayern, in 2020). Final scorers exclude own goals, shoot-outs and
+missed penalties (`{{penmiss}}`, e.g. Boateng 2010, Marmoush 2025 FA Cup finals).
+
+Data issue for the Data Engineer: seed entity `player:neymar-mbappe` (Q299693) is Djalma Santos; its Wikidata English
+label was vandalised. An alias "Djalma Santos" was added; the canonicalName should be fixed in the ETL.

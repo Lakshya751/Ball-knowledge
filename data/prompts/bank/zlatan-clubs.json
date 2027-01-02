@@ -1,0 +1,22 @@
+{
+  "id": "zlatan-clubs",
+  "text": "Name a club that Zlatan Ibrahimović played for",
+  "category": "careers",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Zlatan_Ibrahimovi%C4%87"],
+  "notes": "Senior clubs from Zlatan Ibrahimović's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Malmö, Ajax, Juventus, Inter, Barcelona, Milan, Paris Saint-Germain, Manchester United, LA Galaxy (retired 2023).",
+  "answers": [
+    ["club:malmo", 5.0],
+    ["club:ajax", 0.7],
+    ["club:juventus", 0.58],
+    ["club:inter-milan", 0.57],
+    ["club:fc-barcelona", 0.42],
+    ["club:ac-milan", 0.71],
+    ["club:paris-saint-germain", 0.64],
+    ["club:manchester-united", 0.5],
+    ["club:la-galaxy", 2.2]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "bielsa-teams",
+  "text": "Name a club or national team Marcelo Bielsa has managed",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Marcelo_Bielsa"],
+  "notes": "Every club and national team Marcelo Bielsa has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Newell's Old Boys, Atlas, América, Vélez Sarsfield, Espanyol, Argentina, Chile, Athletic Bilbao, Marseille, Lazio (resigned before his first game, still listed), Lille, Leeds United, Uruguay. U-23 teams don't count.",
+  "answers": [
+    ["club:newells-old-boys", 1.18],
+    ["club:atlas-fc", 0.93],
+    ["club:club-america", 0.53],
+    ["club:velez-sarsfield", 4.0],
+    ["club:espanyol", 1.33],
+    ["club:athletic-bilbao", 1.9],
+    ["club:marseille", 0.95],
+    ["club:lazio", 0.8],
+    ["club:lille", 1.04],
+    ["club:leeds-united", 1.5],
+    ["country:argentina", 0.64],
+    ["country:chile", 1.33],
+    ["country:uruguay", 4.22]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ancelotti-teams",
+  "text": "Name a club or national team Carlo Ancelotti has managed",
+  "category": "managers",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Carlo_Ancelotti"],
+  "notes": "Every club and national team Carlo Ancelotti has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Reggiana, Parma, Juventus, Milan, Chelsea, PSG, Real Madrid (twice), Bayern, Napoli, Everton, Brazil (from 2025). His Italy role (1992–95) was as assistant and doesn't count.",
+  "answers": [
+    ["club:ac-reggiana-1919", 0.95],
+    ["club:parma", 1.73],
+    ["club:juventus", 0.62],
+    ["club:ac-milan", 0.79],
+    ["club:chelsea", 0.62],
+    ["club:paris-saint-germain", 0.64],
+    ["club:real-madrid", 0.63],
+    ["club:bayern-munich", 0.56],
+    ["club:napoli", 0.89],
+    ["club:everton", 1.0],
+    ["country:brazil", 0.62]
+  ]
+}

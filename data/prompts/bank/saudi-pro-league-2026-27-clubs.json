@@ -1,0 +1,31 @@
+{
+  "id": "saudi-pro-league-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Saudi Pro League",
+  "category": "asia",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League#Teams"],
+  "notes": "The 18 clubs of 2026/27 (promoted incl. Abha, Al Faisaly and Diriyah). Membership is fixed for the season.",
+  "answers": [
+    ["club:al-hilal-sfc", 1.03],
+    ["club:al-nassr", 0.9],
+    ["club:al-ittihad-fc", 1.1],
+    ["club:al-ahli-fc", 0.9],
+    ["club:al-shabab-football-club", 1.05],
+    ["club:al-ettifaq-fc", 1.17],
+    ["club:al-qadsiah-fc", 1.05],
+    ["club:al-fateh-sc", 0.77],
+    ["club:abha-club", 0.76],
+    ["club:al-faisaly", 0.83],
+    ["club:diriyah-club", 1.08],
+    ["club:al-taawoun", 0.84],
+    ["club:al-riyadh-sc", 0.9],
+    ["club:al-khaleej", 1.03],
+    ["club:al-fayha-club", 0.75],
+    ["club:al-hazem", 0.76],
+    ["club:neom-sc", 1.3],
+    ["club:al-kholood-club", 1.18]
+  ]
+}

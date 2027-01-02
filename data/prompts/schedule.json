@@ -78,5 +78,45 @@
   {
     "date": "2027-01-20",
     "prompts": ["premier-league-founding-clubs", "copa-america-2024-nations", "arsenal-and-manchester-united", "la-liga-winning-managers", "eredivisie-2026-27-clubs", "wsl-2026-27-clubs", "greece-euro-2004-squad"]
+  },
+  {
+    "date": "2027-01-21",
+    "prompts": ["world-cup-or-euro-winners", "mourinho-teams", "belgium-2018-squad", "ac-milan-and-inter", "scottish-premiership-2026-27-clubs", "puskas-award", "afc-champions-league-winners"]
+  },
+  {
+    "date": "2027-01-22",
+    "prompts": ["ronaldo-messi-clubs", "real-madrid-2022-final", "england-1990-squad", "club-world-cup-2025-clubs", "womens-champions-league-finalists", "psg-and-marseille", "gold-cup-2025-nations"]
+  },
+  {
+    "date": "2027-01-23",
+    "prompts": ["world-cup-2026-uefa-teams", "arsenal-and-chelsea", "portugal-euro-2016-squad", "anelka-clubs", "liga-mx-2026-27-clubs", "fa-cup-final-scorers", "womens-world-cup-final-scorers"]
+  },
+  {
+    "date": "2027-01-24",
+    "prompts": ["champions-league-final-scorers", "spain-euro-2008-squad", "bayern-and-dortmund", "ranieri-teams", "argentine-primera-2026-clubs", "womens-euro-hosts", "asian-cup-hosts"]
+  },
+  {
+    "date": "2027-01-25",
+    "prompts": ["english-champions", "brazil-world-cup-scorers", "chelsea-and-tottenham", "barcelona-2015-final", "argentina-1986-squad", "afcon-nations", "super-lig-2026-27-clubs"]
+  },
+  {
+    "date": "2027-01-26",
+    "prompts": ["zlatan-clubs", "euro-2024-last-16", "juventus-and-ac-milan", "redknapp-teams", "croatia-2018-squad", "saudi-pro-league-2026-27-clubs", "j-league-champions"]
+  },
+  {
+    "date": "2027-01-27",
+    "prompts": ["argentina-world-cup-scorers", "barcelona-and-ajax", "ronaldinho-clubs", "netherlands-2010-squad", "tottenham-2019-final", "brasileirao-2026-clubs", "copa-sudamericana-winners"]
+  },
+  {
+    "date": "2027-01-28",
+    "prompts": ["liverpool-2019-final", "world-cup-2026-knockout-teams", "robbie-keane-clubs", "real-madrid-and-atletico", "spain-world-cup-scorers", "chinese-super-league-2026-clubs", "japan-women-2011-squad"]
+  },
+  {
+    "date": "2027-01-29",
+    "prompts": ["england-world-cup-scorers", "euro-final-scorers", "benitez-teams", "liverpool-and-manchester-united", "brasileirao-champions", "asian-cup-2023-nations", "denmark-euro-1992-squad"]
+  },
+  {
+    "date": "2027-01-30",
+    "prompts": ["ancelotti-teams", "etoo-clubs", "france-world-cup-scorers", "bayern-2020-final", "australia-women-2023-squad", "porto-and-benfica", "usa-world-cup-scorers"]
   }
 ]

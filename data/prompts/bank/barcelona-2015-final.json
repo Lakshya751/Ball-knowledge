@@ -1,0 +1,27 @@
+{
+  "id": "barcelona-2015-final",
+  "text": "Name a Barcelona player who played in the 2015 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2015_UEFA_Champions_League_final"],
+  "notes": "The 14 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Mathieu, Xavi (his last game for the club), Pedro.",
+  "answers": [
+    ["player:marc-andre-ter-stegen", 0.97],
+    ["player:daniel-alves", 1],
+    ["player:gerard-pique", 1.14],
+    ["player:javier-mascherano", 0.93],
+    ["player:jordi-alba", 0.95],
+    ["player:ivan-rakitic", 1.08],
+    ["player:sergio-busquets", 1.6],
+    ["player:andres-iniesta", 1.11],
+    ["player:lionel-messi", 0.75],
+    ["player:neymar", 0.89],
+    ["player:jeremy-mathieu", 0.84],
+    ["player:xavi", 0.84],
+    ["player:pedro-rodriguez", 1],
+    ["player:luis-suarez", 1.22]
+  ]
+}

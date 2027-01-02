@@ -1,0 +1,33 @@
+{
+  "id": "brasileirao-2026-clubs",
+  "text": "Name a club that played in Brazil's 2026 Série A",
+  "category": "south-america",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A#Stadiums_and_locations"],
+  "notes": "The 20 clubs of the completed 2026 season (champions Flamengo; promoted for 2026 incl. Remo, Chapecoense, Coritiba, Athletico Paranaense).",
+  "answers": [
+    ["club:club-athletico-paranaense", 0.74],
+    ["club:atletico-mineiro", 3.75],
+    ["club:esporte-clube-bahia", 0.95],
+    ["club:botafogo", 3.3],
+    ["club:associacao-chapecoense-de-futebol", 0.76],
+    ["club:corinthians", 2.8],
+    ["club:coritiba-fc", 0.27],
+    ["club:cruzeiro", 3.0],
+    ["club:flamengo", 1.8],
+    ["club:fluminense", 3.3],
+    ["club:gremio", 3.3],
+    ["club:internacional", 3.75],
+    ["club:mirassol-futebol-clube", 0.91],
+    ["club:palmeiras", 2.25],
+    ["club:red-bull-bragantino", 0.95],
+    ["club:clube-do-remo", 0.96],
+    ["club:santos", 2.0],
+    ["club:sao-paulo", 2.53],
+    ["club:vasco-da-gama", 3.75],
+    ["club:ec-vitoria", 0.65]
+  ]
+}

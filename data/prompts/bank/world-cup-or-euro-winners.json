@@ -1,0 +1,27 @@
+{
+  "id": "world-cup-or-euro-winners",
+  "text": "Name a country that has won the men's World Cup or the Euros",
+  "category": "trophies",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup#Results", "https://en.wikipedia.org/wiki/UEFA_European_Championship#Results"],
+  "notes": "World Cup winners 1930–2026 (8) plus Euro winners 1960–2024 not already in that list: Soviet Union, Czechoslovakia, Netherlands, Denmark, Greece, Portugal. West Germany -> Germany. Next editions: Euro 2028, World Cup 2030.",
+  "answers": [
+    ["country:brazil", 0.88],
+    ["country:germany", 0.92],
+    ["country:italy", 1.15],
+    ["country:argentina", 0.83],
+    ["country:france", 1.0],
+    ["country:uruguay", 4.22],
+    ["country:england", 1.25],
+    ["country:spain", 1.33],
+    ["country:soviet-union", 1.2],
+    ["country:czechoslovakia", 1.83],
+    ["country:netherlands", 0.58],
+    ["country:denmark", 0.86],
+    ["country:greece", 1.32],
+    ["country:portugal", 0.69]
+  ]
+}

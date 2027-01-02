@@ -1,0 +1,29 @@
+{
+  "id": "euro-2024-last-16",
+  "text": "Name a country that reached the knockout stage (last 16) of Euro 2024",
+  "category": "euros",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Euro_2024_knockout_stage#Qualified_teams"],
+  "notes": "The 16 teams in the round of 16: six group winners, six runners-up and the best four third-placed teams (Slovenia, Netherlands, Slovakia, Georgia). Spain won.",
+  "answers": [
+    ["country:germany", 0.85],
+    ["country:switzerland", 0.65],
+    ["country:spain", 1.22],
+    ["country:italy", 0.96],
+    ["country:england", 1.38],
+    ["country:denmark", 0.74],
+    ["country:slovenia", 1.7],
+    ["country:austria", 0.87],
+    ["country:france", 0.92],
+    ["country:netherlands", 0.83],
+    ["country:romania", 0.9],
+    ["country:belgium", 0.8],
+    ["country:slovakia", 1.13],
+    ["country:portugal", 0.77],
+    ["country:turkey", 0.93],
+    ["country:georgia", 3.0]
+  ]
+}

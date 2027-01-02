@@ -1,0 +1,26 @@
+{
+  "id": "hiddink-teams",
+  "text": "Name a club or national team Guus Hiddink has managed",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Guus_Hiddink"],
+  "notes": "Every club and national team Guus Hiddink has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. PSV, Fenerbahçe, Valencia, Real Madrid, Real Betis, Chelsea (caretaker twice), Anzhi; Netherlands, South Korea, Australia, Russia, Turkey, Curaçao. China U-21 (youth) doesn't count.",
+  "answers": [
+    ["club:psv-eindhoven", 1.33],
+    ["club:fenerbahce", 0.88],
+    ["club:valencia", 1.04],
+    ["club:real-madrid", 0.35],
+    ["club:real-betis", 1.33],
+    ["club:chelsea", 0.56],
+    ["club:fc-anzhi-makhachkala", 0.88],
+    ["country:netherlands", 0.75],
+    ["country:south-korea", 1.11],
+    ["country:australia", 1.14],
+    ["country:russia", 1.0],
+    ["country:turkey", 1.0],
+    ["country:curacao", 3.0]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "etoo-clubs",
+  "text": "Name a club that Samuel Eto'o played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Samuel_Eto%27o"],
+  "notes": "Senior clubs from Samuel Eto'o's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Real Madrid, Leganés (loan), Espanyol (loan), Mallorca, Barcelona, Inter, Anzhi, Chelsea, Everton, Sampdoria, Antalyaspor, Konyaspor (loan), Qatar SC.",
+  "answers": [
+    ["club:real-madrid", 0.42],
+    ["club:cd-leganes", 0.66],
+    ["club:espanyol", 1.33],
+    ["club:mallorca", 3.17],
+    ["club:fc-barcelona", 0.63],
+    ["club:inter-milan", 0.71],
+    ["club:fc-anzhi-makhachkala", 1.2],
+    ["club:chelsea", 0.56],
+    ["club:everton", 0.82],
+    ["club:sampdoria", 1.83],
+    ["club:antalyaspor", 0.85],
+    ["club:konyaspor", 0.59],
+    ["club:qatar-sc", 0.8]
+  ]
+}

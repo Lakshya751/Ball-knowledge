@@ -1,0 +1,29 @@
+{
+  "id": "liverpool-and-manchester-united",
+  "text": "Name a player who played for both Liverpool and Manchester United",
+  "category": "club-overlap",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Category:Liverpool_F.C._players", "https://en.wikipedia.org/wiki/Category:Manchester_United_F.C._players"],
+  "notes": "Senior first-team players only. Built with generate.py overlap: candidates from the intersection of the two Wikipedia player categories plus Wikidata (ETL) stints, kept only if the player's infobox lists a senior spell (clubsN, loans included) at both clubs with at least one league appearance. Youth-only, reserve/B-team, wartime-guest and zero-appearance spells are excluded. Added by hand: Peter Beardsley (one League Cup game for Manchester United in 1982, so his infobox shows 0). Jackie Sheldon, Ted Savage, Adam Carson and William Hunter have no infobox club list and were checked in the article text. Excluded: Johnny Carey (wartime guest), Allenby Chilton (no Liverpool first-team games).",
+  "answers": [
+    ["player:adam-carson", 1],
+    ["player:fred-hopkin", 1],
+    ["player:george-livingstone", 2.33],
+    ["player:michael-owen", 1.67],
+    ["player:neil-mcbain", 1],
+    ["player:paul-ince", 2.14],
+    ["player:phil-chisnall", 6.0],
+    ["player:tom-chorlton", 4.52],
+    ["player:tom-miller", 1],
+    ["player:jackie-sheldon", 13.16],
+    ["player:ted-savage", 1],
+    ["player:thomas-mcnulty", 1],
+    ["player:tommy-reid", 1],
+    ["player:tommy-robertson", 1],
+    ["player:william-hunter-1887", 1],
+    ["player:peter-beardsley", 2.33]
+  ]
+}

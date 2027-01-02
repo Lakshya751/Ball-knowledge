@@ -1,0 +1,23 @@
+{
+  "id": "mourinho-teams",
+  "text": "Name a club José Mourinho has managed",
+  "category": "managers",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Jos%C3%A9_Mourinho"],
+  "notes": "Every club and national team José Mourinho has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Benfica (2000 and 2025–), União de Leiria, Porto, Chelsea (twice), Inter, Real Madrid, Manchester United, Tottenham, Roma, Fenerbahçe.",
+  "answers": [
+    ["club:benfica", 0.88],
+    ["club:ud-leiria", 0.7],
+    ["club:porto", 1.12],
+    ["club:chelsea", 0.75],
+    ["club:inter-milan", 0.71],
+    ["club:real-madrid", 0.58],
+    ["club:manchester-united", 0.56],
+    ["club:tottenham-hotspur", 0.64],
+    ["club:roma", 1.0],
+    ["club:fenerbahce", 1.4]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "liga-mx-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Liga MX (Mexico)",
+  "category": "north-america",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season#Stadiums_and_locations"],
+  "notes": "The 18 clubs of the 2026/27 season (Apertura 2026 / Clausura 2027); Atlante returned in place of Mazatlán.",
+  "answers": [
+    ["club:club-america", 1.05],
+    ["club:atlas-fc", 1.13],
+    ["club:cruz-azul", 1.32],
+    ["club:cd-guadalajara", 1.16],
+    ["club:club-leon", 1.2],
+    ["club:club-de-futbol-monterrey", 1.32],
+    ["club:club-necaxa", 0.95],
+    ["club:cf-pachuca", 1.04],
+    ["club:puebla-fc", 0.84],
+    ["club:pumas-unam", 1.39],
+    ["club:santos-laguna", 1.02],
+    ["club:tigres-uanl", 1.34],
+    ["club:toluca-fc", 1.27],
+    ["club:atlante", 1.11],
+    ["club:atletico-san-luis", 1.14],
+    ["club:fc-juarez", 1.14],
+    ["club:queretaro", 0.82],
+    ["club:club-tijuana", 1.16]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ronaldinho-clubs",
+  "text": "Name a club that Ronaldinho played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Ronaldinho"],
+  "notes": "Senior clubs from Ronaldinho's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Grêmio, PSG, Barcelona, Milan, Flamengo, Atlético Mineiro, Querétaro, Fluminense, and Ravenna (listed in his infobox).",
+  "answers": [
+    ["club:gremio", 3.3],
+    ["club:paris-saint-germain", 0.71],
+    ["club:fc-barcelona", 0.63],
+    ["club:ac-milan", 0.71],
+    ["club:flamengo", 1.32],
+    ["club:atletico-mineiro", 3.75],
+    ["club:queretaro", 1.09],
+    ["club:fluminense", 2.4],
+    ["club:sc-ravenna-sport", 1.05]
+  ]
+}
