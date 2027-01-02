@@ -739,6 +739,79 @@
   animation: bk-gain 1300ms ease-out both;
 }
 
+/* ---------- The home stand (play screen) ---------- */
+.bk-crowd {
+  position: relative;
+  aspect-ratio: 360 / 70;
+  max-height: 96px;
+  border: 3px solid #000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 #000;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.bk-crowd svg { display: block; width: 100%; height: 100%; }
+.bk-crowd[data-mood="flight"] { opacity: 0.22; transform: translateY(-4px) scale(0.98); }
+.bk-fan-back { opacity: 0.72; }
+.bk-arms-up, .bk-arms-head, .bk-scarf { opacity: 0; transition: opacity 120ms; }
+
+/* idle sway / nervous bobbing */
+@keyframes bk-fan-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes bk-fan-tense { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes bk-fan-jump {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(var(--jump)); }
+  100% { transform: translateY(0); }
+}
+@keyframes bk-fan-slump { to { transform: translateY(2.5px); } }
+.bk-fan { animation: bk-fan-idle 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -170ms); }
+.bk-crowd[data-mood="tense"] .bk-fan { animation: bk-fan-tense 0.55s ease-in-out infinite; animation-delay: calc(var(--i) * -60ms); }
+.bk-crowd[data-mood="groan"] .bk-fan { animation: bk-fan-slump 500ms ease-out forwards; }
+.bk-crowd[data-mood="groan"] .bk-arms-head { opacity: 1; }
+
+/* the rarer the goal, the higher they jump and the longer they celebrate */
+.bk-crowd[data-mood="cheer"] { --jump: -3px; --jumps: 1; --wave: 0ms; }
+.bk-crowd[data-tier="header"] { --jump: -5px; --jumps: 2; }
+.bk-crowd[data-tier="worldie"] { --jump: -7px; --jumps: 2; --wave: 12ms; }
+.bk-crowd[data-tier="hidden-gem"] { --jump: -9px; --jumps: 3; --wave: 22ms; }
+.bk-crowd[data-tier="ball-knowledge"] { --jump: -12px; --jumps: 5; --wave: 45ms; }
+.bk-crowd[data-mood="cheer"] .bk-fan {
+  animation: bk-fan-jump 480ms cubic-bezier(0.3, 0.7, 0.4, 1) calc(var(--i) * var(--wave)) var(--jumps) both;
+}
+.bk-crowd[data-mood="cheer"]:not([data-tier="tap-in"]) .bk-arms-up { opacity: 1; }
+.bk-crowd[data-tier="hidden-gem"] .bk-scarf,
+.bk-crowd[data-tier="ball-knowledge"] .bk-scarf { opacity: 1; }
+
+/* pitch-side LED board */
+@keyframes bk-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes bk-led-flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.bk-led {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(16 / 70 * 100%);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--led);
+  font-size: clamp(9px, 2.7vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgb(255 224 102 / 0.7);
+}
+.bk-led span { display: inline-block; padding-left: 100%; animation: bk-marquee 11s linear -4.5s infinite; }
+.bk-crowd[data-mood="cheer"] .bk-led,
+.bk-crowd[data-mood="groan"] .bk-led { justify-content: center; }
+.bk-crowd[data-mood="cheer"] .bk-led span,
+.bk-crowd[data-mood="groan"] .bk-led span { padding-left: 0; animation: bk-led-flash 380ms steps(2) 5; }
+.bk-crowd[data-mood="groan"] .bk-led { color: #ff8a9c; text-shadow: 0 0 6px rgb(255 59 92 / 0.6); }
+/* short phones: the stand would push the answer box off screen */
+@media (max-height: 640px) { .bk-crowd { display: none; } }
+
 .bk-pop { animation: bk-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 .bk-rise { animation: bk-rise 360ms ease-out both; }
 .bk-bob { animation: bk-bob 1.6s ease-in-out infinite; }

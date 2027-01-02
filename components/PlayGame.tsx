@@ -11,6 +11,7 @@ import { SKIP_CONFIRM_MS, inputAfterAnswer, resumeFrom, skipTap, type Outcome } 
 import * as sfx from "@/lib/client/sfx";
 import { clearProgress, loadProgress, readJson, saveProgress, saveResult, writeJson } from "@/lib/client/storage";
 import { CommentaryBanner } from "./play/CommentaryBanner";
+import { Crowd, type CrowdMood } from "./play/Crowd";
 import { KickStage, type KickHandle, type KickMarker } from "./play/KickStage";
 import { Whistle } from "./play/Whistle";
 import { ScoreTicker } from "./ScoreTicker";
@@ -20,7 +21,7 @@ import { useCountdown } from "./useCountdown";
 
 type Feedback =
   | { kind: "correct"; name: string; tier: Tier; points: number; distance: number; caption: string }
-  | { kind: "wrong"; input: string; caption: string; message: string; candidates?: string[] }
+  | { kind: "wrong"; input: string; caption: string; message: string; candidates?: string[]; groan?: boolean }
   | { kind: "timeup"; caption: string }
   | null;
 
@@ -77,6 +78,8 @@ export function PlayGame() {
   const [attempt, setAttempt] = useState(0);
   const [skipArmedAt, setSkipArmedAt] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [flying, setFlying] = useState(false);
+  const [beat, setBeat] = useState(0);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const shakeRef = useRef<HTMLDivElement>(null);
@@ -250,6 +253,7 @@ export function PlayGame() {
     setFrozenMs(0);
     const caption = commentaryFor("time-up", seedFor());
     setFeedback({ kind: "timeup", caption });
+    setBeat((b) => b + 1);
     setWhistle("Time's up!");
     sfx.whistle(2);
     setAnnounce(`Time's up! ${caption}`);
@@ -327,7 +331,18 @@ export function PlayGame() {
           `Correct! ${name}. ${TIER_LABELS[tier]}, ${res.points} points, ${landing.distance} metres. ${caption}`,
         );
         sfx.kick(tier === "ball-knowledge" ? 1.2 : 1);
-        await stageRef.current?.kick({ points: res.points, tier, seed: prompt.id, onLand: () => sfx.crowd(tier) });
+        setFlying(true);
+        await stageRef.current?.kick({
+          points: res.points,
+          tier,
+          seed: prompt.id,
+          onLand: () => {
+            sfx.crowd(tier);
+            setFlying(false);
+            setBeat((b) => b + 1);
+          },
+        });
+        setFlying(false);
         setMarkers((m) => {
           const rest = m.filter((x) => x.n !== prompt.position);
           const spot = markerFor(landing, rest.filter((x) => x.tier === "ball-knowledge").length);
@@ -343,7 +358,8 @@ export function PlayGame() {
         tries.current += 1;
         setDeadline(performance.now() + res.msRemaining);
         const candidates = res.reason === "ambiguous" ? res.candidates : undefined;
-        setFeedback({ kind: "wrong", input: text, caption, message: r.message, candidates });
+        setFeedback({ kind: "wrong", input: text, caption, message: r.message, candidates, groan: r.kick !== "hop" });
+        setBeat((b) => b + 1);
         setAnnounce(`${r.message}${candidates?.length ? ` ${candidates.join(", ")}?` : ""} ${caption}`);
         shake();
         if (r.kick === "hop") sfx.pop();
@@ -424,6 +440,26 @@ export function PlayGame() {
   const total = points.reduce((s, p) => s + p, 0);
   const n = load.daily.prompts.length;
 
+  const crowdMood: CrowdMood = flying
+    ? "flight"
+    : feedback?.kind === "correct"
+      ? "cheer"
+      : feedback?.kind === "timeup" || (feedback?.kind === "wrong" && feedback.groan)
+        ? "groan"
+        : !locked && secsLeft !== null && secsLeft <= 5
+          ? "tense"
+          : "idle";
+  const board =
+    feedback?.kind === "correct"
+      ? `${TIER_LABELS[feedback.tier]}${feedback.tier === "ball-knowledge" ? "!!!" : "!"} +${feedback.points}`
+      : feedback?.kind === "timeup"
+        ? "Time's up"
+        : crowdMood === "groan"
+          ? "Off target"
+          : crowdMood === "tense"
+            ? "★ Hurry up ref! ★ Hurry up ref! ★"
+            : `★ Question ${prompt?.position ?? index + 1} of ${n} ★ Rarer answer, further kick ★ Ball Knowledge ★`;
+
   return (
     <>
       <KickStage handleRef={stageRef} readoutRef={readoutRef} markers={markers} />
@@ -469,6 +505,8 @@ export function PlayGame() {
             <TimerBar msLeft={msLeft} totalMs={totalMs} />
           </section>
         ) : null}
+
+        {prompt ? <Crowd mood={crowdMood} tier={feedback?.kind === "correct" ? feedback.tier : null} beat={beat} board={board} /> : null}
 
         <div className="flex-1" />
 
