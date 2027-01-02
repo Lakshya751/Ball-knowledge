@@ -1,0 +1,29 @@
+{
+  "id": "womens-euro-2025-nations",
+  "text": "Name a country that played at Women's Euro 2025 in Switzerland",
+  "category": "womens",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Women%27s_Euro_2025#Qualified_teams"],
+  "notes": "The 16 teams (hosts Switzerland). England beat Spain in the final.",
+  "answers": [
+    ["country:switzerland", 0.7],
+    ["country:norway", 1.04],
+    ["country:iceland", 0.9],
+    ["country:finland", 1.6],
+    ["country:spain", 1.0],
+    ["country:portugal", 0.34],
+    ["country:belgium", 0.4],
+    ["country:italy", 0.54],
+    ["country:germany", 0.58],
+    ["country:poland", 0.46],
+    ["country:denmark", 0.63],
+    ["country:sweden", 0.75],
+    ["country:france", 0.58],
+    ["country:england", 1.25],
+    ["country:netherlands", 0.55],
+    ["country:wales", 0.88]
+  ]
+}

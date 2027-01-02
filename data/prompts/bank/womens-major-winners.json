@@ -1,0 +1,21 @@
+{
+  "id": "womens-major-winners",
+  "text": "Name a country that has won the Women's World Cup or the Women's Euros",
+  "category": "womens",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_Women%27s_World_Cup#Results", "https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship#Results"],
+  "notes": "Women's World Cup winners 1991–2023 (USA, Germany, Norway, Japan, Spain) and Women's Euro winners 1984–2025 (Sweden, Norway, Germany, Netherlands, England; England also won 2025). West Germany (1989) -> Germany. Next: World Cup June 2027.",
+  "answers": [
+    ["country:united-states", 0.83],
+    ["country:germany", 0.62],
+    ["country:norway", 1.04],
+    ["country:japan", 0.67],
+    ["country:spain", 1.0],
+    ["country:sweden", 0.65],
+    ["country:netherlands", 0.55],
+    ["country:england", 1.12]
+  ]
+}

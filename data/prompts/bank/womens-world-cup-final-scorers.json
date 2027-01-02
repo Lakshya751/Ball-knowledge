@@ -1,0 +1,33 @@
+{
+  "id": "womens-world-cup-final-scorers",
+  "text": "Name a player who scored in a Women's World Cup final",
+  "category": "womens",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/1991_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/1995_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/1999_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/2003_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/2007_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/2011_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/2015_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/2019_FIFA_Women%27s_World_Cup_final", "https://en.wikipedia.org/wiki/2023_FIFA_Women%27s_World_Cup_final"],
+  "notes": "All 20 scorers in the 1991–2023 finals (1999 ended 0–0). Own goals (Julie Johnston 2015) and shoot-out penalties don't count. Yuki Nagasato scored in 2015 as Yuki Ogimi.",
+  "answers": [
+    ["player:linda-medalen", 1.61],
+    ["player:michelle-akers", 6.5],
+    ["player:hege-riise", 1.31],
+    ["player:marianne-pettersen", 1.47],
+    ["player:maren-meinert", 2.59],
+    ["player:birgit-prinz", 3.25],
+    ["player:aya-miyama", 0.95],
+    ["player:homare-sawa", 5.0],
+    ["player:alex-morgan", 1.94],
+    ["player:abby-wambach", 2.75],
+    ["player:carli-lloyd", 3.75],
+    ["player:tobin-heath", 1.56],
+    ["player:yuki-nagasato", 0.87],
+    ["player:megan-rapinoe", 2.0],
+    ["player:rose-lavelle", 1.76],
+    ["player:olga-carmona", 4.33],
+    ["player:nia-kunzer", 2.76],
+    ["player:hanna-ljungberg", 0.91],
+    ["player:simone-laudehr", 0.95],
+    ["player:lauren-holiday", 2.17]
+  ]
+}

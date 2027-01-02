@@ -1,0 +1,23 @@
+{
+  "id": "nations-league-finals-nations",
+  "text": "Name a country that has played in a men's UEFA Nations League Finals",
+  "category": "nations-league",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Nations_League_Finals"],
+  "notes": "Final four teams of 2019 (Portugal, Netherlands, Switzerland, England), 2021 (France, Spain, Belgium, Italy), 2023 (Spain, Croatia, Italy, Netherlands) and 2025 (Portugal, Spain, France, Germany). Next Finals June 2027.",
+  "answers": [
+    ["country:portugal", 0.77],
+    ["country:netherlands", 0.83],
+    ["country:switzerland", 0.6],
+    ["country:england", 1.38],
+    ["country:italy", 0.96],
+    ["country:spain", 1.22],
+    ["country:belgium", 0.8],
+    ["country:france", 0.92],
+    ["country:croatia", 0.89],
+    ["country:germany", 0.85]
+  ]
+}

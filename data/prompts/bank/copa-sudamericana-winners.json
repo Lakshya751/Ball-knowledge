@@ -1,0 +1,31 @@
+{
+  "id": "copa-sudamericana-winners",
+  "text": "Name a club that has won the Copa Sudamericana",
+  "category": "south-america",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Copa_Sudamericana#Performances_by_club"],
+  "notes": "All 18 winners 2002–2026 (2026: Boca Juniors beat Atlético Mineiro). 'Arsenal' here is Arsenal de Sarandí (2007). Next final November 2027.",
+  "answers": [
+    ["club:boca-juniors", 1.0],
+    ["club:ldu-quito", 5.5],
+    ["club:club-atletico-lanus", 0.89],
+    ["club:independiente", 2.6],
+    ["club:club-athletico-paranaense", 0.82],
+    ["club:independiente-del-valle", 1.11],
+    ["club:sao-paulo", 2.0],
+    ["club:river-plate", 1.14],
+    ["club:san-lorenzo", 3.67],
+    ["club:cienciano", 0.91],
+    ["club:cf-pachuca", 0.68],
+    ["club:arsenal-futbol-club", 0.51],
+    ["club:internacional", 3.25],
+    ["club:club-universidad-de-chile", 0.79],
+    ["club:club-independiente-santa-fe", 0.69],
+    ["club:associacao-chapecoense-de-futebol", 0.93],
+    ["club:defensa-y-justicia", 0.83],
+    ["club:racing-club", 3.0]
+  ]
+}

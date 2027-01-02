@@ -1,0 +1,28 @@
+{
+  "id": "arsenal-and-barcelona",
+  "text": "Name a player who played for both Arsenal and Barcelona",
+  "category": "club-overlap",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Category:Arsenal_F.C._players", "https://en.wikipedia.org/wiki/Category:FC_Barcelona_players"],
+  "notes": "Senior first-team players only. Built with generate.py overlap: candidates from the intersection of the two Wikipedia player categories plus Wikidata (ETL) stints, kept only if the player's infobox lists a senior spell (clubsN, loans included) at both clubs with at least one league appearance. Youth-only, reserve/B-team, wartime-guest and zero-appearance spells are excluded. Excluded: Mikel Arteta and Fran Mérida (Barcelona B/youth only), Jon Toral and Neto (no Arsenal first-team games).",
+  "answers": [
+    ["player:alex-song", 1.47],
+    ["player:aliaksandr-hleb", 1.29],
+    ["player:alexis-sanchez", 1.19],
+    ["player:cesc-fabregas", 2.2],
+    ["player:denis-suarez", 0.91],
+    ["player:emmanuel-petit", 6.33],
+    ["player:gabriel-jesus", 1.1],
+    ["player:giovanni-van-bronckhorst", 1.11],
+    ["player:hector-bellerin", 1.11],
+    ["player:marc-overmars", 1.75],
+    ["player:pierre-emerick-aubameyang", 2.25],
+    ["player:sylvinho", 1.25],
+    ["player:thierry-henry", 1.33],
+    ["player:thomas-vermaelen", 1.22],
+    ["player:wojciech-szczesny", 3.75]
+  ]
+}

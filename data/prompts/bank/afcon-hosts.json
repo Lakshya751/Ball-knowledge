@@ -1,0 +1,31 @@
+{
+  "id": "afcon-hosts",
+  "text": "Name a country that has hosted or co-hosted the Africa Cup of Nations (up to 2025)",
+  "category": "afcon",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/Africa_Cup_of_Nations"],
+  "notes": "Hosts 1957–2025 (AFCON 2025 in Morocco). Co-hosts 2000 (Ghana, Nigeria) and 2012 (Gabon, Equatorial Guinea) count. The 2027 edition (Kenya, Uganda, Tanzania) has not been played.",
+  "answers": [
+    ["country:sudan", 2.75],
+    ["country:egypt", 1.14],
+    ["country:ethiopia", 3.0],
+    ["country:ghana", 1.0],
+    ["country:tunisia", 1.3],
+    ["country:cameroon", 1.0],
+    ["country:nigeria", 0.86],
+    ["country:libya", 0.46],
+    ["country:ivory-coast", 1.0],
+    ["country:morocco", 0.89],
+    ["country:algeria", 1.2],
+    ["country:senegal", 0.87],
+    ["country:south-africa", 1.17],
+    ["country:burkina-faso", 0.54],
+    ["country:mali", 0.59],
+    ["country:angola", 3.6],
+    ["country:gabon", 0.68],
+    ["country:equatorial-guinea", 5.0]
+  ]
+}

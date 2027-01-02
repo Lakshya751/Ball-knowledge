@@ -1,0 +1,21 @@
+{
+  "id": "robinho-clubs",
+  "text": "Name a club that Robinho played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Robinho"],
+  "notes": "Senior clubs from Robinho's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Santos (three spells), Real Madrid, Manchester City, Milan, Guangzhou Evergrande, Atlético Mineiro, Sivasspor, İstanbul Başakşehir.",
+  "answers": [
+    ["club:santos", 2.0],
+    ["club:real-madrid", 0.53],
+    ["club:manchester-city", 0.59],
+    ["club:ac-milan", 0.64],
+    ["club:guangzhou-fc", 0.85],
+    ["club:atletico-mineiro", 3.0],
+    ["club:sivasspor", 0.67],
+    ["club:istanbul-basaksehir-fk", 0.61]
+  ]
+}

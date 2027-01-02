@@ -1,0 +1,24 @@
+{
+  "id": "adebayor-clubs",
+  "text": "Name a club that Emmanuel Adebayor played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Emmanuel_Adebayor"],
+  "notes": "Senior clubs from Emmanuel Adebayor's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Metz, Monaco, Arsenal, Manchester City, Real Madrid (loan), Tottenham, Crystal Palace, İstanbul Başakşehir, Kayserispor, Olimpia, Sémassi.",
+  "answers": [
+    ["club:fc-metz", 0.79],
+    ["club:monaco", 1.65],
+    ["club:arsenal", 0.65],
+    ["club:manchester-city", 0.53],
+    ["club:real-madrid", 0.42],
+    ["club:tottenham-hotspur", 0.64],
+    ["club:crystal-palace", 1.07],
+    ["club:istanbul-basaksehir-fk", 0.74],
+    ["club:kayserispor", 0.75],
+    ["club:olimpia", 3.0],
+    ["club:ac-semassi", 2.12]
+  ]
+}

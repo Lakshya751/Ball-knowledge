@@ -1,0 +1,30 @@
+{
+  "id": "puskas-award",
+  "text": "Name a winner of the FIFA Puskás Award (goal of the year)",
+  "category": "awards",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_Pusk%C3%A1s_Award"],
+  "notes": "All 17 winners 2009–2025 (2025: Santiago Montiel). The 2026 award had not been presented when checked. Only the winner of each year counts, not the nominees.",
+  "answers": [
+    ["player:cristiano-ronaldo", 0.6],
+    ["player:hamit-altintop", 0.74],
+    ["player:neymar", 0.81],
+    ["player:miroslav-stoch", 0.85],
+    ["player:zlatan-ibrahimovic", 1.01],
+    ["player:james-rodriguez", 1.8],
+    ["player:wendell-silva-lira", 1],
+    ["player:olivier-giroud", 1.17],
+    ["player:mohamed-salah", 0.83],
+    ["player:daniel-zsori", 4.5],
+    ["player:son-heung-min", 1.29],
+    ["player:erik-lamela", 1.26],
+    ["player:alejandro-garnacho", 1.85],
+    ["player:mohd-faiz-subri", 1.96],
+    ["player:marcin-oleksy", 3.64],
+    ["player:guilherme-madruga", 15.56],
+    ["player:santiago-montiel", 7.89]
+  ]
+}

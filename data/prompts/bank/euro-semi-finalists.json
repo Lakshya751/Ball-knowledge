@@ -1,0 +1,32 @@
+{
+  "id": "euro-semi-finalists",
+  "text": "Name a country that has reached the semi-finals of the men's Euros (up to 2024)",
+  "category": "euros",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_European_Championship", "https://en.wikipedia.org/wiki/UEFA_Euro_1980"],
+  "notes": "Semi-finalists 1960–2024. Euro 1980 had no semi-finals; its top four (West Germany, Belgium, Czechoslovakia, Italy) are counted. Czechoslovakia/Czech Republic, Soviet Union/Russia are separate answers; West Germany -> Germany. Next edition 2028.",
+  "answers": [
+    ["country:germany", 0.92],
+    ["country:spain", 1.33],
+    ["country:italy", 1.15],
+    ["country:france", 0.92],
+    ["country:england", 1.38],
+    ["country:netherlands", 0.83],
+    ["country:portugal", 0.77],
+    ["country:denmark", 0.86],
+    ["country:soviet-union", 1],
+    ["country:yugoslavia", 1],
+    ["country:czechoslovakia", 1],
+    ["country:czech-republic", 1],
+    ["country:hungary", 1],
+    ["country:belgium", 1],
+    ["country:sweden", 1],
+    ["country:greece", 1.2],
+    ["country:russia", 1],
+    ["country:turkey", 1],
+    ["country:wales", 0.88]
+  ]
+}

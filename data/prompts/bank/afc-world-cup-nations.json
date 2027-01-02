@@ -1,0 +1,27 @@
+{
+  "id": "afc-world-cup-nations",
+  "text": "Name an Asian Football Confederation (AFC) member that has played at a men's World Cup",
+  "category": "world-cup",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/National_team_appearances_in_the_FIFA_World_Cup", "https://en.wikipedia.org/wiki/Asian_Football_Confederation"],
+  "notes": "Current AFC members with a World Cup appearance, through 2026. Australia (AFC since 2006) included; Indonesia played in 1938 as the Dutch East Indies (alias). Israel (1970, then in the AFC) is a UEFA member today and is not included.",
+  "answers": [
+    ["country:south-korea", 1.11],
+    ["country:japan", 1.11],
+    ["country:iran", 1.4],
+    ["country:saudi-arabia", 1.33],
+    ["country:australia", 1.14],
+    ["country:qatar", 1.2],
+    ["country:iraq", 2.0],
+    ["country:north-korea", 2.0],
+    ["country:kuwait", 2.4],
+    ["country:united-arab-emirates", 1.75],
+    ["country:china", 1.33],
+    ["country:indonesia", 1.0],
+    ["country:jordan", 2.12],
+    ["country:uzbekistan", 2.12]
+  ]
+}

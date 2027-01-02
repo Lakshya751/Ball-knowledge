@@ -1,0 +1,33 @@
+{
+  "id": "netherlands-euro-1988-squad",
+  "text": "Name a player in the Netherlands' Euro 1988-winning squad",
+  "category": "euros-squad",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Euro_1988_squads#Netherlands"],
+  "notes": "Official 20-player tournament squad from the Wikipedia squads page (cross-checked against the team's '<tournament> squad' listing). Head coach not included.",
+  "answers": [
+    ["player:hans-van-breukelen", 1.73],
+    ["player:adri-van-tiggelen", 1],
+    ["player:sjaak-troost", 1],
+    ["manager:ronald-koeman", 1.36],
+    ["player:aron-winter", 1],
+    ["player:berry-van-aerle", 1],
+    ["player:gerald-vanenburg", 0.74],
+    ["player:arnold-muhren", 2.36],
+    ["player:john-bosman", 1],
+    ["player:ruud-gullit", 2.75],
+    ["player:john-van-t-schip", 1],
+    ["player:marco-van-basten", 2.2],
+    ["player:erwin-koeman", 1.24],
+    ["player:wim-kieft", 1.19],
+    ["player:wim-koevermans", 1.25],
+    ["player:joop-hiele", 1.14],
+    ["player:frank-rijkaard", 4.5],
+    ["player:wilbert-suvrijn", 1.25],
+    ["player:hendrie-kruzen", 1.14],
+    ["player:jan-wouters", 1.36]
+  ]
+}

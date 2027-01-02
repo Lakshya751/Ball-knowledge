@@ -1,0 +1,27 @@
+{
+  "id": "womens-champions-league-finalists",
+  "text": "Name a club that has played in a Women's Champions League (or UEFA Women's Cup) final",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/UEFA_Women%27s_Champions_League#Performances_by_club"],
+  "notes": "The 14 clubs with a final appearance 2002–2026 (2026: Barcelona beat OL Lyonnes). The women's sides of the named clubs; Frankfurt won as 1. FFC Frankfurt, Lyon as Olympique Lyonnais Féminin.",
+  "answers": [
+    ["club:arsenal-w-f-c", 1.61],
+    ["club:chelsea-f-c-women", 1.74],
+    ["club:ol-lyonnes", 2.52],
+    ["club:fc-barcelona-femeni", 1.87],
+    ["club:eintracht-frankfurt-q1309485", 2.05],
+    ["club:vfl-wolfsburg-q285131", 1.91],
+    ["club:umea-ik", 1.2],
+    ["club:1-ffc-turbine-potsdam", 1.39],
+    ["club:fcr-2001-duisburg", 1.2],
+    ["club:paris-saint-germain-q3365295", 1.79],
+    ["club:fortuna-hjorring", 1.04],
+    ["club:djurgardens-if-fotboll-q511765", 0.79],
+    ["club:zvezda-2005-perm", 0.79],
+    ["club:tyreso-ff", 0.91]
+  ]
+}

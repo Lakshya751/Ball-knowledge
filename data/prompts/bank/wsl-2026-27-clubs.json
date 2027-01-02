@@ -1,0 +1,27 @@
+{
+  "id": "wsl-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Women's Super League",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_Women%27s_Super_League#Teams"],
+  "notes": "The 14 clubs of the 2026/27 WSL (the women's sides of the clubs named). Leicester City are not in it this season.",
+  "answers": [
+    ["club:arsenal-w-f-c", 1.91],
+    ["club:aston-villa-w-f-c", 2.55],
+    ["club:birmingham-city-w-f-c", 1.57],
+    ["club:brighton-hove-albion-w-f-c", 2.35],
+    ["club:charlton-athletic-w-f-c", 3.98],
+    ["club:chelsea-f-c-women", 2.38],
+    ["club:crystal-palace-f-c-women", 3.5],
+    ["club:everton-f-c-women", 2.16],
+    ["club:liverpool-f-c-women", 2.12],
+    ["club:london-city-lionesses", 2.01],
+    ["club:manchester-city-w-f-c", 2.48],
+    ["club:manchester-united-w-f-c", 2.56],
+    ["club:tottenham-hotspur-f-c-women", 2.62],
+    ["club:west-ham-united-f-c-women", 2.55]
+  ]
+}

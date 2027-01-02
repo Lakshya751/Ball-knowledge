@@ -60,6 +60,11 @@ def dump_lines(rows) -> str:
     return "[\n" + ",\n".join("  " + line(r) for r in rows) + "\n]\n"
 
 
+def dump_compact(rows) -> str:
+    """Compact one-object-per-line style used by the ETL for entities.json / aliases.json."""
+    return "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n"
+
+
 def dump_pretty(rows) -> str:
     return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
@@ -243,9 +248,9 @@ def main() -> int:
         "schedule.json": dump_lines(schedule),
     }
     if new_entities:
-        outputs["entities.json"] = dump_lines(seed_entities + new_entities)
+        outputs["entities.json"] = dump_compact(seed_entities + new_entities)
     if new_aliases:
-        outputs["aliases.json"] = dump_lines(seed_aliases + new_aliases)
+        outputs["aliases.json"] = dump_compact(seed_aliases + new_aliases)
 
     for w in warnings:
         print("warning:", w, file=sys.stderr)

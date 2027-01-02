@@ -1,0 +1,32 @@
+{
+  "id": "ranieri-teams",
+  "text": "Name a club or national team Claudio Ranieri has managed",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Claudio_Ranieri"],
+  "notes": "Every club and national team Claudio Ranieri has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. 19 teams from Vigor Lamezia and Puteolana (1986–88) to Cagliari (twice) and Roma (three spells), incl. Greece.",
+  "answers": [
+    ["club:cagliari", 3.0],
+    ["club:napoli", 0.73],
+    ["club:fiorentina", 1.4],
+    ["club:valencia", 1.52],
+    ["club:atletico-madrid", 0.6],
+    ["club:chelsea", 0.62],
+    ["club:parma", 1.6],
+    ["club:juventus", 0.62],
+    ["club:roma", 1.12],
+    ["club:inter-milan", 0.57],
+    ["club:monaco", 1.5],
+    ["club:leicester-city", 1.67],
+    ["club:nantes", 2.2],
+    ["club:fulham", 1.32],
+    ["club:sampdoria", 2.0],
+    ["club:watford", 2.17],
+    ["club:vigor-lamezia", 1.58],
+    ["club:asd-puteolana-1902", 2.39],
+    ["country:greece", 0.88]
+  ]
+}

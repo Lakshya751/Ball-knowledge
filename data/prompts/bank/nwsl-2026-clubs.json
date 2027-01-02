@@ -1,0 +1,29 @@
+{
+  "id": "nwsl-2026-clubs",
+  "text": "Name a club that played in the 2026 NWSL (US women's league)",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026_National_Women%27s_Soccer_League_season"],
+  "notes": "The 16 teams of the completed 2026 season, incl. expansion sides Boston Legacy and Denver Summit.",
+  "answers": [
+    ["club:chicago-stars-fc", 2.03],
+    ["club:angel-city", 3.91],
+    ["club:bay", 4.07],
+    ["club:boston-legacy", 5.98],
+    ["club:denver-summit", 15.48],
+    ["club:gotham", 2.37],
+    ["club:houston-dash", 2.61],
+    ["club:kansas-city-current", 3.61],
+    ["club:north-carolina-courage", 3.12],
+    ["club:orlando-pride-sc", 2.37],
+    ["club:portland-thorns", 2.74],
+    ["club:racing-louisville", 4.07],
+    ["club:san-diego-wave", 2.91],
+    ["club:seattle-reign", 2.4],
+    ["club:utah-royals", 3.35],
+    ["club:washington-spirit", 3.13]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "gold-cup-2025-nations",
+  "text": "Name a team that played at the 2025 CONCACAF Gold Cup",
+  "category": "concacaf",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/2025_CONCACAF_Gold_Cup#Qualified_teams"],
+  "notes": "The 16 teams, incl. invited guests Saudi Arabia and the non-FIFA member Guadeloupe. Mexico won.",
+  "answers": [
+    ["country:mexico", 0.82],
+    ["country:united-states", 0.75],
+    ["country:canada", 0.94],
+    ["country:panama", 2.2],
+    ["country:costa-rica", 1.1],
+    ["country:jamaica", 2.0],
+    ["country:honduras", 1.8],
+    ["country:guatemala", 0.66],
+    ["country:el-salvador", 2.8],
+    ["country:haiti", 2.0],
+    ["country:curacao", 3.0],
+    ["country:trinidad-and-tobago", 2.6],
+    ["country:suriname", 0.54],
+    ["country:dominican-republic", 0.59],
+    ["country:guadeloupe", 0.61],
+    ["country:saudi-arabia", 0.73]
+  ]
+}

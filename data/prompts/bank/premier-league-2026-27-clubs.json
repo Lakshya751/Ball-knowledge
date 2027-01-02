@@ -1,0 +1,33 @@
+{
+  "id": "premier-league-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Premier League",
+  "category": "current-league",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League#Teams"],
+  "notes": "The 20 clubs of 2026/27 (promoted: Coventry City, Ipswich Town, Hull City; relegated 2025/26: Wolves, Burnley, West Ham). Membership is fixed for the season.",
+  "answers": [
+    ["club:coventry-city", 1.5],
+    ["club:ipswich-town", 1.2],
+    ["club:hull-city", 1.6],
+    ["club:aston-villa", 0.8],
+    ["club:afc-bournemouth", 0.96],
+    ["club:brighton-and-hove-albion", 0.93],
+    ["club:everton", 0.82],
+    ["club:leeds-united", 1.0],
+    ["club:liverpool", 0.71],
+    ["club:manchester-city", 0.71],
+    ["club:manchester-united", 0.67],
+    ["club:newcastle-united", 0.84],
+    ["club:nottingham-forest", 0.7],
+    ["club:sunderland", 1.33],
+    ["club:arsenal", 0.65],
+    ["club:brentford", 0.96],
+    ["club:chelsea", 0.69],
+    ["club:crystal-palace", 0.93],
+    ["club:fulham", 0.96],
+    ["club:tottenham-hotspur", 0.64]
+  ]
+}

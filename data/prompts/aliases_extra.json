@@ -6070,5 +6070,1105 @@
  {
   "entityId": "player:john-cunningham",
   "alias": "Cunningham"
+ },
+ {
+  "entityId": "player:aggelos-charisteas",
+  "alias": "Angelos Charisteas"
+ },
+ {
+  "entityId": "player:giourkas-seitaridis",
+  "alias": "Giourkas Seitaridis"
+ },
+ {
+  "entityId": "player:yassine-bounou",
+  "alias": "Bono"
+ },
+ {
+  "entityId": "player:lindsey-heaps",
+  "alias": "Lindsey Horan"
+ },
+ {
+  "entityId": "player:mallory-swanson",
+  "alias": "Mallory Pugh"
+ },
+ {
+  "entityId": "player:julie-ertz",
+  "alias": "Julie Johnston"
+ },
+ {
+  "entityId": "player:morgan-gautrat",
+  "alias": "Morgan Brian"
+ },
+ {
+  "entityId": "player:mikel-john-obi",
+  "alias": "John Obi Mikel"
+ },
+ {
+  "entityId": "player:mikel-john-obi",
+  "alias": "Obi Mikel"
+ },
+ {
+  "entityId": "player:mikel-john-obi",
+  "alias": "Mikel"
+ },
+ {
+  "entityId": "player:khadija-shaw",
+  "alias": "Bunny Shaw"
+ },
+ {
+  "entityId": "club:fc-vado",
+  "alias": "Vado"
+ },
+ {
+  "entityId": "club:lr-vicenza",
+  "alias": "Vicenza"
+ },
+ {
+  "entityId": "club:airdrieonians-f-c",
+  "alias": "Airdrie"
+ },
+ {
+  "entityId": "club:greenock-morton-f-c",
+  "alias": "Morton"
+ },
+ {
+  "entityId": "club:inverness-caledonian-thistle-fc",
+  "alias": "Inverness"
+ },
+ {
+  "entityId": "club:inverness-caledonian-thistle-fc",
+  "alias": "Caley Thistle"
+ },
+ {
+  "entityId": "club:inverness-caledonian-thistle-fc",
+  "alias": "Inverness CT"
+ },
+ {
+  "entityId": "club:queen-s-park-f-c",
+  "alias": "Queens Park"
+ },
+ {
+  "entityId": "club:dunfermline-athletic-fc",
+  "alias": "Dunfermline"
+ },
+ {
+  "entityId": "club:partick-thistle-fc",
+  "alias": "Partick"
+ },
+ {
+  "entityId": "club:st-mirren-fc",
+  "alias": "St Mirren"
+ },
+ {
+  "entityId": "club:st-johnstone-fc",
+  "alias": "St Johnstone"
+ },
+ {
+  "entityId": "club:falkirk-fc",
+  "alias": "Falkirk"
+ },
+ {
+  "entityId": "club:queen-s-park-f-c",
+  "alias": "Queen's Park F.C."
+ },
+ {
+  "entityId": "club:vale-of-leven-f-c",
+  "alias": "Vale of Leven F.C."
+ },
+ {
+  "entityId": "club:clyde-f-c",
+  "alias": "Clyde F.C."
+ },
+ {
+  "entityId": "club:renton-f-c",
+  "alias": "Renton F.C."
+ },
+ {
+  "entityId": "club:airdrieonians-f-c",
+  "alias": "Airdrieonians F.C."
+ },
+ {
+  "entityId": "club:east-fife-f-c",
+  "alias": "East Fife F.C."
+ },
+ {
+  "entityId": "club:greenock-morton-f-c",
+  "alias": "Greenock Morton F.C."
+ },
+ {
+  "entityId": "club:st-bernard-s-f-c",
+  "alias": "St Bernard's F.C."
+ },
+ {
+  "entityId": "club:hafia-fc",
+  "alias": "Hafia FC"
+ },
+ {
+  "entityId": "club:enyimba-f-c",
+  "alias": "Enyimba F.C."
+ },
+ {
+  "entityId": "club:pyramids-fc",
+  "alias": "Pyramids FC"
+ },
+ {
+  "entityId": "club:al-ahly-sc",
+  "alias": "Al Ahly"
+ },
+ {
+  "entityId": "club:al-ahly-sc",
+  "alias": "Ahly"
+ },
+ {
+  "entityId": "club:zamalek-sc",
+  "alias": "Zamalek"
+ },
+ {
+  "entityId": "club:tp-mazembe",
+  "alias": "Mazembe"
+ },
+ {
+  "entityId": "club:tp-mazembe",
+  "alias": "Englebert"
+ },
+ {
+  "entityId": "club:esperance-sportive-de-tunis",
+  "alias": "Esperance"
+ },
+ {
+  "entityId": "club:esperance-sportive-de-tunis",
+  "alias": "ES Tunis"
+ },
+ {
+  "entityId": "club:wydad-athletic-club",
+  "alias": "Wydad"
+ },
+ {
+  "entityId": "club:wydad-athletic-club",
+  "alias": "Wydad Casablanca"
+ },
+ {
+  "entityId": "club:raja-club-athletic",
+  "alias": "Raja Casablanca"
+ },
+ {
+  "entityId": "club:raja-club-athletic",
+  "alias": "Raja"
+ },
+ {
+  "entityId": "club:asante-kotoko-s-c",
+  "alias": "Asante Kotoko"
+ },
+ {
+  "entityId": "club:asante-kotoko-s-c",
+  "alias": "Kotoko"
+ },
+ {
+  "entityId": "club:mamelodi-sundowns-fc",
+  "alias": "Mamelodi Sundowns"
+ },
+ {
+  "entityId": "club:mamelodi-sundowns-fc",
+  "alias": "Sundowns"
+ },
+ {
+  "entityId": "club:enyimba-f-c",
+  "alias": "Enyimba"
+ },
+ {
+  "entityId": "club:as-vita-club",
+  "alias": "Vita Club"
+ },
+ {
+  "entityId": "club:accra-hearts-of-oak-s-c",
+  "alias": "Hearts of Oak"
+ },
+ {
+  "entityId": "club:etoile-sportive-du-sahel",
+  "alias": "Etoile du Sahel"
+ },
+ {
+  "entityId": "club:etoile-sportive-du-sahel",
+  "alias": "ES Sahel"
+ },
+ {
+  "entityId": "club:ismaily-sc",
+  "alias": "Ismaily"
+ },
+ {
+  "entityId": "club:far-rabat",
+  "alias": "AS FAR"
+ },
+ {
+  "entityId": "club:orlando-pirates-fc",
+  "alias": "Orlando Pirates"
+ },
+ {
+  "entityId": "club:asec-mimosas",
+  "alias": "ASEC"
+ },
+ {
+  "entityId": "club:cara-brazzaville",
+  "alias": "CARA"
+ },
+ {
+  "entityId": "club:pyramids-fc",
+  "alias": "Pyramids"
+ },
+ {
+  "entityId": "club:mc-alger",
+  "alias": "Mouloudia Alger"
+ },
+ {
+  "entityId": "club:canon-yaounde",
+  "alias": "Canon"
+ },
+ {
+  "entityId": "club:hafia-fc",
+  "alias": "Hafia Conakry"
+ },
+ {
+  "entityId": "club:sporting-kansas-city",
+  "alias": "Kansas City Wizards"
+ },
+ {
+  "entityId": "club:san-jose-earthquakes",
+  "alias": "San Jose Clash"
+ },
+ {
+  "entityId": "club:arsenal-w-f-c",
+  "alias": "Arsenal"
+ },
+ {
+  "entityId": "club:aston-villa-w-f-c",
+  "alias": "Aston Villa"
+ },
+ {
+  "entityId": "club:aston-villa-w-f-c",
+  "alias": "Villa"
+ },
+ {
+  "entityId": "club:birmingham-city-w-f-c",
+  "alias": "Birmingham"
+ },
+ {
+  "entityId": "club:birmingham-city-w-f-c",
+  "alias": "Birmingham City"
+ },
+ {
+  "entityId": "club:brighton-hove-albion-w-f-c",
+  "alias": "Brighton"
+ },
+ {
+  "entityId": "club:charlton-athletic-w-f-c",
+  "alias": "Charlton"
+ },
+ {
+  "entityId": "club:chelsea-f-c-women",
+  "alias": "Chelsea"
+ },
+ {
+  "entityId": "club:crystal-palace-f-c-women",
+  "alias": "Crystal Palace"
+ },
+ {
+  "entityId": "club:crystal-palace-f-c-women",
+  "alias": "Palace"
+ },
+ {
+  "entityId": "club:everton-f-c-women",
+  "alias": "Everton"
+ },
+ {
+  "entityId": "club:liverpool-f-c-women",
+  "alias": "Liverpool"
+ },
+ {
+  "entityId": "club:london-city-lionesses",
+  "alias": "London City"
+ },
+ {
+  "entityId": "club:manchester-city-w-f-c",
+  "alias": "Manchester City"
+ },
+ {
+  "entityId": "club:manchester-city-w-f-c",
+  "alias": "Man City"
+ },
+ {
+  "entityId": "club:manchester-united-w-f-c",
+  "alias": "Manchester United"
+ },
+ {
+  "entityId": "club:manchester-united-w-f-c",
+  "alias": "Man Utd"
+ },
+ {
+  "entityId": "club:manchester-united-w-f-c",
+  "alias": "Man United"
+ },
+ {
+  "entityId": "club:tottenham-hotspur-f-c-women",
+  "alias": "Tottenham"
+ },
+ {
+  "entityId": "club:tottenham-hotspur-f-c-women",
+  "alias": "Spurs"
+ },
+ {
+  "entityId": "club:west-ham-united-f-c-women",
+  "alias": "West Ham"
+ },
+ {
+  "entityId": "club:red-star-fc",
+  "alias": "Red Star"
+ },
+ {
+  "entityId": "club:cs-sedan-ardennes",
+  "alias": "Sedan"
+ },
+ {
+  "entityId": "club:en-avant-de-guingamp",
+  "alias": "Guingamp"
+ },
+ {
+  "entityId": "club:sc-bastia",
+  "alias": "Bastia"
+ },
+ {
+  "entityId": "club:as-cannes",
+  "alias": "Cannes"
+ },
+ {
+  "entityId": "club:excelsior-ac-roubaix",
+  "alias": "Roubaix"
+ },
+ {
+  "entityId": "club:as-nancy-lorraine",
+  "alias": "Nancy"
+ },
+ {
+  "entityId": "club:ca-paris-charenton",
+  "alias": "CA Paris"
+ },
+ {
+  "entityId": "club:fc-metz",
+  "alias": "Metz"
+ },
+ {
+  "entityId": "club:stade-rennais-fc",
+  "alias": "Rennes"
+ },
+ {
+  "entityId": "club:esporte-clube-bahia",
+  "alias": "Bahia"
+ },
+ {
+  "entityId": "club:sport-club-do-recife",
+  "alias": "Sport Recife"
+ },
+ {
+  "entityId": "club:sport-club-do-recife",
+  "alias": "Sport"
+ },
+ {
+  "entityId": "club:guarani-futebol-clube",
+  "alias": "Guarani"
+ },
+ {
+  "entityId": "club:club-athletico-paranaense",
+  "alias": "Athletico Paranaense"
+ },
+ {
+  "entityId": "club:club-athletico-paranaense",
+  "alias": "Atlético Paranaense"
+ },
+ {
+  "entityId": "club:club-athletico-paranaense",
+  "alias": "Athletico-PR"
+ },
+ {
+  "entityId": "club:coritiba-fc",
+  "alias": "Coritiba"
+ },
+ {
+  "entityId": "club:tokyo-verdy",
+  "alias": "Verdy Kawasaki"
+ },
+ {
+  "entityId": "club:tokyo-verdy",
+  "alias": "Verdy"
+ },
+ {
+  "entityId": "club:yokohama-f-marinos",
+  "alias": "Yokohama Marinos"
+ },
+ {
+  "entityId": "club:urawa-red-diamonds",
+  "alias": "Urawa Reds"
+ },
+ {
+  "entityId": "club:nagoya-grampus",
+  "alias": "Nagoya Grampus Eight"
+ },
+ {
+  "entityId": "club:jubilo-iwata",
+  "alias": "Jubilo"
+ },
+ {
+  "entityId": "club:club-atletico-lanus",
+  "alias": "Lanús"
+ },
+ {
+  "entityId": "club:arsenal-futbol-club",
+  "alias": "Arsenal de Sarandí"
+ },
+ {
+  "entityId": "club:arsenal-futbol-club",
+  "alias": "Arsenal Sarandi"
+ },
+ {
+  "entityId": "club:club-universidad-de-chile",
+  "alias": "Universidad de Chile"
+ },
+ {
+  "entityId": "club:club-universidad-de-chile",
+  "alias": "La U"
+ },
+ {
+  "entityId": "club:club-independiente-santa-fe",
+  "alias": "Santa Fe"
+ },
+ {
+  "entityId": "club:club-independiente-santa-fe",
+  "alias": "Independiente Santa Fe"
+ },
+ {
+  "entityId": "club:associacao-chapecoense-de-futebol",
+  "alias": "Chapecoense"
+ },
+ {
+  "entityId": "club:cf-pachuca",
+  "alias": "Pachuca"
+ },
+ {
+  "entityId": "club:independiente-del-valle",
+  "alias": "IDV"
+ },
+ {
+  "entityId": "club:al-hilal-sfc",
+  "alias": "Al Hilal"
+ },
+ {
+  "entityId": "club:al-nassr",
+  "alias": "Al Nassr"
+ },
+ {
+  "entityId": "club:al-ittihad-fc",
+  "alias": "Al-Ittihad"
+ },
+ {
+  "entityId": "club:al-ahli-fc",
+  "alias": "Al-Ahli"
+ },
+ {
+  "entityId": "club:al-shabab-football-club",
+  "alias": "Al Shabab"
+ },
+ {
+  "entityId": "club:al-ettifaq-fc",
+  "alias": "Al Ettifaq"
+ },
+ {
+  "entityId": "club:al-qadsiah-fc",
+  "alias": "Al-Qadsiah"
+ },
+ {
+  "entityId": "club:al-fateh-sc",
+  "alias": "Al-Fateh"
+ },
+ {
+  "entityId": "club:al-taawoun",
+  "alias": "Al-Taawoun"
+ },
+ {
+  "entityId": "club:al-fayha-club",
+  "alias": "Al Fayha"
+ },
+ {
+  "entityId": "club:al-hazem",
+  "alias": "Al Hazem"
+ },
+ {
+  "entityId": "club:al-khaleej",
+  "alias": "Al Khaleej"
+ },
+ {
+  "entityId": "club:al-kholood-club",
+  "alias": "Al Kholood"
+ },
+ {
+  "entityId": "club:al-riyadh-sc",
+  "alias": "Al Riyadh"
+ },
+ {
+  "entityId": "club:neom-sc",
+  "alias": "Neom"
+ },
+ {
+  "entityId": "club:abha-club",
+  "alias": "Abha"
+ },
+ {
+  "entityId": "club:diriyah-club",
+  "alias": "Diriyah"
+ },
+ {
+  "entityId": "club:al-faisaly",
+  "alias": "Al-Faisaly"
+ },
+ {
+  "entityId": "club:mirassol-futebol-clube",
+  "alias": "Mirassol"
+ },
+ {
+  "entityId": "club:clube-do-remo",
+  "alias": "Remo"
+ },
+ {
+  "entityId": "club:ec-vitoria",
+  "alias": "Vitória"
+ },
+ {
+  "entityId": "club:red-bull-bragantino",
+  "alias": "Bragantino"
+ },
+ {
+  "entityId": "player:mohd-faiz-subri",
+  "alias": "Faiz Subri"
+ },
+ {
+  "entityId": "club:guangzhou-fc",
+  "alias": "Guangzhou Evergrande"
+ },
+ {
+  "entityId": "club:ulsan-hd-fc",
+  "alias": "Ulsan Hyundai"
+ },
+ {
+  "entityId": "club:busan-ipark-fc",
+  "alias": "Daewoo Royals"
+ },
+ {
+  "entityId": "club:tokyo-verdy",
+  "alias": "Yomiuri"
+ },
+ {
+  "entityId": "club:thai-farmers-bank",
+  "alias": "Thai Farmers Bank"
+ },
+ {
+  "entityId": "club:western-sydney-wanderers-fc",
+  "alias": "Western Sydney Wanderers"
+ },
+ {
+  "entityId": "club:western-sydney-wanderers-fc",
+  "alias": "Western Sydney"
+ },
+ {
+  "entityId": "club:seongnam-fc",
+  "alias": "Seongnam Ilhwa"
+ },
+ {
+  "entityId": "club:jeonbuk-hyundai-motors-fc",
+  "alias": "Jeonbuk"
+ },
+ {
+  "entityId": "club:al-sadd-sports-club",
+  "alias": "Al Sadd"
+ },
+ {
+  "entityId": "club:al-ain-fc",
+  "alias": "Al Ain"
+ },
+ {
+  "entityId": "club:ol-lyonnes",
+  "alias": "Lyon"
+ },
+ {
+  "entityId": "club:ol-lyonnes",
+  "alias": "Olympique Lyonnais"
+ },
+ {
+  "entityId": "club:fc-barcelona-femeni",
+  "alias": "Barcelona"
+ },
+ {
+  "entityId": "club:fc-barcelona-femeni",
+  "alias": "Barça"
+ },
+ {
+  "entityId": "club:eintracht-frankfurt-q1309485",
+  "alias": "Frankfurt"
+ },
+ {
+  "entityId": "club:eintracht-frankfurt-q1309485",
+  "alias": "1. FFC Frankfurt"
+ },
+ {
+  "entityId": "club:vfl-wolfsburg-q285131",
+  "alias": "Wolfsburg"
+ },
+ {
+  "entityId": "club:umea-ik",
+  "alias": "Umeå"
+ },
+ {
+  "entityId": "club:1-ffc-turbine-potsdam",
+  "alias": "Turbine Potsdam"
+ },
+ {
+  "entityId": "club:1-ffc-turbine-potsdam",
+  "alias": "Potsdam"
+ },
+ {
+  "entityId": "club:fcr-2001-duisburg",
+  "alias": "Duisburg"
+ },
+ {
+  "entityId": "club:paris-saint-germain-q3365295",
+  "alias": "PSG"
+ },
+ {
+  "entityId": "club:paris-saint-germain-q3365295",
+  "alias": "Paris Saint-Germain"
+ },
+ {
+  "entityId": "club:djurgardens-if-fotboll-q511765",
+  "alias": "Djurgården"
+ },
+ {
+  "entityId": "club:zvezda-2005-perm",
+  "alias": "Zvezda Perm"
+ },
+ {
+  "entityId": "club:tyreso-ff",
+  "alias": "Tyresö"
+ },
+ {
+  "entityId": "player:neymar-mbappe",
+  "alias": "Djalma Santos"
+ },
+ {
+  "entityId": "club:club-de-futbol-monterrey",
+  "alias": "Monterrey"
+ },
+ {
+  "entityId": "club:fc-red-bull-salzburg",
+  "alias": "Salzburg"
+ },
+ {
+  "entityId": "club:fc-red-bull-salzburg",
+  "alias": "Red Bull Salzburg"
+ },
+ {
+  "entityId": "club:auckland-city-fc",
+  "alias": "Auckland City"
+ },
+ {
+  "entityId": "player:yuki-nagasato",
+  "alias": "Yuki Ogimi"
+ },
+ {
+  "entityId": "player:lauren-holiday",
+  "alias": "Lauren Cheney"
+ },
+ {
+  "entityId": "club:cd-guadalajara",
+  "alias": "Chivas"
+ },
+ {
+  "entityId": "club:cd-guadalajara",
+  "alias": "Guadalajara"
+ },
+ {
+  "entityId": "club:club-de-futbol-monterrey",
+  "alias": "Rayados"
+ },
+ {
+  "entityId": "club:tigres-uanl",
+  "alias": "Tigres"
+ },
+ {
+  "entityId": "club:pumas-unam",
+  "alias": "Pumas"
+ },
+ {
+  "entityId": "club:club-america",
+  "alias": "América"
+ },
+ {
+  "entityId": "club:club-leon",
+  "alias": "León"
+ },
+ {
+  "entityId": "club:club-necaxa",
+  "alias": "Necaxa"
+ },
+ {
+  "entityId": "club:club-tijuana",
+  "alias": "Xolos"
+ },
+ {
+  "entityId": "club:club-tijuana",
+  "alias": "Tijuana"
+ },
+ {
+  "entityId": "club:puebla-fc",
+  "alias": "Puebla"
+ },
+ {
+  "entityId": "club:atletico-san-luis",
+  "alias": "San Luis"
+ },
+ {
+  "entityId": "club:fc-juarez",
+  "alias": "Juárez"
+ },
+ {
+  "entityId": "club:toluca-fc",
+  "alias": "Toluca"
+ },
+ {
+  "entityId": "club:atlas-fc",
+  "alias": "Atlas"
+ },
+ {
+  "entityId": "club:istanbul-basaksehir-fk",
+  "alias": "Başakşehir"
+ },
+ {
+  "entityId": "club:besiktas-jk",
+  "alias": "Beşiktaş"
+ },
+ {
+  "entityId": "club:caykur-rizespor",
+  "alias": "Rizespor"
+ },
+ {
+  "entityId": "club:corum-f-k",
+  "alias": "Çorum"
+ },
+ {
+  "entityId": "club:amed-sfk",
+  "alias": "Amed"
+ },
+ {
+  "entityId": "club:erzurumspor-fk",
+  "alias": "Erzurumspor"
+ },
+ {
+  "entityId": "club:gaziantep-fk",
+  "alias": "Gaziantep"
+ },
+ {
+  "entityId": "club:genclerbirligi-sk",
+  "alias": "Gençlerbirliği"
+ },
+ {
+  "entityId": "club:goztepe-sk",
+  "alias": "Göztepe"
+ },
+ {
+  "entityId": "club:kasimpasa-sk",
+  "alias": "Kasımpaşa"
+ },
+ {
+  "entityId": "club:samsunspor-fc",
+  "alias": "Samsunspor"
+ },
+ {
+  "entityId": "club:central-cordoba-de-santiago-del-estero",
+  "alias": "Central Córdoba"
+ },
+ {
+  "entityId": "club:instituto-atletico-central-cordoba",
+  "alias": "Instituto"
+ },
+ {
+  "entityId": "club:club-de-gimnasia-y-esgrima-la-plata",
+  "alias": "Gimnasia La Plata"
+ },
+ {
+  "entityId": "club:gimnasia-y-esgrima-de-mendoza",
+  "alias": "Gimnasia Mendoza"
+ },
+ {
+  "entityId": "club:newells-old-boys",
+  "alias": "Newell's"
+ },
+ {
+  "entityId": "club:club-atletico-rosario-central",
+  "alias": "Rosario Central"
+ },
+ {
+  "entityId": "club:talleres-de-cordoba",
+  "alias": "Talleres"
+ },
+ {
+  "entityId": "club:club-atletico-platense",
+  "alias": "Platense"
+ },
+ {
+  "entityId": "club:deportivo-riestra",
+  "alias": "Riestra"
+ },
+ {
+  "entityId": "club:club-atletico-aldosivi",
+  "alias": "Aldosivi"
+ },
+ {
+  "entityId": "club:club-atletico-banfield",
+  "alias": "Banfield"
+ },
+ {
+  "entityId": "club:club-atletico-belgrano",
+  "alias": "Belgrano"
+ },
+ {
+  "entityId": "club:club-atletico-huracan",
+  "alias": "Huracán"
+ },
+ {
+  "entityId": "club:club-atletico-sarmiento",
+  "alias": "Sarmiento"
+ },
+ {
+  "entityId": "club:club-atletico-tigre",
+  "alias": "Tigre"
+ },
+ {
+  "entityId": "club:union-de-santa-fe",
+  "alias": "Unión"
+ },
+ {
+  "entityId": "club:zhejiang-professional",
+  "alias": "Zhejiang Professional FC"
+ },
+ {
+  "entityId": "club:henan",
+  "alias": "Henan FC"
+ },
+ {
+  "entityId": "club:shanghai-port-fc",
+  "alias": "Shanghai SIPG"
+ },
+ {
+  "entityId": "club:zhejiang-professional",
+  "alias": "Zhejiang"
+ },
+ {
+  "entityId": "club:zhejiang-professional",
+  "alias": "Zhejiang FC"
+ },
+ {
+  "entityId": "club:henan",
+  "alias": "Henan Songshan Longmen"
+ },
+ {
+  "entityId": "club:shandong-taishan-fc",
+  "alias": "Shandong Luneng"
+ },
+ {
+  "entityId": "club:tianjin-jinmen-tiger",
+  "alias": "Tianjin Teda"
+ },
+ {
+  "entityId": "club:wuhan-three-towns",
+  "alias": "Wuhan"
+ },
+ {
+  "entityId": "club:chengdu-rongcheng",
+  "alias": "Chengdu"
+ },
+ {
+  "entityId": "player:santiago-bernabeu-yeste",
+  "alias": "Santiago Bernabéu"
+ },
+ {
+  "entityId": "player:santiago-bernabeu-yeste",
+  "alias": "Bernabéu"
+ },
+ {
+  "entityId": "club:qatar-sc",
+  "alias": "Qatar SC"
+ },
+ {
+  "entityId": "club:lanceros-boyaca",
+  "alias": "Lanceros"
+ },
+ {
+  "entityId": "club:guangzhou-city",
+  "alias": "Guangzhou R&F"
+ },
+ {
+  "entityId": "club:ifk-hassleholm",
+  "alias": "Hässleholm"
+ },
+ {
+  "entityId": "club:us-citta-di-pontedera",
+  "alias": "Pontedera"
+ },
+ {
+  "entityId": "club:qadsia-sc",
+  "alias": "Qadsia"
+ },
+ {
+  "entityId": "club:c-d-veracruz",
+  "alias": "Veracruz"
+ },
+ {
+  "entityId": "player:christie-pearce",
+  "alias": "Christie Rampone"
+ },
+ {
+  "entityId": "player:kate-markgraf",
+  "alias": "Kate Sobrero"
+ },
+ {
+  "entityId": "player:cindy-parlow-cone",
+  "alias": "Cindy Parlow"
+ },
+ {
+  "entityId": "club:kitchee-sc",
+  "alias": "Kitchee"
+ },
+ {
+  "entityId": "club:ac-semassi",
+  "alias": "Sémassi"
+ },
+ {
+  "entityId": "club:s-c-campomaiorense",
+  "alias": "Campomaiorense"
+ },
+ {
+  "entityId": "player:salva-ballesta",
+  "alias": "Salva"
+ },
+ {
+  "entityId": "player:daniel-gonzalez-guiza",
+  "alias": "Güiza"
+ },
+ {
+  "entityId": "player:ailton-goncalves-da-silva",
+  "alias": "Aílton"
+ },
+ {
+  "entityId": "club:angel-city",
+  "alias": "Angel City FC"
+ },
+ {
+  "entityId": "club:bay",
+  "alias": "Bay FC"
+ },
+ {
+  "entityId": "club:boston-legacy",
+  "alias": "Boston Legacy FC"
+ },
+ {
+  "entityId": "club:denver-summit",
+  "alias": "Denver Summit FC"
+ },
+ {
+  "entityId": "club:gotham",
+  "alias": "Gotham FC"
+ },
+ {
+  "entityId": "club:portland-thorns",
+  "alias": "Portland Thorns FC"
+ },
+ {
+  "entityId": "club:racing-louisville",
+  "alias": "Racing Louisville FC"
+ },
+ {
+  "entityId": "club:san-diego-wave",
+  "alias": "San Diego Wave FC"
+ },
+ {
+  "entityId": "club:seattle-reign",
+  "alias": "Seattle Reign FC"
+ },
+ {
+  "entityId": "club:gotham",
+  "alias": "NJ/NY Gotham FC"
+ },
+ {
+  "entityId": "club:gotham",
+  "alias": "Sky Blue"
+ },
+ {
+  "entityId": "club:seattle-reign",
+  "alias": "OL Reign"
+ },
+ {
+  "entityId": "club:seattle-reign",
+  "alias": "Reign"
+ },
+ {
+  "entityId": "club:portland-thorns",
+  "alias": "Thorns"
+ },
+ {
+  "entityId": "club:north-carolina-courage",
+  "alias": "Courage"
+ },
+ {
+  "entityId": "club:washington-spirit",
+  "alias": "Spirit"
+ },
+ {
+  "entityId": "club:san-diego-wave",
+  "alias": "Wave"
+ },
+ {
+  "entityId": "club:orlando-pride-sc",
+  "alias": "Pride"
+ },
+ {
+  "entityId": "club:houston-dash",
+  "alias": "Dash"
+ },
+ {
+  "entityId": "club:kansas-city-current",
+  "alias": "KC Current"
+ },
+ {
+  "entityId": "club:utah-royals",
+  "alias": "Royals"
+ },
+ {
+  "entityId": "club:racing-louisville",
+  "alias": "Racing"
+ },
+ {
+  "entityId": "club:angel-city",
+  "alias": "Angel City"
+ },
+ {
+  "entityId": "club:bay",
+  "alias": "Bay"
+ },
+ {
+  "entityId": "club:boston-legacy",
+  "alias": "Boston"
+ },
+ {
+  "entityId": "club:denver-summit",
+  "alias": "Denver"
+ },
+ {
+  "entityId": "player:carlos-alberto",
+  "alias": "Carlos Alberto Torres"
  }
 ]

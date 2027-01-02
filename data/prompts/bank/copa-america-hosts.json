@@ -1,0 +1,24 @@
+{
+  "id": "copa-america-hosts",
+  "text": "Name a country that has hosted the Copa América",
+  "category": "copa-america",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"],
+  "notes": "Hosts 1916–2024 (1975, 1979 and 1983 had no fixed host). USA hosted 2016 (Centenario) and 2024. Next edition 2028.",
+  "answers": [
+    ["country:argentina", 0.64],
+    ["country:uruguay", 3.33],
+    ["country:brazil", 0.62],
+    ["country:chile", 1.07],
+    ["country:peru", 1.0],
+    ["country:ecuador", 0.9],
+    ["country:bolivia", 1.4],
+    ["country:paraguay", 0.75],
+    ["country:colombia", 0.62],
+    ["country:venezuela", 0.55],
+    ["country:united-states", 0.67]
+  ]
+}

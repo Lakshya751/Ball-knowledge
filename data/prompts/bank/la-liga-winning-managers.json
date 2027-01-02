@@ -1,0 +1,33 @@
+{
+  "id": "la-liga-winning-managers",
+  "text": "Name a manager who won La Liga between 1990/91 and 2025/26",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_Spanish_football_champions", "https://en.wikipedia.org/wiki/2025%E2%80%9326_La_Liga"],
+  "notes": "Head coach in charge when each title was won, 1990/91–2025/26 (2025/26: Barcelona, Hansi Flick). Cruyff 91–94, Valdano 95, Antić 96, Capello 97 & 07, Van Gaal 98–99, Irureta 00, Del Bosque 01 & 03, Benítez 02 & 04, Rijkaard 05–06, Schuster 08, Guardiola 09–11, Mourinho 12, Vilanova 13, Simeone 14 & 21, Luis Enrique 15–16, Zidane 17 & 20, Valverde 18–19, Ancelotti 22 & 24, Xavi 23, Flick 25–26.",
+  "answers": [
+    ["player:johan-cruyff", 0.89],
+    ["player:jorge-valdano", 3.25],
+    ["manager:radomir-antic", 0.63],
+    ["manager:fabio-capello", 2.5],
+    ["manager:louis-van-gaal", 2.0],
+    ["player:javier-irureta", 0.75],
+    ["manager:vicente-del-bosque", 2.8],
+    ["manager:rafael-benitez", 2.0],
+    ["player:frank-rijkaard", 2.8],
+    ["player:bernd-schuster", 2.5],
+    ["manager:pep-guardiola", 1.09],
+    ["manager:jose-mourinho", 1.11],
+    ["player:tito-vilanova", 0.75],
+    ["manager:diego-simeone", 1.38],
+    ["player:luis-enrique", 1.81],
+    ["player:zinedine-zidane", 0.79],
+    ["manager:ernesto-valverde", 1.03],
+    ["manager:carlo-ancelotti", 1.25],
+    ["manager:hansi-flick", 1.9],
+    ["player:xavi", 0.78]
+  ]
+}

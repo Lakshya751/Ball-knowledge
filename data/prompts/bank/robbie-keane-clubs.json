@@ -1,0 +1,24 @@
+{
+  "id": "robbie-keane-clubs",
+  "text": "Name a club that Robbie Keane played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Robbie_Keane"],
+  "notes": "Senior clubs from Robbie Keane's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Wolves, Coventry, Inter, Leeds, Tottenham, Liverpool, Celtic (loan), West Ham (loan), LA Galaxy, Aston Villa (loan), ATK.",
+  "answers": [
+    ["club:wolverhampton-wanderers", 0.93],
+    ["club:coventry-city", 2.17],
+    ["club:inter-milan", 0.47],
+    ["club:leeds-united", 1.17],
+    ["club:tottenham-hotspur", 0.71],
+    ["club:liverpool", 0.47],
+    ["club:celtic", 0.75],
+    ["club:west-ham-united", 0.75],
+    ["club:la-galaxy", 2.53],
+    ["club:aston-villa", 0.58],
+    ["club:atk", 1.08]
+  ]
+}

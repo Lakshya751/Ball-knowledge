@@ -1,0 +1,26 @@
+{
+  "id": "man-city-2023-final",
+  "text": "Name a Manchester City player who played in the 2023 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2023_UEFA_Champions_League_final"],
+  "notes": "The 13 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Foden (for De Bruyne), Walker (for Aké).",
+  "answers": [
+    ["player:ederson", 2.0],
+    ["player:kyle-walker", 1.06],
+    ["player:ruben-dias", 2.75],
+    ["player:nathan-ake", 0.89],
+    ["player:manuel-akanji", 0.84],
+    ["player:rodri", 1.43],
+    ["player:john-stones", 1.17],
+    ["player:bernardo-silva", 0.89],
+    ["player:kevin-de-bruyne", 1.57],
+    ["player:jack-grealish", 1.58],
+    ["player:erling-haaland", 1.0],
+    ["player:phil-foden", 1.52],
+    ["player:ilkay-gundogan", 1.27]
+  ]
+}

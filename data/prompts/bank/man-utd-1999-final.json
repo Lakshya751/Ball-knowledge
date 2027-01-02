@@ -1,0 +1,26 @@
+{
+  "id": "man-utd-1999-final",
+  "text": "Name a Manchester United player who played in the 1999 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/1999_UEFA_Champions_League_final"],
+  "notes": "The 13 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Sheringham, Solskjær. Keane and Scholes were suspended.",
+  "answers": [
+    ["player:peter-schmeichel", 3.5],
+    ["player:gary-neville", 1.2],
+    ["player:ronny-johnsen", 1.02],
+    ["player:jaap-stam", 1.49],
+    ["player:denis-irwin", 1.18],
+    ["player:ryan-giggs", 1.6],
+    ["player:nicky-butt", 1.18],
+    ["player:david-beckham", 0.79],
+    ["player:jesper-blomqvist", 1.19],
+    ["player:andy-cole", 2.0],
+    ["player:dwight-yorke", 3.0],
+    ["player:teddy-sheringham", 3.5],
+    ["player:ole-gunnar-solskjaer", 3.0]
+  ]
+}

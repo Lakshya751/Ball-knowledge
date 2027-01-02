@@ -1,0 +1,29 @@
+{
+  "id": "coppa-italia-winners",
+  "text": "Name a club that has won the Coppa Italia",
+  "category": "cup-winners",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Coppa_Italia#Performance_by_club"],
+  "notes": "All 16 winners 1922–2026 (2026: Inter, 10th title). Vado won the first edition in 1922; Vicenza (as L.R. Vicenza) 1997. Next final May 2027.",
+  "answers": [
+    ["club:juventus", 0.92],
+    ["club:inter-milan", 0.71],
+    ["club:roma", 1.12],
+    ["club:lazio", 1.6],
+    ["club:fiorentina", 1.75],
+    ["club:napoli", 0.89],
+    ["club:torino", 2.17],
+    ["club:ac-milan", 0.64],
+    ["club:sampdoria", 2.17],
+    ["club:bologna", 2.0],
+    ["club:parma", 1.73],
+    ["club:fc-vado", 0.61],
+    ["club:genoa", 1.6],
+    ["club:venezia", 2.17],
+    ["club:atalanta", 1.2],
+    ["club:lr-vicenza", 0.45]
+  ]
+}

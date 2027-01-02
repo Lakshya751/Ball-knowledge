@@ -1,0 +1,21 @@
+{
+  "id": "ronaldo-messi-clubs",
+  "text": "Name a club that Cristiano Ronaldo or Lionel Messi has played for",
+  "category": "careers",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Cristiano_Ronaldo", "https://en.wikipedia.org/wiki/Lionel_Messi"],
+  "notes": "Senior clubs from Cristiano Ronaldo's and Lionel Messi's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Ronaldo: Sporting CP, Manchester United, Real Madrid, Juventus, Al Nassr. Messi: Barcelona, Paris Saint-Germain, Inter Miami. Sporting B and Barcelona B/C are reserve teams and don't count; Newell's Old Boys was youth only.",
+  "answers": [
+    ["club:sporting-cp", 1.32],
+    ["club:manchester-united", 0.67],
+    ["club:real-madrid", 0.68],
+    ["club:juventus", 0.77],
+    ["club:al-nassr", 0.9],
+    ["club:fc-barcelona", 0.68],
+    ["club:paris-saint-germain", 0.71],
+    ["club:inter-miami", 1.5]
+  ]
+}

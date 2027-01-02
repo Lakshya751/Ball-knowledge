@@ -38,5 +38,125 @@
   {
     "date": "2027-01-10",
     "prompts": ["premier-league-one-word-clubs", "concacaf-world-cup-nations", "league-cup-winners", "womens-player-of-the-year", "manchester-united-managers", "world-cup-final-scorers", "celtic-and-rangers"]
+  },
+  {
+    "date": "2027-01-11",
+    "prompts": ["premier-league-2026-27-clubs", "world-cup-2022-nations", "italy-2006-squad", "chelsea-and-liverpool", "pfa-players-player-of-the-year", "euro-winning-managers", "afcon-hosts"]
+  },
+  {
+    "date": "2027-01-12",
+    "prompts": ["champions-league-finalists", "la-liga-2026-27-clubs", "england-women-euro-2025-squad", "copa-america-nations", "uefa-mens-player-of-the-year", "serie-a-winning-managers", "newcastle-and-sunderland"]
+  },
+  {
+    "date": "2027-01-13",
+    "prompts": ["european-world-cup-nations", "spain-euro-2024-squad", "liverpool-2005-final", "juventus-and-inter", "mls-cup-winners", "wsl-golden-boot", "scottish-cup-winners"]
+  },
+  {
+    "date": "2027-01-14",
+    "prompts": ["london-premier-league-clubs", "argentina-2022-final", "world-cup-and-ballon-dor", "championship-2026-27-clubs", "morocco-2022-squad", "bundesliga-winning-managers", "womens-world-cup-balls"]
+  },
+  {
+    "date": "2027-01-15",
+    "prompts": ["euro-2024-nations", "france-1998-squad", "nations-league-finals-nations", "manchester-city-and-liverpool", "european-golden-shoe", "uefa-super-cup-winners", "caf-champions-league-winners"]
+  },
+  {
+    "date": "2027-01-16",
+    "prompts": ["england-2018-squad", "womens-world-cup-2023-nations", "pl-manager-of-the-season", "tottenham-and-west-ham", "afc-world-cup-nations", "afcon-2025-nations", "pfa-young-player-of-the-year"]
+  },
+  {
+    "date": "2027-01-17",
+    "prompts": ["euro-semi-finalists", "chelsea-2012-final", "club-world-cup-winners", "usa-women-2019-squad", "fwa-footballer-of-the-year", "coppa-italia-winners", "aston-villa-and-birmingham"]
+  },
+  {
+    "date": "2027-01-18",
+    "prompts": ["man-city-2023-final", "ligue-1-2026-27-clubs", "champions-league-50-goals", "chelsea-and-manchester-united", "brazil-1970-squad", "world-cup-golden-glove", "coupe-de-france-winners"]
+  },
+  {
+    "date": "2027-01-19",
+    "prompts": ["premier-league-relegated-clubs", "man-utd-1999-final", "womens-euro-2025-nations", "germany-managers", "copa-america-hosts", "womens-world-cup-semi-finalists", "cameroon-1990-squad"]
+  },
+  {
+    "date": "2027-01-20",
+    "prompts": ["premier-league-founding-clubs", "copa-america-2024-nations", "arsenal-and-manchester-united", "la-liga-winning-managers", "eredivisie-2026-27-clubs", "wsl-2026-27-clubs", "greece-euro-2004-squad"]
+  },
+  {
+    "date": "2027-01-21",
+    "prompts": ["world-cup-or-euro-winners", "mourinho-teams", "belgium-2018-squad", "ac-milan-and-inter", "scottish-premiership-2026-27-clubs", "puskas-award", "afc-champions-league-winners"]
+  },
+  {
+    "date": "2027-01-22",
+    "prompts": ["ronaldo-messi-clubs", "real-madrid-2022-final", "england-1990-squad", "club-world-cup-2025-clubs", "womens-champions-league-finalists", "psg-and-marseille", "gold-cup-2025-nations"]
+  },
+  {
+    "date": "2027-01-23",
+    "prompts": ["world-cup-2026-uefa-teams", "arsenal-and-chelsea", "portugal-euro-2016-squad", "anelka-clubs", "liga-mx-2026-27-clubs", "fa-cup-final-scorers", "womens-world-cup-final-scorers"]
+  },
+  {
+    "date": "2027-01-24",
+    "prompts": ["champions-league-final-scorers", "spain-euro-2008-squad", "bayern-and-dortmund", "ranieri-teams", "argentine-primera-2026-clubs", "womens-euro-hosts", "asian-cup-hosts"]
+  },
+  {
+    "date": "2027-01-25",
+    "prompts": ["english-champions", "brazil-world-cup-scorers", "chelsea-and-tottenham", "barcelona-2015-final", "argentina-1986-squad", "afcon-nations", "super-lig-2026-27-clubs"]
+  },
+  {
+    "date": "2027-01-26",
+    "prompts": ["zlatan-clubs", "euro-2024-last-16", "juventus-and-ac-milan", "redknapp-teams", "croatia-2018-squad", "saudi-pro-league-2026-27-clubs", "j-league-champions"]
+  },
+  {
+    "date": "2027-01-27",
+    "prompts": ["argentina-world-cup-scorers", "barcelona-and-ajax", "ronaldinho-clubs", "netherlands-2010-squad", "tottenham-2019-final", "brasileirao-2026-clubs", "copa-sudamericana-winners"]
+  },
+  {
+    "date": "2027-01-28",
+    "prompts": ["liverpool-2019-final", "world-cup-2026-knockout-teams", "robbie-keane-clubs", "real-madrid-and-atletico", "spain-world-cup-scorers", "chinese-super-league-2026-clubs", "japan-women-2011-squad"]
+  },
+  {
+    "date": "2027-01-29",
+    "prompts": ["england-world-cup-scorers", "euro-final-scorers", "benitez-teams", "liverpool-and-manchester-united", "brasileirao-champions", "asian-cup-2023-nations", "denmark-euro-1992-squad"]
+  },
+  {
+    "date": "2027-01-30",
+    "prompts": ["ancelotti-teams", "etoo-clubs", "france-world-cup-scorers", "bayern-2020-final", "australia-women-2023-squad", "porto-and-benfica", "usa-world-cup-scorers"]
+  },
+  {
+    "date": "2027-01-31",
+    "prompts": ["ballon-dor-since-2000", "italy-euro-2020-squad", "real-madrid-and-juventus", "forlan-clubs", "womens-major-winners", "milutinovic-teams", "ligue-1-top-scorers-since-1990"]
+  },
+  {
+    "date": "2027-02-01",
+    "prompts": ["champions-league-winners-since-2000", "conte-teams", "chelsea-and-real-madrid", "adebayor-clubs", "germany-world-cup-scorers", "nwsl-2026-clubs", "senegal-2002-squad"]
+  },
+  {
+    "date": "2027-02-02",
+    "prompts": ["european-world-cup-hosts", "france-euro-2000-squad", "arsenal-and-barcelona", "falcao-clubs", "arsenal-2003-04-invincibles", "pichichi-since-1990", "scolari-teams"]
+  },
+  {
+    "date": "2027-02-03",
+    "prompts": ["fifa-world-player-winners", "england-euro-96-squad", "leicester-2015-16-champions", "balotelli-clubs", "liverpool-and-real-madrid", "england-women-100-caps", "lippi-teams"]
+  },
+  {
+    "date": "2027-02-04",
+    "prompts": ["fa-cup-winners-since-2000", "chelsea-managers", "crouch-clubs", "manchester-city-and-chelsea", "italy-world-cup-scorers", "brazil-1994-squad", "bielsa-teams"]
+  },
+  {
+    "date": "2027-02-05",
+    "prompts": ["argentina-2026-final", "womens-euro-nations", "arsenal-and-liverpool", "hasselbaink-clubs", "capocannoniere-since-1990", "hiddink-teams", "netherlands-1974-squad"]
+  },
+  {
+    "date": "2027-02-06",
+    "prompts": ["real-madrid-2024-final", "europa-league-winners-since-2000", "emery-teams", "leeds-and-manchester-united", "west-germany-1990-squad", "world-cup-hat-tricks", "netherlands-world-cup-scorers"]
+  },
+  {
+    "date": "2027-02-07",
+    "prompts": ["arsenal-2026-final", "liverpool-managers", "robinho-clubs", "italy-1982-squad", "world-cup-winning-captains", "eriksson-teams", "boca-and-river"]
+  },
+  {
+    "date": "2027-02-08",
+    "prompts": ["england-2022-squad", "man-utd-2008-final", "kp-boateng-clubs", "bundesliga-top-scorers-since-1990", "portugal-world-cup-scorers", "hodgson-teams", "ajax-and-psv"]
+  },
+  {
+    "date": "2027-02-09",
+    "prompts": ["psg-2025-final", "mancini-teams", "bellamy-clubs", "copa-del-rey-winners-since-2000", "afcon-winners-since-2000", "usa-women-1999-squad", "libertadores-winners-since-2000"]
   }
 ]

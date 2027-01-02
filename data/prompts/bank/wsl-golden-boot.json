@@ -1,0 +1,25 @@
+{
+  "id": "wsl-golden-boot",
+  "text": "Name a player who won the Women's Super League Golden Boot",
+  "category": "womens",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Women%27s_Super_League_Golden_Boot"],
+  "notes": "Top scorers 2011–2025/26 from the winners table: Rachel Williams, Kim Little, Natasha Dowie, Karen Carney, Beth Mead, Eniola Aluko, Ellen White, Vivianne Miedema, Sam Kerr, Rachel Daly, Khadija Shaw (2024, 2026), Alessia Russo (2025).",
+  "answers": [
+    ["player:rachel-daly", 5.2],
+    ["player:vivianne-miedema", 2.15],
+    ["player:sam-kerr", 2.2],
+    ["player:kim-little", 1.73],
+    ["player:karen-carney", 1.92],
+    ["player:beth-mead", 2.5],
+    ["player:eniola-aluko", 1.47],
+    ["player:ellen-white", 3.25],
+    ["player:alessia-russo", 2.75],
+    ["player:khadija-shaw", 2.9],
+    ["player:rachel-williams", 1.99],
+    ["player:natasha-dowie", 4.5]
+  ]
+}

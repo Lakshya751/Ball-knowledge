@@ -1,0 +1,23 @@
+{
+  "id": "conte-teams",
+  "text": "Name a club or national team Antonio Conte has managed",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Antonio_Conte"],
+  "notes": "Every club and national team Antonio Conte has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Arezzo, Bari, Atalanta, Siena, Juventus, Italy, Chelsea, Inter, Tottenham, Napoli.",
+  "answers": [
+    ["club:ss-arezzo", 1.08],
+    ["club:ssc-bari", 0.76],
+    ["club:atalanta", 1.2],
+    ["club:siena-fc", 0.66],
+    ["club:juventus", 0.77],
+    ["club:chelsea", 0.69],
+    ["club:inter-milan", 0.64],
+    ["club:tottenham-hotspur", 0.64],
+    ["club:napoli", 1.0],
+    ["country:italy", 0.87]
+  ]
+}

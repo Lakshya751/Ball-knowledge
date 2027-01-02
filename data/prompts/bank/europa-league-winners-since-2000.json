@@ -1,0 +1,30 @@
+{
+  "id": "europa-league-winners-since-2000",
+  "text": "Name a club that has won the UEFA Cup / Europa League since 2000",
+  "category": "uefa",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"],
+  "notes": "Winners 1999/2000–2025/26 (17 clubs): Galatasaray, Liverpool, Feyenoord, Porto, Valencia, CSKA Moscow, Sevilla (7 titles), Zenit, Shakhtar, Atlético Madrid, Chelsea, Manchester United, Villarreal, Eintracht Frankfurt, Atalanta, Tottenham (2025), Aston Villa (2026). Next final May 2027.",
+  "answers": [
+    ["club:galatasaray", 1.0],
+    ["club:liverpool", 0.53],
+    ["club:feyenoord", 0.96],
+    ["club:porto", 0.95],
+    ["club:valencia", 1.2],
+    ["club:cska-moscow", 2.2],
+    ["club:sevilla", 1.83],
+    ["club:zenit-saint-petersburg", 2.17],
+    ["club:shakhtar-donetsk", 2.17],
+    ["club:atletico-madrid", 0.82],
+    ["club:chelsea", 0.56],
+    ["club:manchester-united", 0.5],
+    ["club:villarreal", 1.83],
+    ["club:eintracht-frankfurt", 1.32],
+    ["club:atalanta", 1.65],
+    ["club:tottenham-hotspur", 0.64],
+    ["club:aston-villa", 0.89]
+  ]
+}

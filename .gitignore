@@ -31,3 +31,4 @@ data/raw/
 # Agent worktrees
 .claude/
 .pytest_cache/
+data/prompts/drafts/

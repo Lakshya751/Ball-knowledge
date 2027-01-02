@@ -1,0 +1,29 @@
+{
+  "id": "benitez-teams",
+  "text": "Name a club Rafael Benítez has managed (as of January 2027)",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Rafael_Ben%C3%ADtez"],
+  "notes": "Every club and national team Rafael Benítez has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Valladolid, Osasuna, Extremadura, Tenerife, Valencia, Liverpool, Inter, Chelsea (interim), Napoli, Real Madrid, Newcastle, Dalian Professional, Everton, Celta, Panathinaikos, Ipswich Town (2027–). Real Madrid Castilla (reserves) doesn't count.",
+  "answers": [
+    ["club:real-valladolid", 0.45],
+    ["club:club-atletico-osasuna", 0.45],
+    ["club:cf-extremadura", 0.72],
+    ["club:cd-tenerife", 0.51],
+    ["club:valencia", 1.6],
+    ["club:liverpool", 0.65],
+    ["club:inter-milan", 0.54],
+    ["club:chelsea", 0.56],
+    ["club:napoli", 0.84],
+    ["club:real-madrid", 0.47],
+    ["club:newcastle-united", 1.0],
+    ["club:everton", 0.95],
+    ["club:rc-celta-de-vigo", 0.61],
+    ["club:panathinaikos", 2.5],
+    ["club:ipswich-town", 1.73],
+    ["club:dalian-professional", 1.28]
+  ]
+}

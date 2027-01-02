@@ -1,0 +1,24 @@
+{
+  "id": "champions-league-winners-since-2000",
+  "text": "Name a club that has won the Champions League since 2000",
+  "category": "champions-league",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"],
+  "notes": "Winners 1999/2000–2025/26 (11 clubs; 2026: PSG). Next final May 2027, after this prompt's run.",
+  "answers": [
+    ["club:real-madrid", 0.74],
+    ["club:bayern-munich", 0.69],
+    ["club:ac-milan", 0.71],
+    ["club:porto", 0.88],
+    ["club:liverpool", 0.65],
+    ["club:fc-barcelona", 0.63],
+    ["club:manchester-united", 0.56],
+    ["club:inter-milan", 0.6],
+    ["club:chelsea", 0.62],
+    ["club:manchester-city", 0.59],
+    ["club:paris-saint-germain", 0.71]
+  ]
+}

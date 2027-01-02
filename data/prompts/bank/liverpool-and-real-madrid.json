@@ -1,0 +1,26 @@
+{
+  "id": "liverpool-and-real-madrid",
+  "text": "Name a player who played for both Liverpool and Real Madrid",
+  "category": "club-overlap",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Category:Liverpool_F.C._players", "https://en.wikipedia.org/wiki/Category:Real_Madrid_CF_players"],
+  "notes": "Senior first-team players only. Built with generate.py overlap: candidates from the intersection of the two Wikipedia player categories plus Wikidata (ETL) stints, kept only if the player's infobox lists a senior spell (clubsN, loans included) at both clubs with at least one league appearance. Youth-only, reserve/B-team, wartime-guest and zero-appearance spells are excluded. Excluded: Mohamed Sissoko (Valencia youth; no Real Madrid spell).",
+  "answers": [
+    ["player:antonio-nunez", 1.93],
+    ["player:fabinho", 1.05],
+    ["player:fernando-morientes", 1.63],
+    ["player:ibrahima-konate", 1.17],
+    ["player:jerzy-dudek", 1.28],
+    ["player:michael-owen", 1.67],
+    ["player:nicolas-anelka", 2.5],
+    ["player:nuri-sahin", 1.0],
+    ["player:steve-mcmanaman", 2.09],
+    ["player:trent-alexander-arnold", 1.74],
+    ["player:victor-munoz", 0.9],
+    ["player:xabi-alonso", 1.67],
+    ["player:alvaro-arbeloa", 5.5]
+  ]
+}

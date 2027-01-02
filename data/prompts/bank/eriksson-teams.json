@@ -1,0 +1,29 @@
+{
+  "id": "eriksson-teams",
+  "text": "Name a club or national team Sven-Göran Eriksson managed",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Sven-G%C3%B6ran_Eriksson"],
+  "notes": "Every club and national team Sven-Göran Eriksson has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Degerfors, IFK Göteborg, Benfica, Roma, Fiorentina, Sampdoria, Lazio, England, Manchester City, Mexico, Ivory Coast, Leicester City, Guangzhou R&F, Shanghai SIPG, Shenzhen, Philippines. (Notts County role was director of football.)",
+  "answers": [
+    ["club:ifk-goteborg", 3.75],
+    ["club:benfica", 0.88],
+    ["club:roma", 0.75],
+    ["club:fiorentina", 1.2],
+    ["club:sampdoria", 2.17],
+    ["club:lazio", 1.8],
+    ["club:manchester-city", 0.47],
+    ["club:leicester-city", 0.8],
+    ["club:shanghai-port-fc", 0.68],
+    ["club:degerfors-if", 0.73],
+    ["club:guangzhou-city", 0.9],
+    ["club:shenzhen", 0.87],
+    ["country:england", 1.38],
+    ["country:mexico", 0.6],
+    ["country:ivory-coast", 0.87],
+    ["country:philippines", 3.4]
+  ]
+}

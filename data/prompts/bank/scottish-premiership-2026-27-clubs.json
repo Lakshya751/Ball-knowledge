@@ -1,0 +1,25 @@
+{
+  "id": "scottish-premiership-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Scottish Premiership",
+  "category": "current-league",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_Premiership#Teams"],
+  "notes": "The 12 clubs of 2026/27 (St Johnstone promoted).",
+  "answers": [
+    ["club:aberdeen", 3.3],
+    ["club:celtic", 1.25],
+    ["club:dundee", 4.0],
+    ["club:dundee-united", 4.0],
+    ["club:falkirk-fc", 0.72],
+    ["club:heart-of-midlothian", 3.0],
+    ["club:hibernian", 3.0],
+    ["club:kilmarnock", 4.4],
+    ["club:motherwell", 4.4],
+    ["club:rangers", 1.43],
+    ["club:st-johnstone-fc", 0.76],
+    ["club:st-mirren-fc", 0.8]
+  ]
+}

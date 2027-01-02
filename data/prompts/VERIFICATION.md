@@ -64,3 +64,68 @@ Each set was compared against the Wikipedia page cited in its bank file's `sourc
 | euro-hosts | 20 | Euro 1960–2024 hosts incl. all 11 Euro 2020 host countries |
 | concacaf / "S" nations / City clubs / one-word clubs | 12 / 13 / 10 / 17 | Derived from the checked World Cup and PL club lists |
 | liverpool-and-everton / manchester-united-and-city / manchester-united-and-real-madrid / celtic-and-rangers | 57 / 82 / 12 / 35 | PetScan category intersections (WDQS was rate-limited). These include youth and wartime-guest players. **Lowest confidence** |
+
+# Prompts-3, batch 1 (2027-01-11 → 2027-01-20), checked 2027-01-01/02
+
+Built with `data/prompts/generate.py` (see `docs/QUESTIONS.md`) and checked against the live Wikipedia tables
+(fetched 1–2 Jan 2027). Rows below are the facts that depend on 2025/26 or 2026 results.
+
+| Fact | Verified result | Affected prompts | Source |
+|---|---|---|---|
+| 2025/26 Premier League relegation | Wolves, Burnley, West Ham (all relegated before) → Brentford and Brighton still never relegated | premier-league-relegated-clubs, premier-league-2026-27-clubs, championship-2026-27-clubs | 2025–26 Premier League (infobox + "Relegation") |
+| 2026/27 league members | PL 20, La Liga 20 (Deportivo, Málaga, Racing promoted), Ligue 1 18 (Le Mans, Troyes up; Nantes, Metz down), Championship 24 (incl. Wrexham, Lincoln, Bolton), Eredivisie 18 (ADO, Cambuur, Willem II), WSL 14 | *-2026-27-clubs | Each season's "Stadiums and locations" / "Teams" table |
+| 2025/26 title-winning managers | La Liga: Barcelona (Flick); Serie A: Inter (Cristian Chivu); Bundesliga: Bayern (Kompany) | la-liga-, serie-a-, bundesliga-winning-managers | 2025–26 season pages; 2025–26 Inter Milan season |
+| Germany head coach | Nagelsmann left after the 2026 World Cup (round of 32); Jürgen Klopp in charge from 24 Sep 2026 | germany-managers | Germany national football team manager |
+| 2025/26 English awards | PFA Players' Player and FWA: Bruno Fernandes; PFA Young Player: Nico O'Reilly (2025 Morgan Rogers); PL Manager of the Season: Mikel Arteta; WSL Golden Boot: Khadija Shaw | pfa-*, fwa-footballer-of-the-year, pl-manager-of-the-season, wsl-golden-boot | Award pages' winners tables |
+| 2025/26 European Golden Shoe | Harry Kane (also 2024) | european-golden-shoe | European Golden Shoe |
+| 2026 World Cup Golden Glove | Unai Simón | world-cup-golden-glove | FIFA World Cup awards |
+| Champions League 50-goal club | 12 players as of 29 Dec 2026 (Salah and Henry exactly 50; Di Stéfano 49). No active player near 50 | champions-league-50-goals | List of UEFA Champions League top scorers |
+| 2026 cup winners | Coppa Italia: Inter; Scottish Cup: Celtic; Coupe de France: Lens (first title); UEFA Super Cup: PSG 2026 (beat Aston Villa); CAF Champions League: Mamelodi Sundowns (beat AS FAR); MLS Cup 2026: Vancouver Whitecaps (beat New England) | coppa-italia-, scottish-cup-, coupe-de-france-, uefa-super-cup-, caf-champions-league-, mls-cup-winners | Performance-by-club tables |
+| 2025 Club World Cup | Chelsea (the FIFA Intercontinental Cup is a separate competition) | club-world-cup-winners | 2025 FIFA Club World Cup |
+| Champions League finalists | 42 clubs 1956–2026 (PSG–Arsenal 2026); Steaua accepted as CSA Steaua or FCSB | champions-league-finalists | List of European Cup and UEFA Champions League finals |
+
+Historical sets were checked the same way. Squads are the official 20–26-player lists from the "… squads"
+pages. Final line-ups (Liverpool 2005, Man Utd 1999, Chelsea 2012, Man City 2023, Argentina 2022) are
+starting XI + substitutes used, confirmed from the substitution markers on each final's page (this check
+caught a missing İlkay Gündoğan in the Man City draft).
+
+**Club overlaps are senior-first-team only** (infobox senior spells with league appearances). Known judgement
+calls, all written in each bank file's `notes`: Dominic Solanke is added to chelsea-and-liverpool (his only
+Chelsea game was in the Champions League, so the infobox shows 0), while Clive Allen (Arsenal) and Steve Sidwell
+(Arsenal) are excluded for having no first-team games. Five players without an infobox club list (Adam Carson,
+Henry Race, Pat Finnerhan, Jackie Sheldon, Ted Savage) were checked in the article text.
+
+# Prompts-3, batch 2 (2027-01-21 → 2027-01-30), checked 2027-01-02
+
+| Fact | Verified result | Affected prompts | Source |
+|---|---|---|---|
+| 2026 World Cup knockout stage | 32 teams (12 winners, 12 runners-up, 8 best thirds: Bosnia, Paraguay, Ecuador, Sweden, Senegal, Algeria, DR Congo, Ghana); 16 UEFA qualifiers | world-cup-2026-knockout-teams, world-cup-2026-uefa-teams | 2026 FIFA World Cup knockout stage / qualified teams |
+| 2026 World Cup scorers | Read from the rendered {{Goalscorers}} list of the 2026 article (e.g. England: Kane, Saka, Bellingham, Rice, Konsa, Anthony Gordon…) | *-world-cup-scorers | 2026 FIFA World Cup#Goalscorers |
+| 2026 cup/league winners | Brasileirão 2026: Flamengo; Copa Sudamericana 2026: Boca Juniors; 2025/26 AFC Champions League Elite: Al-Ahli; 2025 FIFA Club World Cup: Chelsea (León removed, LAFC in); FA Cup 2026: Man City 1–0 Chelsea (Semenyo) | brasileirao-champions, copa-sudamericana-winners, afc-champions-league-winners, club-world-cup-2025-clubs, fa-cup-final-scorers | Performance-by-club tables, final pages |
+| 2025/26 Women's Champions League | Barcelona beat OL Lyonnes | womens-champions-league-finalists | UEFA Women's Champions League |
+| 2025 Puskás Award | Santiago Montiel (2026 award not yet presented) | puskas-award | FIFA Puskás Award |
+| 2026/27 leagues | Scottish Premiership 12 (St Johnstone up), Süper Lig 18, Liga MX 18 (Atlante back), Saudi Pro League 18; 2026 calendar-year leagues: Brasileirão 20, Argentine Primera 30, Chinese Super League 16 | *-2026-27-clubs, *-2026-clubs | Season pages' team tables |
+| Current jobs (careers) | Mourinho at Benfica, Ancelotti with Brazil, Benítez at Ipswich Town (2027–), Bielsa with Uruguay; Ronaldo at Al Nassr, Messi at Inter Miami | *-teams, ronaldo-messi-clubs | Infoboxes, 2 Jan 2027. Benítez's text is pinned "as of January 2027" |
+
+Finals line-ups (Liverpool 2019, Tottenham 2019, Real Madrid 2022, Barcelona 2015, Bayern 2020) were checked against the
+substitution markers (Choupo-Moting played for PSG, not Bayern, in 2020). Final scorers exclude own goals, shoot-outs and
+missed penalties (`{{penmiss}}`, e.g. Boateng 2010, Marmoush 2025 FA Cup finals).
+
+Data issue for the Data Engineer: seed entity `player:neymar-mbappe` (Q299693) is Djalma Santos; its Wikidata English
+label was vandalised. An alias "Djalma Santos" was added; the canonicalName should be fixed in the ETL.
+
+# Prompts-3, batch 3 (2027-01-31 → 2027-02-09), checked 2027-01-02
+
+| Fact | Verified result | Affected prompts | Source |
+|---|---|---|---|
+| 2026 Ballon d'Or / 2025 The Best | Harry Kane (Ballon d'Or 2026); Dembélé (The Best 2025, Ballon d'Or 2025); 2026 The Best not yet presented | ballon-dor-since-2000, fifa-world-player-winners | Ballon d'Or; The Best FIFA Men's Player |
+| 2026 finals | CL: PSG beat Arsenal on penalties (line-ups from the final page); World Cup: Spain 1–0 Argentina a.e.t., Rodri captain; Copa del Rey: Real Sociedad; Libertadores: Palmeiras (2025 Flamengo) | arsenal-2026-final, argentina-2026-final, world-cup-winning-captains, copa-del-rey-winners-since-2000, libertadores-winners-since-2000 | Final pages |
+| 2025/26 top scorers | La Liga and Serie A winners were repeat winners (no new names); Bundesliga: Kane (3rd in a row); Ligue 1: Esteban Lepaul (Rennes) | pichichi-, capocannoniere-, bundesliga-top-scorers-, ligue-1-top-scorers-since-1990 | Season winners tables |
+| 2026 World Cup hat-tricks | Messi, Jonathan David, Dembélé, Saka (54 players 1930–2026) | world-cup-hat-tricks | List of FIFA World Cup hat-tricks |
+| Managers in post | Chelsea: Xabi Alonso since 1 Jul 2026 (Maresca left 1 Jan 2026; Rosenior and caretaker McFarlane in between); Liverpool: Andoni Iraola since 4 Jun 2026 | chelsea-managers, liverpool-managers | Club managers tables; texts pinned "as of January 2027" |
+| 2026 NWSL | 16 teams incl. Boston Legacy and Denver Summit | nwsl-2026-clubs | 2026 NWSL season |
+| England women 100 caps | 15 players (Georgia Stanway on 97) | england-women-100-caps | List of England women's international footballers; text pinned to 1 Jan 2027 |
+| Club overlaps (batch 3) | Added by hand for cup/European first-team games hidden by 0 league caps: Marc Guéhi (Chelsea), Tosin Adarabioyo and Roméo Lavia (Man City) | manchester-city-and-chelsea | Player articles |
+
+Season squads (Arsenal 2003/04, Leicester 2015/16) use the Premier League column of each season's squad statistics
+(Leicester's "Total" column includes cups and was not used).

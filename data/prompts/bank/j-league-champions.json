@@ -1,0 +1,24 @@
+{
+  "id": "j-league-champions",
+  "text": "Name a club that has won the J1 League (Japan, 1993–2025)",
+  "category": "asia",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_Japanese_football_champions"],
+  "notes": "The 11 J.League/J1 champions 1993–2025 (2025: Kashima Antlers). Pre-1993 Japan Soccer League titles and the 2026 half-season transition tournament don't count. Tokyo Verdy won as Verdy Kawasaki.",
+  "answers": [
+    ["club:kashima-antlers", 1.32],
+    ["club:yokohama-f-marinos", 1.18],
+    ["club:kawasaki-frontale", 1.08],
+    ["club:jubilo-iwata", 0.98],
+    ["club:sanfrecce-hiroshima", 1.0],
+    ["club:gamba-osaka", 0.95],
+    ["club:tokyo-verdy", 0.87],
+    ["club:vissel-kobe", 1.13],
+    ["club:urawa-red-diamonds", 1.15],
+    ["club:nagoya-grampus", 0.93],
+    ["club:kashiwa-reysol", 0.89]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "chinese-super-league-2026-clubs",
+  "text": "Name a club that played in the 2026 Chinese Super League",
+  "category": "asia",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026_Chinese_Super_League#Stadiums_and_locations"],
+  "notes": "The 16 clubs of the completed 2026 season.",
+  "answers": [
+    ["club:shanghai-port-fc", 1.36],
+    ["club:shanghai-shenhua-fc", 1.3],
+    ["club:beijing-guoan-fc", 1.5],
+    ["club:shandong-taishan-fc", 1.21],
+    ["club:chengdu-rongcheng", 1.76],
+    ["club:tianjin-jinmen-tiger", 1.08],
+    ["club:zhejiang-professional", 0.93],
+    ["club:yunnan-yukun", 2.04],
+    ["club:qingdao-west-coast", 1.78],
+    ["club:henan", 1.16],
+    ["club:dalian-yingbo", 2.65],
+    ["club:shenzhen-peng-city", 1.42],
+    ["club:wuhan-three-towns", 1.04],
+    ["club:qingdao-hainiu", 1.18],
+    ["club:liaoning-tieren", 2.04],
+    ["club:chongqing-tonglianglong", 3.19]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "allardyce-teams",
+  "text": "Name a club or national team Sam Allardyce has managed",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Sam_Allardyce"],
+  "notes": "Every club and national team Sam Allardyce has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Limerick, Preston (caretaker), Blackpool, Notts County, Bolton, Newcastle, Blackburn, West Ham, Sunderland, England (one game), Crystal Palace, Everton, West Brom, Leeds.",
+  "answers": [
+    ["club:preston-north-end", 1.88],
+    ["club:blackpool", 2.0],
+    ["club:notts-county", 3.4],
+    ["club:bolton-wanderers", 3.0],
+    ["club:newcastle-united", 0.84],
+    ["club:blackburn-rovers", 1.67],
+    ["club:west-ham-united", 1.0],
+    ["club:sunderland", 1.83],
+    ["club:crystal-palace", 1.18],
+    ["club:everton", 0.95],
+    ["club:west-bromwich-albion", 2.33],
+    ["club:leeds-united", 1.0],
+    ["club:limerick", 0.87],
+    ["country:england", 1.12]
+  ]
+}

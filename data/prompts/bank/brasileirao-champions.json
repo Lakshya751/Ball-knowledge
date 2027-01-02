@@ -1,0 +1,30 @@
+{
+  "id": "brasileirao-champions",
+  "text": "Name a club that has won the Brazilian championship (Brasileirão)",
+  "category": "south-america",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/List_of_Brazilian_football_champions"],
+  "notes": "All 17 clubs recognised by the CBF as Brazilian champions, 1937–2026 (2026: Flamengo). Includes the unified Taça Brasil / Robertão titles (1959–1970), Atlético Mineiro's 1937 Copa dos Campeões Estaduais and Sport Recife's 1987 title.",
+  "answers": [
+    ["club:palmeiras", 2.25],
+    ["club:flamengo", 1.8],
+    ["club:santos", 2.1],
+    ["club:corinthians", 2.8],
+    ["club:sao-paulo", 2.53],
+    ["club:cruzeiro", 3.0],
+    ["club:vasco-da-gama", 3.75],
+    ["club:fluminense", 3.3],
+    ["club:internacional", 3.75],
+    ["club:atletico-mineiro", 3.75],
+    ["club:botafogo", 3.0],
+    ["club:gremio", 3.3],
+    ["club:esporte-clube-bahia", 0.86],
+    ["club:sport-club-do-recife", 0.63],
+    ["club:guarani-futebol-clube", 0.75],
+    ["club:club-athletico-paranaense", 0.7],
+    ["club:coritiba-fc", 0.24]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "chelsea-and-real-madrid",
+  "text": "Name a player who played for both Chelsea and Real Madrid",
+  "category": "club-overlap",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Category:Chelsea_F.C._players", "https://en.wikipedia.org/wiki/Category:Real_Madrid_CF_players"],
+  "notes": "Senior first-team players only. Built with generate.py overlap: candidates from the intersection of the two Wikipedia player categories plus Wikidata (ETL) stints, kept only if the player's infobox lists a senior spell (clubsN, loans included) at both clubs with at least one league appearance. Youth-only, reserve/B-team, wartime-guest and zero-appearance spells are excluded. Excluded: Álvaro Carreras (no senior Chelsea spell).",
+  "answers": [
+    ["player:antonio-rudiger", 1.02],
+    ["player:arjen-robben", 1.13],
+    ["player:christian-panucci", 1.03],
+    ["player:claude-makelele", 1.67],
+    ["player:eden-hazard", 1.83],
+    ["player:geremi", 1.04],
+    ["player:gonzalo-higuain", 0.98],
+    ["player:kepa-arrizabalaga", 1.19],
+    ["player:lassana-diarra", 1.18],
+    ["player:marc-hagit-cucurella", 0.9],
+    ["player:marcos-alonso-mendoza", 1.34],
+    ["player:mateo-kovacic", 1.42],
+    ["player:michael-essien", 1.29],
+    ["player:nicolas-anelka", 2.17],
+    ["player:ricardo-carvalho", 1.15],
+    ["player:samuel-etoo", 1.17],
+    ["player:thibaut-courtois", 2.5],
+    ["player:alvaro-morata", 1.27]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "mls-cup-winners",
+  "text": "Name a club that has won the MLS Cup",
+  "category": "mls",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/MLS_Cup#Results_by_team", "https://en.wikipedia.org/wiki/MLS_Cup_2026"],
+  "notes": "All 17 champions 1996–2026 (2025: Inter Miami; 2026: Vancouver Whitecaps beat New England). Sporting Kansas City won in 2000 as the Kansas City Wizards. Next final December 2027.",
+  "answers": [
+    ["club:la-galaxy", 3.0],
+    ["club:dc-united", 5.6],
+    ["club:columbus-crew", 4.8],
+    ["club:houston-dynamo", 4.5],
+    ["club:seattle-sounders", 5.0],
+    ["club:sporting-kansas-city", 5.0],
+    ["club:san-jose-earthquakes", 5.33],
+    ["club:chicago-fire", 3.6],
+    ["club:portland-timbers", 4.4],
+    ["club:toronto-fc", 4.33],
+    ["club:colorado-rapids", 5.0],
+    ["club:real-salt-lake", 4.0],
+    ["club:los-angeles-fc", 3.0],
+    ["club:vancouver-whitecaps", 5.5],
+    ["club:atlanta-united", 3.25],
+    ["club:new-york-city-fc", 3.0],
+    ["club:inter-miami", 1.67]
+  ]
+}

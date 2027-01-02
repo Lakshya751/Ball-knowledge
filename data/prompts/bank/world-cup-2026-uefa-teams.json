@@ -1,0 +1,29 @@
+{
+  "id": "world-cup-2026-uefa-teams",
+  "text": "Name a European team that played at the 2026 men's World Cup",
+  "category": "world-cup",
+  "difficulty": 1,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/2026_FIFA_World_Cup#Qualified_teams"],
+  "notes": "The 16 UEFA qualifiers: 12 group winners plus play-off winners Bosnia and Herzegovina, Sweden, Türkiye and Czechia. Italy did not qualify.",
+  "answers": [
+    ["country:england", 1.38],
+    ["country:france", 0.92],
+    ["country:croatia", 0.89],
+    ["country:portugal", 0.77],
+    ["country:norway", 1.32],
+    ["country:germany", 0.85],
+    ["country:netherlands", 0.83],
+    ["country:spain", 1.22],
+    ["country:belgium", 0.8],
+    ["country:austria", 0.87],
+    ["country:switzerland", 0.65],
+    ["country:scotland", 0.94],
+    ["country:bosnia-and-herzegovina", 2.0],
+    ["country:sweden", 0.65],
+    ["country:turkey", 0.87],
+    ["country:czech-republic", 0.73]
+  ]
+}

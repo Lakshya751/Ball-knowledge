@@ -1,0 +1,21 @@
+{
+  "id": "redknapp-teams",
+  "text": "Name a club or national team Harry Redknapp has managed",
+  "category": "managers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Harry_Redknapp"],
+  "notes": "Every club and national team Harry Redknapp has been head coach/manager of, from the infobox (built with generate.py career --role manager); caretaker spells count, assistant and youth roles don't. Checked 2 Jan 2027. Bournemouth, West Ham, Portsmouth (twice), Southampton, Tottenham, QPR, Jordan (2014 caretaker), Birmingham.",
+  "answers": [
+    ["club:afc-bournemouth", 1.32],
+    ["club:west-ham-united", 1.12],
+    ["club:portsmouth", 3.75],
+    ["club:southampton", 1.65],
+    ["club:tottenham-hotspur", 0.71],
+    ["club:queens-park-rangers", 2.75],
+    ["club:birmingham-city", 1.47],
+    ["country:jordan", 1.88]
+  ]
+}

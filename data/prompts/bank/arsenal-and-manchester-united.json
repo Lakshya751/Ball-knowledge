@@ -1,0 +1,31 @@
+{
+  "id": "arsenal-and-manchester-united",
+  "text": "Name a player who played for both Arsenal and Manchester United",
+  "category": "club-overlap",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Category:Arsenal_F.C._players", "https://en.wikipedia.org/wiki/Category:Manchester_United_F.C._players"],
+  "notes": "Senior first-team players only. Built with generate.py overlap: candidates from the intersection of the two Wikipedia player categories plus Wikidata (ETL) stints, kept only if the player's infobox lists a senior spell (clubsN, loans included) at both clubs with at least one league appearance. Youth-only, reserve/B-team, wartime-guest and zero-appearance spells are excluded. Excluded: David Platt (Man Utd youth only), Jim Leighton (no Arsenal appearances on loan).",
+  "answers": [
+    ["player:alexis-sanchez", 1.19],
+    ["player:andy-cole", 2.2],
+    ["player:brian-kidd", 1.88],
+    ["player:danny-welbeck", 1.22],
+    ["player:david-herd", 1],
+    ["player:frank-stapleton", 1.73],
+    ["manager:george-graham", 1.83],
+    ["player:henrikh-mkhitaryan", 1.16],
+    ["player:henry-boyd", 1],
+    ["player:ian-ure", 1],
+    ["player:jimmy-rimmer", 1],
+    ["player:mikael-silvestre", 1.29],
+    ["player:robin-van-persie", 2.75],
+    ["player:tommy-baldwin", 1],
+    ["player:viv-anderson", 1.2],
+    ["player:caesar-jenkyns", 1],
+    ["player:john-moody", 1],
+    ["player:ralph-gaudie", 1]
+  ]
+}

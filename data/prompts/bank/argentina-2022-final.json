@@ -1,0 +1,30 @@
+{
+  "id": "argentina-2022-final",
+  "text": "Name an Argentina player who played in the 2022 World Cup final",
+  "category": "final-lineup",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final"],
+  "notes": "The 17 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Acuña, Montiel, Paredes, Lautaro Martínez, Pezzella, Dybala. Shoot-out takers are all in the set.",
+  "answers": [
+    ["player:emiliano-martinez", 1.67],
+    ["player:nahuel-molina", 2.5],
+    ["player:cristian-romero", 2.13],
+    ["player:nicolas-otamendi", 2.5],
+    ["player:nicolas-tagliafico", 3.0],
+    ["player:rodrigo-de-paul", 2.67],
+    ["player:enzo-fernandez", 1.4],
+    ["player:alexis-mac-allister", 1.6],
+    ["player:lionel-messi", 0.9],
+    ["player:julian-alvarez", 1.29],
+    ["player:angel-di-maria", 1.25],
+    ["player:marcos-acuna", 2.83],
+    ["player:gonzalo-montiel", 4.33],
+    ["player:leandro-paredes", 3.0],
+    ["player:lautaro-martinez", 1.09],
+    ["player:german-pezzella", 3.75],
+    ["player:paulo-dybala", 1.17]
+  ]
+}

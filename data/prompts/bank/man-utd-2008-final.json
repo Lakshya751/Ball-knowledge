@@ -1,0 +1,27 @@
+{
+  "id": "man-utd-2008-final",
+  "text": "Name a Manchester United player who played in the 2008 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2008_UEFA_Champions_League_final"],
+  "notes": "The 14 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. United beat Chelsea on penalties in Moscow. Substitutes used: Anderson, Giggs, Nani.",
+  "answers": [
+    ["player:edwin-van-der-sar", 4.5],
+    ["player:wes-brown", 1.01],
+    ["player:rio-ferdinand", 1.35],
+    ["player:nemanja-vidic", 4.0],
+    ["player:patrice-evra", 1.23],
+    ["player:owen-hargreaves", 1.73],
+    ["player:paul-scholes", 2.25],
+    ["player:michael-carrick", 3.8],
+    ["player:cristiano-ronaldo", 0.7],
+    ["player:wayne-rooney", 1.25],
+    ["player:carlos-tevez", 2.1],
+    ["player:anderson", 6.0],
+    ["player:ryan-giggs", 1.8],
+    ["player:nani", 0.91]
+  ]
+}

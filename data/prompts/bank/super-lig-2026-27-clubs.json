@@ -1,0 +1,31 @@
+{
+  "id": "super-lig-2026-27-clubs",
+  "text": "Name a club in the 2026/27 Turkish Süper Lig",
+  "category": "current-league",
+  "difficulty": 5,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/2026%E2%80%9327_S%C3%BCper_Lig#Stadiums_and_locations"],
+  "notes": "The 18 clubs of 2026/27 (newcomers incl. Amed, Çorum, Erzurumspor).",
+  "answers": [
+    ["club:alanyaspor", 0.86],
+    ["club:amed-sfk", 1.02],
+    ["club:istanbul-basaksehir-fk", 0.88],
+    ["club:besiktas-jk", 1.0],
+    ["club:erzurumspor-fk", 0.77],
+    ["club:eyupspor", 1.11],
+    ["club:fenerbahce", 1.8],
+    ["club:galatasaray", 1.5],
+    ["club:gaziantep-fk", 0.74],
+    ["club:genclerbirligi-sk", 0.66],
+    ["club:goztepe-sk", 0.83],
+    ["club:kasimpasa-sk", 0.78],
+    ["club:kocaelispor", 0.93],
+    ["club:konyaspor", 0.78],
+    ["club:caykur-rizespor", 0.77],
+    ["club:samsunspor-fc", 0.75],
+    ["club:trabzonspor", 1.04],
+    ["club:corum-f-k", 1.3]
+  ]
+}

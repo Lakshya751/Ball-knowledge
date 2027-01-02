@@ -1,0 +1,23 @@
+{
+  "id": "hasselbaink-clubs",
+  "text": "Name a club that Jimmy Floyd Hasselbaink played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Jimmy_Floyd_Hasselbaink"],
+  "notes": "Senior clubs from Jimmy Floyd Hasselbaink's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Telstar, AZ, Campomaiorense, Boavista, Leeds, Atlético Madrid, Chelsea, Middlesbrough, Charlton, Cardiff. (Amateur club Neerlandia is not linked and not included.)",
+  "answers": [
+    ["club:sc-telstar", 0.75],
+    ["club:az-alkmaar", 0.59],
+    ["club:boavista-fc", 0.88],
+    ["club:leeds-united", 1.5],
+    ["club:atletico-madrid", 0.69],
+    ["club:chelsea", 0.69],
+    ["club:middlesbrough", 2.75],
+    ["club:charlton-athletic", 3.0],
+    ["club:cardiff-city", 2.4],
+    ["club:s-c-campomaiorense", 1.42]
+  ]
+}

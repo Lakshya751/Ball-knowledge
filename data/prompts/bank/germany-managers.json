@@ -1,0 +1,26 @@
+{
+  "id": "germany-managers",
+  "text": "Name a man who has been head coach of Germany's men's national team",
+  "category": "managers",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "manual",
+  "sources": ["https://en.wikipedia.org/wiki/Germany_national_football_team_manager", "https://en.wikipedia.org/wiki/Germany_national_football_team"],
+  "notes": "All 13 permanent head coaches (Reichstrainer/Bundestrainer) from Otto Nerz (1926) to Jürgen Klopp (appointed after the 2026 World Cup, first match 24 Sep 2026). Rudi Völler also led one match as interim in 2023 (already in as a permanent coach). Includes West Germany.",
+  "answers": [
+    ["player:otto-nerz", 0.9],
+    ["manager:sepp-herberger", 6.67],
+    ["manager:helmut-schon", 7.67],
+    ["manager:jupp-derwall", 0.95],
+    ["player:franz-beckenbauer", 1.43],
+    ["manager:berti-vogts", 1.13],
+    ["manager:erich-ribbeck", 1.06],
+    ["player:rudi-voller", 5.0],
+    ["player:jurgen-klinsmann", 1.18],
+    ["manager:joachim-low", 3.75],
+    ["manager:hansi-flick", 1.9],
+    ["manager:julian-nagelsmann", 1.42],
+    ["manager:jurgen-klopp", 1.11]
+  ]
+}

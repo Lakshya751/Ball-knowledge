@@ -1,0 +1,22 @@
+{
+  "id": "world-cup-golden-glove",
+  "text": "Name a goalkeeper who won the best goalkeeper award at a men's World Cup",
+  "category": "world-cup",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_awards#Golden_Glove"],
+  "notes": "Lev Yashin Award (1994–2006) and Golden Glove (2010–2026): Preud'homme, Barthez, Kahn, Buffon, Casillas, Neuer, Courtois, Emiliano Martínez, Unai Simón (2026). Lev Yashin himself never won it (the award is named after him).",
+  "answers": [
+    ["player:michel-preudhomme", 1.08],
+    ["player:fabien-barthez", 1.24],
+    ["player:oliver-kahn", 3.75],
+    ["player:gianluigi-buffon", 1.16],
+    ["player:iker-casillas", 1.67],
+    ["player:manuel-neuer", 1.57],
+    ["player:thibaut-courtois", 2.0],
+    ["player:emiliano-martinez", 1.67],
+    ["player:unai-simon", 1.21]
+  ]
+}

@@ -11,6 +11,8 @@ data/prompts/
 ├── entities_extra.json     entities the bank needs (union-able with the Data Engineer's ETL)
 ├── aliases_extra.json      aliases for those entities
 ├── build.py                validates everything and writes the seed files
+├── generate.py             draft generator for reusable templates (see docs/QUESTIONS.md)
+├── drafts/                 generator output, gitignored; review before promoting to bank/
 └── tools/
     ├── wd_club_overlap.py  Wikidata SPARQL: players who were at club A and club B (candidate lists)
     ├── petscan_overlap.py  same via PetScan (intersection of two enwiki "<Club> players" categories)
@@ -117,7 +119,7 @@ apps.
 | **Geographic subsets** | African or CONCACAF World Cup nations | A familiar list cut down by region. It's harder than it sounds. |
 | **Wordplay** | PL clubs with "City" in the name, single-word PL clubs, World Cup nations starting with "S" | Fun and quick to read. The rule has to be **mechanical** (spelling, not opinion). Name the language ("in English") and write the borderline cases (AFC Bournemouth) in `notes`. |
 | **Records / thresholds** | 100+ England caps, 100+ PL goals, (joint) World Cup top scorers | Use a published list and give an as-of date, because thresholds get crossed mid-season. |
-| **Connections** | Played for both Barcelona and Real Madrid / Arsenal and Tottenham / Liverpool and Everton / Man Utd and Man City / Man Utd and Real Madrid / Celtic and Rangers | Build these with `tools/wd_club_overlap.py` (Wikidata) or `tools/petscan_overlap.py` (Wikipedia categories, useful when WDQS is rate-limited), then check them against a second list. Both sources include youth, reserve and wartime-guest spells. Leave them in, and say so in `notes`. |
+| **Connections** | Played for both Barcelona and Real Madrid / Arsenal and Tottenham / Liverpool and Everton / Man Utd and Man City / Man Utd and Real Madrid / Celtic and Rangers | Build these with `generate.py overlap` (category intersection + ETL stints, filtered on each player's infobox). **Senior first-team players only**: youth-only, reserve/B-team, wartime-guest and zero-appearance spells are excluded (the older bank files built with `tools/` did include them). If a pair can't be filtered reliably, skip it. |
 | **People in a role** | England managers, Manchester United managers since 1945, World Cup-winning managers | Caretakers make up the tail. Say whether they count ("including caretakers"). |
 | **Goalscorers in finals** | Scored in a World Cup final | Big historical tail. Penalty shoot-outs never count, and own goals don't count for the scorer's team. |
 | **Women's football** | Women's World Cup nations / top scorers, Euro 2022 and 2023 World Cup squads, FIFA/Ballon d'Or women's award winners | Aim for at least one per day where possible. Popularity data for women's players is thinner, so check the tiers. |
@@ -197,7 +199,13 @@ Sevilla in the Europa League). Lower it for global stars who are only incidental
 
 ## Current bank
 
-70 prompts, scheduled 2027-01-01 → 2027-01-10 (7 per day). Batch 1 (M2) covers 01-01 to 01-05, and
+Prompts-3 (Jan 2027) added a draft generator (`generate.py`, documented in `docs/QUESTIONS.md`) and 210
+new prompts scheduled 2027-01-11 → 2027-02-09 (30 days × 7), plus 7 reviewed spares in `bank/` that are
+not scheduled yet (allardyce-teams, germany-euro-96-squad, netherlands-euro-1988-squad,
+netherlands-women-euro-2017-squad, south-korea-2002-squad, spain-2026-squad, uruguay-2010-squad). See the
+"Prompts-3" sections of VERIFICATION.md for every 2025/26- and 2026-dependent fact.
+
+The original 70 prompts are scheduled 2027-01-01 → 2027-01-10 (7 per day). Batch 1 (M2) covers 01-01 to 01-05, and
 batch 2 covers 01-06 to 01-10 (see VERIFICATION.md for the facts checked for batch 2). Batch 1 sets were verified on 2026-12-30
 against Wikipedia list pages and news reports for 2025/26 and the 2026 World Cup: Spain won the
 2026 World Cup under Luis de la Fuente, Mbappé won the Golden Boot, PSG won the Champions League,

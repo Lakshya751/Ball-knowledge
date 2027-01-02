@@ -1,0 +1,25 @@
+{
+  "id": "anelka-clubs",
+  "text": "Name a club that Nicolas Anelka played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Nicolas_Anelka"],
+  "notes": "Senior clubs from Nicolas Anelka's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. PSG, Arsenal, Real Madrid, Liverpool (loan), Man City, Fenerbahçe, Bolton, Chelsea, Shanghai Shenhua, Juventus (loan), West Brom, Mumbai City.",
+  "answers": [
+    ["club:paris-saint-germain", 0.57],
+    ["club:arsenal", 0.59],
+    ["club:real-madrid", 0.47],
+    ["club:liverpool", 0.47],
+    ["club:manchester-city", 0.45],
+    ["club:fenerbahce", 1.04],
+    ["club:bolton-wanderers", 2.0],
+    ["club:chelsea", 0.62],
+    ["club:shanghai-shenhua-fc", 0.87],
+    ["club:juventus", 0.46],
+    ["club:west-bromwich-albion", 2.0],
+    ["club:mumbai-city-fc", 0.85]
+  ]
+}

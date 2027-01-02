@@ -1,0 +1,28 @@
+{
+  "id": "bayern-2020-final",
+  "text": "Name a Bayern Munich player who played in the 2020 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 4,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2020_UEFA_Champions_League_final"],
+  "notes": "The 15 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. Substitutes used: Süle, Coutinho, Perišić, Tolisso. (Choupo-Moting played for PSG in this final.)",
+  "answers": [
+    ["player:manuel-neuer", 1.43],
+    ["player:joshua-kimmich", 1.33],
+    ["player:jerome-boateng", 2.17],
+    ["player:david-alaba", 0.99],
+    ["player:alphonso-davies", 0.91],
+    ["player:leon-goretzka", 1.17],
+    ["player:thiago-alcantara", 1.13],
+    ["player:serge-gnabry", 1.34],
+    ["player:thomas-muller", 1.29],
+    ["player:kingsley-coman", 1.56],
+    ["player:robert-lewandowski", 1.23],
+    ["player:niklas-sule", 0.86],
+    ["player:philippe-coutinho", 0.89],
+    ["player:ivan-perisic", 2.4],
+    ["player:corentin-tolisso", 3.4]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "arsenal-2026-final",
+  "text": "Name an Arsenal player who played in the 2026 Champions League final",
+  "category": "final-lineup",
+  "difficulty": 2,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia+manual",
+  "sources": ["https://en.wikipedia.org/wiki/2026_UEFA_Champions_League_final"],
+  "notes": "The 17 players who appeared in the match (starting XI plus substitutes used), checked against the line-ups and substitution markers on the final's Wikipedia page. Unused substitutes don't count. PSG won on penalties. Built with generate.py lineup; substitutes used: Timber, Gyökeres, Madueke, Martinelli, Eze, Zubimendi.",
+  "answers": [
+    ["player:david-raya", 3.5],
+    ["player:cristhian-mosquera", 1.25],
+    ["player:william-saliba", 1.89],
+    ["player:gabriel-magalhaes", 1.7],
+    ["player:piero-hincapie", 1.19],
+    ["player:declan-rice", 1.69],
+    ["player:myles-lewis-skelly", 1.76],
+    ["player:bukayo-saka", 1.04],
+    ["player:martin-odegaard", 1.57],
+    ["player:leandro-trossard", 1.31],
+    ["player:kai-havertz", 1.32],
+    ["player:jurrien-timber", 1.29],
+    ["player:eberechi-eze", 1.47],
+    ["player:noni-madueke", 1.28],
+    ["player:martin-zubimendi", 1.39],
+    ["player:gabriel-martinelli", 1.24],
+    ["player:viktor-gyokeres", 1.53]
+  ]
+}

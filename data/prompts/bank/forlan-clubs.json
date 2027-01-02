@@ -1,0 +1,23 @@
+{
+  "id": "forlan-clubs",
+  "text": "Name a club that Diego Forlán played for",
+  "category": "careers",
+  "difficulty": 3,
+  "createdAt": "2027-01-01T00:00:00Z",
+  "asOf": "2027-01-01",
+  "method": "wikipedia",
+  "sources": ["https://en.wikipedia.org/wiki/Diego_Forl%C3%A1n"],
+  "notes": "Senior clubs from Diego Forlán's infobox (built with generate.py career); loans count, youth and reserve teams (B/C teams) don't. Checked 2 Jan 2027. Independiente, Manchester United, Villarreal, Atlético Madrid, Inter, Internacional, Cerezo Osaka, Peñarol, Mumbai City, Kitchee.",
+  "answers": [
+    ["club:independiente", 2.6],
+    ["club:manchester-united", 0.56],
+    ["club:villarreal", 2.22],
+    ["club:atletico-madrid", 0.91],
+    ["club:inter-milan", 0.5],
+    ["club:internacional", 2.75],
+    ["club:cerezo-osaka", 0.8],
+    ["club:penarol", 2.33],
+    ["club:mumbai-city-fc", 0.85],
+    ["club:kitchee-sc", 0.54]
+  ]
+}
